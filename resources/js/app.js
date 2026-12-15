@@ -12,6 +12,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 if (!reduceMotion) document.documentElement.classList.add('js-motion');
 
 document.addEventListener('DOMContentLoaded', () => {
+    initAdaptiveNavbar();
     initHeroVideo();
     initReveal();
     initSliders(reduceMotion);
@@ -63,4 +64,24 @@ function initHeroVideo() {
     updateButton();
     button.classList.remove('d-none');
     if (!motionPreference.matches) playVideo();
+}
+
+function initAdaptiveNavbar() {
+    const navbar = document.querySelector('[data-hero-navbar]');
+    const hero = document.querySelector('[data-nav-hero]');
+
+    if (!navbar || !hero) return;
+
+    function updateNavbar() {
+        const nav = navbar.getBoundingClientRect();
+        const background = hero.getBoundingClientRect();
+        const overlapsHero = background.top <= nav.top && background.bottom > nav.bottom;
+        navbar.classList.toggle('is-over-hero', overlapsHero);
+    }
+
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    window.addEventListener('resize', updateNavbar);
+    navbar.addEventListener('shown.bs.collapse', updateNavbar);
+    navbar.addEventListener('hidden.bs.collapse', updateNavbar);
+    updateNavbar();
 }
