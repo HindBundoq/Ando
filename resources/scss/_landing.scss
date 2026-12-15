@@ -1,0 +1,40 @@
+.hero { padding-top: 1.5rem; }
+.hero-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--wl-radius-xl); }
+.hero-slider::-webkit-scrollbar { display: none; }
+.hero-slide { flex: 0 0 100%; scroll-snap-align: start; min-height: clamp(460px, 68vh, 640px); position: relative; display: grid; align-items: end; padding: clamp(1.5rem, 4vw, 3.5rem); color: #fff; overflow: hidden; }
+.hero-slide__bg { position: absolute; inset: 0; z-index: 0; }
+.hero-slide__bg img { width: 100%; height: 100%; object-fit: cover; }
+.hero-slide__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(33,26,29,0) 30%, rgba(33,26,29,.72) 100%); }
+.hero-slide__content { position: relative; z-index: 1; max-width: 620px; padding: 1.6rem 1.8rem; border-radius: var(--wl-radius-lg); background: rgba(33, 26, 29, .28); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.18); }
+.hero-slide h1, .hero-slide h2 { color: #fff; }
+.hero-controls { display: flex; align-items: center; gap: .5rem; }
+.hero-dot { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; padding: 0; }
+.hero-dot::before { content: ""; width: 10px; height: 10px; border-radius: 999px; background: var(--wl-border); transition: all .3s var(--wl-ease); }
+.hero-dot[aria-current="true"]::before { width: 28px; background: var(--wl-cherry); }
+
+.float-gift { position: absolute; color: var(--wl-cherry-soft); opacity: .5; animation: wl-float 9s ease-in-out infinite alternate; pointer-events: none; }
+
+// Bento grid
+.bento { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(170px, auto); }
+.bento > * { min-width: 0; }
+.bento .span-2 { grid-column: span 2; }
+.bento .row-2 { grid-row: span 2; }
+@media (max-width: 991.98px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .bento { grid-template-columns: minmax(0, 1fr); } .bento .span-2 { grid-column: auto; } .bento .row-2 { grid-row: auto; } }
+.bento-tile { border-radius: var(--wl-radius-lg); padding: 1.5rem; position: relative; overflow: hidden; text-decoration: none; color: var(--wl-ink); display: flex; flex-direction: column; justify-content: flex-end; transition: transform var(--wl-duration) var(--wl-ease), box-shadow var(--wl-duration) var(--wl-ease); }
+.bento-tile:hover { transform: translateY(-3px); box-shadow: var(--wl-shadow-lg); color: var(--wl-ink); }
+.bento-tile .bi { font-size: 1.8rem; }
+
+// "Wrapped together" steps
+.ribbon-steps { position: relative; display: grid; gap: 1.25rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ribbon-steps::before { content: ""; position: absolute; left: 4%; right: 4%; top: 34px; height: 4px; border-radius: 4px; background: var(--wl-gradient); opacity: .35; }
+.ribbon-step { position: relative; text-align: center; padding: 0 .5rem; }
+.ribbon-step__knot { width: 68px; height: 68px; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid var(--wl-cherry-soft); color: var(--wl-cherry); font-size: 1.6rem; box-shadow: var(--wl-shadow); position: relative; z-index: 1; }
+@media (max-width: 767.98px) { .ribbon-steps { grid-template-columns: minmax(0, 1fr); } .ribbon-steps::before { left: 33px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; } .ribbon-step { display: grid; grid-template-columns: 68px 1fr; gap: 1rem; text-align: left; } .ribbon-step__knot { margin: 0; } }
+
+.occasion-tile { aspect-ratio: 1; border-radius: var(--wl-radius-lg); position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 1rem; color: #fff; text-decoration: none; font-weight: 800; font-family: var(--wl-font-display); }
+.occasion-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--wl-ease); }
+.occasion-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(33,26,29,.7)); }
+.occasion-tile span { position: relative; z-index: 1; }
+.occasion-tile:hover img { transform: scale(1.06); }
+.occasion-tile:hover { color: #fff; }

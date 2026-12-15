@@ -1,0 +1,32 @@
+// Gift card: a product presented as a wrapped present, not a shelf item.
+.gift-card { position: relative; height: 100%; display: flex; flex-direction: column; background: var(--wl-surface); border-radius: var(--wl-radius-lg); border: 1px solid var(--wl-border); overflow: hidden; transition: transform var(--wl-duration) var(--wl-ease), box-shadow var(--wl-duration) var(--wl-ease); }
+.gift-card:hover { transform: translateY(-4px); box-shadow: var(--wl-shadow-lg); }
+.gift-card__media { position: relative; aspect-ratio: 4 / 3.4; background: var(--wl-blush); overflow: hidden; }
+.gift-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--wl-ease); }
+.gift-card:hover .gift-card__media img { transform: scale(1.05); }
+.gift-card__ribbon { position: absolute; inset: 0; pointer-events: none; }
+.gift-card__ribbon::before { content: ""; position: absolute; top: 0; bottom: 0; left: 18%; width: 10px; background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.35)); mix-blend-mode: soft-light; }
+.gift-card__tag { position: absolute; left: .75rem; top: .75rem; padding: .3rem .7rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+.gift-card__wish { position: absolute; right: .65rem; top: .65rem; }
+.gift-card__body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+.gift-card__title { font-family: var(--wl-font-display); font-weight: 700; font-size: 1.02rem; color: var(--wl-ink); text-decoration: none; line-height: 1.3; }
+.gift-card__title::after { content: ""; position: absolute; inset: 0; }
+.gift-card__store { color: var(--wl-ink-muted); font-size: .85rem; }
+.gift-card__price { font-weight: 800; color: var(--wl-cherry); margin-top: auto; padding-top: .35rem; }
+.gift-card__wish, .gift-card .stretched-above { position: relative; z-index: 2; }
+.gift-card .gift-card__wish { position: absolute; }
+
+.wish-state { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255,255,255,.72); backdrop-filter: blur(3px); font-weight: 700; color: var(--wl-plum); z-index: 1; }
+
+.progress-gift { height: 12px; border-radius: 999px; background: #f2e5e8; overflow: hidden; }
+.progress-gift > span { display: block; height: 100%; border-radius: inherit; background: var(--wl-gradient); transition: width 1.2s var(--wl-ease); }
+
+.avatar { border-radius: 50%; object-fit: cover; background: var(--wl-blush); color: var(--wl-cherry); display: inline-grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+
+.empty-state { text-align: center; padding: 3rem 1.5rem; border: 1.5px dashed var(--wl-border); border-radius: var(--wl-radius-lg); background: rgba(255,255,255,.6); }
+.empty-state .bi { font-size: 2.4rem; color: var(--wl-cherry-soft); }
+
+.chip { display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--wl-border); background: #fff; font-weight: 600; font-size: .9rem; color: var(--wl-ink); text-decoration: none; transition: all .2s; }
+.chip:hover, .chip.active { border-color: var(--wl-cherry); color: var(--wl-cherry); background: var(--wl-blush); }
+
+.status-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border-radius: 999px; font-weight: 700; font-size: .78rem; white-space: nowrap; }

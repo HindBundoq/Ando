@@ -1,0 +1,15 @@
+.site-nav { position: sticky; top: .75rem; z-index: 1030; padding-inline: max(1rem, 2vw); }
+.site-nav .nav-shell { max-width: 1240px; margin: 0 auto; padding: .55rem .6rem .55rem 1.1rem; border-radius: 999px; }
+.site-nav .nav-link { font-weight: 600; color: var(--wl-ink); border-radius: 999px; padding: .5rem .9rem !important; }
+.site-nav .nav-link:hover, .site-nav .nav-link.active { background: rgba(168, 50, 74, .08); color: var(--wl-cherry); }
+.brand-mark { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--wl-font-display); font-weight: 800; font-size: 1.35rem; color: var(--wl-ink); text-decoration: none; letter-spacing: -.03em; }
+.brand-mark:hover { color: var(--wl-ink); }
+.nav-badge { position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; font-size: .7rem; line-height: 18px; border-radius: 9px; background: var(--wl-cherry); color: #fff; text-align: center; padding: 0 4px; }
+@media (max-width: 991.98px) {
+    .site-nav .nav-shell { border-radius: var(--wl-radius-lg); }
+    .site-nav .navbar-collapse { padding: .75rem 0 .25rem; }
+}
+
+.site-footer { background: var(--wl-plum); color: rgba(255, 255, 255, .8); }
+.site-footer a { color: rgba(255, 255, 255, .85); text-decoration: none; }
+.site-footer a:hover { color: #fff; }

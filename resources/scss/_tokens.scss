@@ -1,0 +1,73 @@
+// Wishly design tokens. Every colour, font, radius, shadow and motion value used by the UI is defined here,
+// so a full visual redesign starts (and mostly ends) in this file.
+
+// Brand
+$wl-cherry: #a8324a;
+$wl-cherry-dark: #8a2539;
+$wl-cherry-soft: #e7a2af;
+$wl-blush: #fbeff1;
+$wl-rose: #d9667e;
+$wl-plum: #4a2433;
+
+// Neutrals
+$wl-ink: #211a1d;
+$wl-ink-muted: #6b6165;
+$wl-bg: #faf7f7;
+$wl-surface: #ffffff;
+$wl-border: #ece3e5;
+
+// Status
+$wl-success: #2f7d5b;
+$wl-warning: #b8650d;
+$wl-danger: #c0392b;
+$wl-info: #3b6ea8;
+
+// Type
+$wl-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$wl-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+// Shape and depth
+$wl-radius-sm: .6rem;
+$wl-radius: 1rem;
+$wl-radius-lg: 1.5rem;
+$wl-radius-xl: 2rem;
+$wl-shadow-sm: 0 1px 2px rgba(33, 26, 29, .06), 0 2px 8px rgba(33, 26, 29, .04);
+$wl-shadow: 0 8px 24px rgba(74, 36, 51, .08);
+$wl-shadow-lg: 0 24px 60px rgba(74, 36, 51, .14);
+
+// Motion
+$wl-ease: cubic-bezier(.22, 1, .36, 1);
+$wl-duration: .35s;
+
+:root {
+    --wl-cherry: #{$wl-cherry};
+    --wl-cherry-dark: #{$wl-cherry-dark};
+    --wl-cherry-soft: #{$wl-cherry-soft};
+    --wl-blush: #{$wl-blush};
+    --wl-rose: #{$wl-rose};
+    --wl-plum: #{$wl-plum};
+    --wl-ink: #{$wl-ink};
+    --wl-ink-muted: #{$wl-ink-muted};
+    --wl-bg: #{$wl-bg};
+    --wl-surface: #{$wl-surface};
+    --wl-border: #{$wl-border};
+    --wl-success: #{$wl-success};
+    --wl-warning: #{$wl-warning};
+    --wl-danger: #{$wl-danger};
+    --wl-info: #{$wl-info};
+    --wl-gradient: linear-gradient(135deg, #{$wl-cherry} 0%, #{$wl-rose} 100%);
+    --wl-gradient-soft: linear-gradient(135deg, #fff5f7 0%, #f7eef6 50%, #fdf6f0 100%);
+    --wl-glass-bg: rgba(255, 255, 255, .62);
+    --wl-glass-border: rgba(255, 255, 255, .7);
+    --wl-glass-blur: 18px;
+    --wl-radius-sm: #{$wl-radius-sm};
+    --wl-radius: #{$wl-radius};
+    --wl-radius-lg: #{$wl-radius-lg};
+    --wl-radius-xl: #{$wl-radius-xl};
+    --wl-shadow-sm: #{$wl-shadow-sm};
+    --wl-shadow: #{$wl-shadow};
+    --wl-shadow-lg: #{$wl-shadow-lg};
+    --wl-ease: #{$wl-ease};
+    --wl-duration: #{$wl-duration};
+    --wl-font-display: #{$wl-font-display};
+}

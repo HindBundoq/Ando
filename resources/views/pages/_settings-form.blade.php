@@ -1,0 +1,57 @@
+<form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="d-grid gap-4">
+    @csrf @method('PATCH')
+    <section class="surface p-3 p-md-4" aria-labelledby="s-profile">
+        <h2 class="h5 mb-3" id="s-profile">Profile</h2>
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <x-avatar :user="$user" :size="72" />
+            <div class="flex-grow-1"><x-field name="avatar" type="file" label="Photo" accept="image/jpeg,image/png,image/webp" help="JPG, PNG or WebP, up to 2 MB." /></div>
+        </div>
+        <div class="row g-2">
+            <div class="col-sm-6"><x-field name="first_name" label="First name" :value="$user->first_name" required autocomplete="given-name" /></div>
+            <div class="col-sm-6"><x-field name="last_name" label="Last name" :value="$user->last_name" required autocomplete="family-name" /></div>
+            <div class="col-sm-6"><x-field name="username" label="Username" :value="$user->username" required /></div>
+            <div class="col-sm-6"><x-field name="email" type="email" label="Email" :value="$user->email" required autocomplete="email" /></div>
+        </div>
+        @if($personal)<x-field name="bio" type="textarea" label="Bio" :value="$user->bio" rows="2" maxlength="300" placeholder="A line about you and what you love" />@endif
+    </section>
+    @if($personal)
+        <section class="surface p-3 p-md-4" aria-labelledby="s-delivery">
+            <h2 class="h5 mb-1" id="s-delivery">Delivery details</h2>
+            <p class="small text-secondary">Needed to receive gifts. Only our delivery team sees these; friends and stores never do.</p>
+            <div class="row g-2">
+                <div class="col-sm-6"><x-field name="phone" type="tel" label="Phone" :value="$user->phone" autocomplete="tel" placeholder="+962 7X XXX XXXX" /></div>
+                <div class="col-sm-6">
+                    <x-field name="governorate" type="select" label="Governorate">
+                        <option value="">Choose…</option>
+                        @foreach($governorates as $g)<option @selected(old('governorate', $user->governorate) === $g)>{{ $g }}</option>@endforeach
+                    </x-field>
+                </div>
+            </div>
+            <x-field name="address" label="Address" :value="$user->address" autocomplete="street-address" placeholder="Area, street, building, floor" />
+        </section>
+        <section class="surface p-3 p-md-4" aria-labelledby="s-privacy">
+            <h2 class="h5 mb-3" id="s-privacy">Privacy &amp; reminders</h2>
+            <x-field name="wishlist_visibility" type="select" label="Who can see my wishlist">
+                <option value="public" @selected(old('wishlist_visibility', $user->wishlist_visibility) === 'public')>Anyone with the link</option>
+                <option value="followers" @selected(old('wishlist_visibility', $user->wishlist_visibility) === 'followers')>Only my followers</option>
+            </x-field>
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="occasion_reminders" name="occasion_reminders" value="1" @checked($user->occasion_reminders)>
+                <label class="form-check-label" for="occasion_reminders">Remind me about my friends' occasions, and send a monthly digest</label>
+            </div>
+        </section>
+    @endif
+    <div><button class="btn btn-primary btn-lg">Save settings</button></div>
+</form>
+<section class="surface p-3 p-md-4 mt-4" aria-labelledby="s-password">
+    <h2 class="h5 mb-3" id="s-password">Change password</h2>
+    <form method="POST" action="{{ route('password.update') }}">
+        @csrf @method('PUT')
+        <x-field name="current_password" type="password" label="Current password" autocomplete="current-password" />
+        <div class="row g-2">
+            <div class="col-sm-6"><x-field name="password" type="password" label="New password" autocomplete="new-password" /></div>
+            <div class="col-sm-6"><x-field name="password_confirmation" type="password" label="Confirm new password" autocomplete="new-password" /></div>
+        </div>
+        <button class="btn btn-light">Update password</button>
+    </form>
+</section>

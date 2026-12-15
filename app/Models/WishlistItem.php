@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class WishlistItem extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $fillable = ['product_id'];
+
+    protected function casts(): array
+    {
+        return ['gifted_at' => 'datetime'];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
+    }
+
+    public function groupGifts(): HasMany
+    {
+        return $this->hasMany(GroupGift::class);
+    }
+
+    public function activeGroupGift(): HasOne
+    {
+        return $this->hasOne(GroupGift::class)->where('status', 'funding');
+    }
+
+    // Active = still wanted (soft-deleted rows are excluded automatically).
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->whereNull('gifted_at');
+    }
+
+    public function isGifted(): bool
+    {
+        return $this->gifted_at !== null;
+    }
+}

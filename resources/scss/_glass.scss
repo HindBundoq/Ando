@@ -1,0 +1,22 @@
+.glass {
+    background: var(--wl-glass-bg);
+    -webkit-backdrop-filter: blur(var(--wl-glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--wl-glass-blur)) saturate(140%);
+    border: 1px solid var(--wl-glass-border);
+    box-shadow: var(--wl-shadow);
+    border-radius: var(--wl-radius-lg);
+}
+.surface { background: var(--wl-surface); border: 1px solid var(--wl-border); border-radius: var(--wl-radius-lg); box-shadow: var(--wl-shadow-sm); }
+
+// Soft moving colour behind glass panels
+.aurora { position: relative; isolation: isolate; overflow: hidden; background: var(--wl-gradient-soft); }
+.aurora::before, .aurora::after {
+    content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); opacity: .55;
+    animation: wl-float 18s var(--wl-ease) infinite alternate;
+}
+.aurora::before { width: 46vw; height: 46vw; max-width: 620px; max-height: 620px; background: #f6c1cc; top: -18%; right: -10%; }
+.aurora::after { width: 38vw; height: 38vw; max-width: 520px; max-height: 520px; background: #f3d9c8; bottom: -20%; left: -12%; animation-delay: -6s; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgba(255, 255, 255, .94); }
+}

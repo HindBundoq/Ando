@@ -1,0 +1,32 @@
+<?php
+
+use App\Http\Controllers\Vendor;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware('guest')->group(function () {
+    Route::get('/sell', [Vendor\ApplicationController::class, 'create'])->name('vendor.apply');
+    Route::post('/sell', [Vendor\ApplicationController::class, 'store'])->name('vendor.apply.store');
+});
+
+Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
+    Route::get('/', [Vendor\DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/store', [Vendor\StoreController::class, 'edit'])->name('store.edit');
+    Route::put('/store', [Vendor\StoreController::class, 'update'])->name('store.update');
+
+    Route::get('/subscription', [Vendor\SubscriptionController::class, 'show'])->name('subscription');
+    Route::post('/subscription/renew', [Vendor\SubscriptionController::class, 'renew'])->name('subscription.renew');
+    Route::get('/subscription/{payment}/success', [Vendor\SubscriptionController::class, 'success'])->name('subscription.success');
+
+    Route::middleware('store.approved')->group(function () {
+        Route::get('/products', [Vendor\ProductController::class, 'index'])->name('products.index');
+        Route::get('/products/create', [Vendor\ProductController::class, 'create'])->name('products.create');
+        Route::post('/products', [Vendor\ProductController::class, 'store'])->name('products.store');
+        Route::get('/products/{product}/edit', [Vendor\ProductController::class, 'edit'])->name('products.edit');
+        Route::put('/products/{product}', [Vendor\ProductController::class, 'update'])->name('products.update');
+        Route::patch('/products/{product}/status', [Vendor\ProductController::class, 'toggle'])->name('products.toggle');
+
+        Route::get('/orders', [Vendor\OrderController::class, 'index'])->name('orders.index');
+        Route::patch('/orders/{order}', [Vendor\OrderController::class, 'update'])->name('orders.update');
+    });
+});
