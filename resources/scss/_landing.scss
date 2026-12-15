@@ -21,7 +21,7 @@
     overflow: hidden;
     display: flex;
     align-items: center;
-    min-height: clamp(480px, 70vh, 680px);
+    min-height: clamp(480px, 86svh, 680px);
     padding: clamp(2rem, 6vw, 5rem);
     border-radius: var(--wl-radius-xl);
     background: radial-gradient(ellipse at 80% 30%, var(--wl-rose), transparent 55%), var(--wl-cherry-dark);
@@ -52,9 +52,19 @@
     background: linear-gradient(270deg, rgba(35, 12, 22, .88), rgba(35, 12, 22, .42));
 }
 
-.wishly-hero__content { max-width: 620px; }
+.has-hero-nav .hero { padding-top: 0; }
+.has-hero-nav .wishly-hero {
+    padding-block-start: 7.5rem;
+    padding-block-end: 3rem;
+}
+
+.wishly-hero__content { max-width: 720px; }
 .wishly-hero__eyebrow { color: var(--wl-gold); font-weight: 600; letter-spacing: .08em; }
-.wishly-hero h1 { color: var(--wl-bg); line-height: 1.15; }
+.wishly-hero h1 {
+    color: var(--wl-bg);
+    font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+    line-height: 1.15;
+}
 .wishly-hero h1 span { color: var(--wl-gold); }
 .wishly-hero__description { color: var(--wl-bg); font-size: clamp(1rem, 2vw, 1.2rem); max-width: 48ch; }
 
@@ -95,6 +105,7 @@
 
 @media (max-width: 575.98px) {
     .wishly-hero { min-height: 460px; padding: 2rem 1.4rem 4rem; }
+    .has-hero-nav .wishly-hero { padding-block-start: 6.5rem; padding-block-end: 4rem; }
     .wishly-hero__gift { opacity: .12; inset-inline-end: 5%; }
     .wishly-hero__video-toggle { bottom: .75rem; inset-inline-end: .75rem; }
 }
