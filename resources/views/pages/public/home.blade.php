@@ -1,6 +1,6 @@
 <x-layouts.app :hero-nav="true" nav-tone="dark">
     {{-- Video hero: the gradient is the fallback when no video is installed. --}}
-    <section class="hero container container-wide" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
         <div class="wishly-hero" data-nav-hero>
             @if(is_file(public_path('videos/christmas.mp4')))
                 <video class="wishly-hero__video" data-hero-video muted loop playsinline preload="none" aria-hidden="true"
@@ -42,7 +42,7 @@
         </div>
 
         @if($seasonal->isNotEmpty())
-            <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+            <div class="container container-wide d-flex flex-wrap align-items-center gap-2 mt-3">
                 <span class="text-secondary small">{{ __('Upcoming occasions') }}:</span>
                 @foreach($seasonal as $s)
                     <a class="chip" href="{{ route('products.index', ['occasion' => $s['occasion']->slug]) }}">
