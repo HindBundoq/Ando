@@ -15,7 +15,7 @@ class HomeController extends Controller
     public function index(): View
     {
         // Keep all personal occasions; only show configured public seasons.
-        $seasons = config('occasions.featured');
+        $seasons = config('occasions.home_featured');
         $occasions = Occasion::active()->get();
         $publicOccasions = $occasions->where('is_personal', false)
             ->whereIn('slug', $seasons)
