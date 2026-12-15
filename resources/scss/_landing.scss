@@ -92,13 +92,13 @@
 
 .wishly-hero:has(.is-ready) .wishly-hero__gift { display: none; }
 
-.wishly-hero .btn-gold {
+.wishly-hero .btn-hero-primary {
     background: var(--wl-cherry);
     color: #fff;
     border: 1px solid var(--wl-cherry);
 }
 
-.wishly-hero .btn-gold:hover { background: var(--wl-cherry-dark); border-color: var(--wl-cherry-dark); color: #fff; }
+.wishly-hero .btn-hero-primary:hover { background: var(--wl-cherry-dark); border-color: var(--wl-cherry-dark); color: #fff; }
 
 .wishly-hero .btn-outline-light:hover { color: var(--wl-ink); }
 
@@ -175,7 +175,7 @@
     background: var(--wl-green);
     color: #fff;
 }
-.home-occasion:nth-child(even) .home-occasion__media { background: var(--wl-cherry); }
+.row > :nth-child(even) > .home-occasion .home-occasion__media { background: var(--wl-cherry); }
 .home-occasion__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
 .home-occasion__media i { font-size: 2.2rem; }
 .home-occasion:hover img { transform: scale(1.05); }
