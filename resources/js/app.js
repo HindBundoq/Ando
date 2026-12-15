@@ -1,4 +1,5 @@
 import * as bootstrap from 'bootstrap';
+import { initOccasionSearch } from './modules/occasions';
 import { initGlobalSearch } from './modules/search';
 import { initReveal } from './modules/reveal';
 import { initSliders } from './modules/slider';
@@ -14,6 +15,7 @@ if (!reduceMotion) document.documentElement.classList.add('js-motion');
 
 document.addEventListener('DOMContentLoaded', () => {
     initGlobalSearch();
+    initOccasionSearch();
     initAdaptiveNavbar();
     initHeroVideo();
     initReveal();
