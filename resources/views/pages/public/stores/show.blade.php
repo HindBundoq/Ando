@@ -1,31 +1,61 @@
-<x-layouts.app :title="$store->name">
+<x-layouts.app :title="$store->name" :hero-nav="true" nav-tone="dark">
     @php($logo = \App\Support\ImageStore::url($store->logo_path))
-    <section class="aurora py-5">
-        <div class="container container-wide d-flex flex-wrap align-items-center gap-4">
+    <x-catalog-hero :title="$store->name" media="images/stores/hero">
+        <div class="store-identity">
             @if($logo)
-                <img src="{{ $logo }}" alt="" width="96" height="96" class="rounded-4 object-fit-cover shadow-sm">
+                <img class="store-identity__logo" src="{{ $logo }}" alt="{{ $store->name }}">
             @else
-                <span class="avatar" style="width:96px;height:96px;font-size:2.2rem;border-radius:1.4rem">{{ mb_substr($store->name, 0, 1) }}</span>
+                <span class="store-identity__logo store-initial">{{ mb_substr($store->name, 0, 1) }}</span>
             @endif
-            <div class="flex-grow-1" style="min-width:0">
-                <h1 class="section-title mb-1">{{ $store->name }}</h1>
-                <p class="text-secondary mb-2"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ $store->governorate }} · <i class="bi bi-patch-check-fill text-cherry" aria-hidden="true"></i> Verified by Wishly</p>
-                @if($store->description)<p class="mb-0" style="max-width:70ch">{{ $store->description }}</p>@endif
-            </div>
+            <span><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ __($store->governorate) }}<br>
+                <i class="bi bi-patch-check-fill" aria-hidden="true"></i> {{ __('Verified by Wishly') }}
+            </span>
         </div>
-    </section>
-    <div class="container container-wide py-5">
-        @if(! $store->canSell())
-            <x-empty icon="pause-circle" title="This store is taking a short break" text="Its gifts will be back soon." />
-        @elseif($products->isEmpty())
-            <x-empty title="No gifts yet" text="This store is preparing its first gifts." />
+    </x-catalog-hero>
+    <div class="container container-wide storefront-page">
+        <a href="{{ route('stores.index') }}" class="store-back">{{ __('All stores') }}</a>
+        @if($store->description)
+            <section class="store-about">
+                <h2>{{ __('About the store') }}</h2>
+                <p>{{ $store->description }}</p>
+            </section>
+        @endif
+        @if(!$store->canSell())
+            <x-empty icon="pause-circle" :title="__('This store is taking a short break')" :text="__('Its gifts will be back soon.')" />
         @else
-            <div class="row g-3 g-lg-4">
-                @foreach($products as $product)
-                    <div class="col-6 col-md-4 col-lg-3"><x-gift-card :product="$product" :tag="$product->category->name" /></div>
-                @endforeach
-            </div>
-            <div class="mt-4">{{ $products->links() }}</div>
+            <section aria-labelledby="store-products">
+                <div class="catalog-heading">
+                    <h2 id="store-products">{{ __('Gifts from this store') }}</h2>
+                    <span>{{ __(':count gifts found', ['count' => $products->total()]) }}</span>
+                </div>
+                <form class="store-search-bar" method="GET" action="{{ route('stores.show', $store) }}">
+                    <div>
+                        <label for="store-gifts-query" class="form-label">{{ __('Search gifts') }}</label>
+                        <input type="search" name="q" id="store-gifts-query" maxlength="80" dir="auto" class="form-control" value="{{ $filters['q'] ?? '' }}" placeholder="{{ __('Search gifts') }}">
+                    </div>
+                    <div>
+                        <label for="store-gifts-sort" class="form-label">{{ __('Sort by') }}</label>
+                        <select name="sort" class="form-select" id="store-gifts-sort">
+                            <option value="newest" @selected(($filters['sort'] ?? 'newest') === 'newest')>{{ __('Newest') }}</option>
+                            <option value="price_asc" @selected(($filters['sort'] ?? '') === 'price_asc')>{{ __('Price: low to high') }}</option>
+                            <option value="price_desc" @selected(($filters['sort'] ?? '') === 'price_desc')>{{ __('Price: high to low') }}</option>
+                        </select>
+                    </div>
+                    <button class="btn discover-apply" type="submit">{{ __('Apply filters') }}</button>
+                    <a class="btn discover-clear" href="{{ route('stores.show', $store) }}">{{ __('Clear all') }}</a>
+                </form>
+                @if($errors->any())<div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>@endif
+                @if($products->isEmpty())
+                    <x-empty :title="__('No gifts match those filters')" :text="__('Try another search.')" />
+                @else
+                    <div class="row g-3 g-lg-4">
+                        @foreach($products as $product)
+                            <div class="col-6 col-md-4 col-lg-3"><x-discover-card :product="$product" :wished="in_array($product->id, $wishedIds)" /></div>
+                        @endforeach
+                    </div>
+                    <x-catalog-pagination :items="$products" />
+                @endif
+            </section>
         @endif
     </div>
 </x-layouts.app>
