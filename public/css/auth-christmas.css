@@ -1,0 +1,165 @@
+/* Christmas decorations are isolated from the rest of the site. */
+.auth-screen {
+    --auth-deep: #390910;
+    --auth-glass: rgba(89, 13, 23, .58);
+    background: #390910;
+}
+.auth-screen--signup {
+    --auth-deep: #062b20;
+    --auth-glass: rgba(7, 53, 35, .64);
+    background: #062b20;
+}
+.auth-screen:has(.auth-screen__photo)::before {
+    opacity: .14;
+}
+.auth-screen__photo {
+    object-position: center;
+}
+.auth-screen__header {
+    position: relative;
+    z-index: 2;
+}
+.auth-screen__header .brand-mark {
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,.45));
+}
+.auth-screen__main {
+    position: relative;
+    z-index: 1;
+    padding-top: 2rem;
+}
+.auth-panel {
+    position: relative;
+    background: var(--auth-glass);
+    border: 1px solid rgba(255, 240, 221, .65);
+    border-radius: 1.25rem;
+    box-shadow: 0 16px 55px rgba(0,0,0,.35), inset 0 0 24px rgba(255,255,255,.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+.auth-screen--signup .auth-panel {
+    border-color: rgba(255, 220, 148, .8);
+    box-shadow: 0 16px 55px rgba(0,0,0,.35), 0 0 24px rgba(255,211,124,.17);
+}
+.auth-panel__intro { opacity: 1; color: #fff; }
+.auth-panel .form-control {
+    background: rgba(255,255,255,.12);
+    border-radius: .8rem;
+}
+.auth-panel__submit {
+    background: #ab102a;
+    border: 1px solid #ff9396;
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255,56,70,.3);
+}
+.auth-panel__submit:hover, .auth-panel__submit:focus-visible {
+    background: #85091e;
+    color: #fff;
+    border-color: #fff;
+}
+.auth-screen--signup .auth-panel__submit {
+    background: #850d2c;
+    border-color: #d56577;
+}
+.auth-screen--signup .auth-panel__submit:hover { background: #680b22; }
+.auth-panel__divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    color: #fbd88d;
+    margin: -0.5rem auto 1.2rem;
+    width: min(75%, 270px);
+}
+.auth-panel__divider::before, .auth-panel__divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: rgba(255,221,155,.6);
+}
+
+/* Snow is decorative only; it never intercepts clicks or obscures input text. */
+.auth-snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+.auth-snow span {
+    position: absolute;
+    top: -2rem;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    background: #fff;
+    border-radius: 50%;
+    opacity: .8;
+    box-shadow: 0 0 5px rgba(255,255,255,.75);
+    animation: auth-snowfall var(--duration) linear var(--delay) infinite;
+}
+@keyframes auth-snowfall {
+    0% { transform: translate3d(0,-3vh,0); opacity: 0; }
+    10% { opacity: .8; }
+    85% { opacity: .8; }
+    100% { transform: translate3d(var(--drift),108vh,0); opacity: 0; }
+}
+.auth-panel__flake {
+    position: absolute;
+    pointer-events: none;
+    color: #fff;
+    font-size: 2.15rem;
+    line-height: 1;
+    text-shadow: 0 0 12px rgba(255,255,255,.65);
+    animation: auth-frost 4s ease-in-out infinite alternate;
+}
+.auth-panel__flake--one { top: -.6rem; left: -.6rem; }
+.auth-panel__flake--two { top: 28%; right: -.85rem; animation-delay: -2s; }
+.auth-panel__flake--three { bottom: 12%; left: -.8rem; animation-delay: -1s; }
+@keyframes auth-frost { to { transform: rotate(22deg) scale(.88); opacity: .7; } }
+
+/* Warm string lights along the green registration panel. */
+.auth-lights {
+    position: absolute;
+    display: flex;
+    align-items: start;
+    justify-content: space-around;
+    inset: -.45rem .75rem auto;
+    border-top: 2px solid #b59a67;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.auth-lights span {
+    display: block;
+    width: 7px;
+    height: 12px;
+    border-radius: 40% 40% 55% 55%;
+    background: #ffe2a0;
+    box-shadow: 0 0 8px #ffca63, 0 0 15px #ffca63;
+    animation: auth-twinkle 2.7s ease-in-out var(--delay) infinite alternate;
+}
+@keyframes auth-twinkle { to { opacity: .5; box-shadow: 0 0 4px #ffc463; } }
+.auth-panel__hat {
+    width: 82px;
+    height: 66px;
+    position: absolute;
+    right: -12px;
+    top: -45px;
+    pointer-events: none;
+    transform: rotate(12deg);
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,.35));
+}
+@media (min-width: 768px) {
+    .auth-screen__header { justify-content: center; }
+    .auth-screen__links { position: absolute; inset-inline-end: clamp(1rem, 5vw, 4rem); }
+}
+@media (max-width: 575.98px) {
+    .auth-screen__main { padding: 1.5rem 1rem 2rem; }
+    .auth-panel { padding: 1.25rem; }
+    .auth-screen:has(.auth-screen__photo)::before { opacity: .42; }
+    .auth-panel__flake { font-size: 1.5rem; }
+    .auth-panel__hat { width: 58px; top: -37px; right: -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .auth-snow span, .auth-panel__flake, .auth-lights span { animation: none; }
+    .auth-snow { display: none; }
+}
