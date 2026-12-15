@@ -16,6 +16,16 @@ return [
         'jordanian-flag-day',
     ],
 
+    // A single row on the landing page; the full catalog stays on /occasions.
+    'home_featured' => [
+        'christmas',
+        'new-year',
+        'valentines-day',
+        'ramadan',
+        'eid-al-fitr',
+        'mothers-day',
+    ],
+
     'icons' => [
         'christmas' => 'tree',
         'ramadan' => 'moon-stars',
