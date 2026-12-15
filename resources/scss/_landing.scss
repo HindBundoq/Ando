@@ -610,7 +610,8 @@ body:has(.storefront-page), main:has(.storefront-page) { background: #fff; }
     object-fit: cover;
     z-index: -2;
 }
-.catalog-hero:has(.catalog-hero__photo)::before {
+.catalog-hero:has(.catalog-hero__photo)::before,
+.catalog-hero:has(.catalog-hero__video.is-ready)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -717,3 +718,6 @@ body:has(.storefront-page), main:has(.storefront-page) { background: #fff; }
     .catalog-hero { min-height: 260px; padding-block: 6rem 2rem; }
     .storefront-section { margin-top: 2rem; }
 }
+
+.catalog-hero__video { z-index: -2; }
+.catalog-hero .wishly-hero__video-toggle { z-index: 1; }
