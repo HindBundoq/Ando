@@ -1,4 +1,5 @@
 import * as bootstrap from 'bootstrap';
+import { initGlobalSearch } from './modules/search';
 import { initReveal } from './modules/reveal';
 import { initSliders } from './modules/slider';
 import { initCounters } from './modules/counters';
@@ -12,6 +13,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 if (!reduceMotion) document.documentElement.classList.add('js-motion');
 
 document.addEventListener('DOMContentLoaded', () => {
+    initGlobalSearch();
     initAdaptiveNavbar();
     initHeroVideo();
     initReveal();
