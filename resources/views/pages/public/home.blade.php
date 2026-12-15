@@ -1,49 +1,56 @@
 <x-layouts.app>
-    {{-- Seasonal hero: the next public occasions, one slide each. --}}
-    <section class="hero container container-wide" aria-label="Upcoming occasions">
-        <div data-slider class="position-relative" tabindex="0" aria-roledescription="carousel">
-            <div class="hero-slider" data-slider-track>
-                <div class="hero-slide aurora" style="color:var(--wl-ink)" aria-roledescription="slide">
-                    <div class="position-relative" style="max-width:640px">
-                        <h1 class="display-hero mb-3">Gifts they actually <span class="text-cherry">wished for.</span></h1>
-                        <p class="lead-muted mb-4">Share your wishlist, never miss a friend's special day and chip in together on the gifts that matter, delivered anywhere in Jordan.</p>
-                        <div class="d-flex flex-wrap gap-2">
-                            @auth
-                                <a href="{{ route('products.index') }}" class="btn btn-primary btn-lg">Discover gifts</a>
-                            @else
-                                <a href="{{ route('register') }}" class="btn btn-primary btn-lg">Start your wishlist</a>
-                                <a href="{{ route('products.index') }}" class="btn btn-glass btn-lg">Browse gifts</a>
-                            @endauth
-                        </div>
-                    </div>
-                    <i class="bi bi-gift-fill float-gift d-none d-md-block" style="font-size:11rem;right:8%;top:14%" aria-hidden="true"></i>
-                    <i class="bi bi-heart-fill float-gift d-none d-md-block" style="font-size:4rem;right:30%;bottom:16%;animation-delay:-3s" aria-hidden="true"></i>
+    {{-- Video hero: the gradient is the fallback when no video is installed. --}}
+    <section class="hero container container-wide" aria-labelledby="hero-title">
+        <div class="wishly-hero">
+            @if(is_file(public_path('videos/christmas.mp4')))
+                <video class="wishly-hero__video" data-hero-video muted loop playsinline preload="none" aria-hidden="true"
+                       src="{{ asset('videos/christmas.mp4') }}"></video>
+            @endif
+
+            <i class="bi bi-gift wishly-hero__gift" aria-hidden="true"></i>
+
+            <div class="wishly-hero__content">
+                <p class="wishly-hero__eyebrow mb-3">{{ __('A little wish. A lot of love.') }}</p>
+                <h1 class="display-hero mb-4" id="hero-title">
+                    {{ __('Every wish deserves a gift.') }}
+                    <span class="d-block">{{ __('Every gift tells a story.') }}</span>
+                </h1>
+                <p class="wishly-hero__description mb-4">
+                    {{ __('Discover thoughtful gifts, share your wishlist and celebrate together with local stores across Jordan.') }}
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('products.index') }}" class="btn btn-gold btn-lg">
+                        <i class="bi bi-gift" aria-hidden="true"></i> {{ __('Discover gifts') }}
+                    </a>
+                    @guest
+                        <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg">{{ __('Create your wishlist') }}</a>
+                    @else
+                        @if(auth()->user()->isPersonal())
+                            <a href="{{ route('wishlist.index') }}" class="btn btn-outline-light btn-lg">{{ __('My wishlist') }}</a>
+                        @endif
+                    @endguest
                 </div>
+            </div>
+
+            @if(is_file(public_path('videos/christmas.mp4')))
+                <button type="button" class="btn btn-icon wishly-hero__video-toggle d-none"
+                        data-hero-video-toggle data-play-label="{{ __('Play background video') }}"
+                        data-pause-label="{{ __('Pause background video') }}" aria-label="{{ __('Play background video') }}">
+                    <i class="bi bi-play-fill" aria-hidden="true"></i>
+                </button>
+            @endif
+        </div>
+
+        @if($seasonal->isNotEmpty())
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                <span class="text-secondary small">{{ __('Upcoming occasions') }}:</span>
                 @foreach($seasonal as $s)
-                    @php($img = \App\Support\ImageStore::url($s['occasion']->image_path))
-                    <div class="hero-slide" aria-roledescription="slide" style="background:var(--wl-gradient)">
-                        @if($img)<div class="hero-slide__bg"><img src="{{ $img }}" alt="" loading="lazy"></div>@endif
-                        <div class="hero-slide__content">
-                            <p class="mb-1 fw-semibold opacity-75">{{ $s['date']->isToday() ? 'Today' : 'In '.(int) now()->startOfDay()->diffInDays($s['date']).' days' }} · {{ $s['date']->format('j F') }}</p>
-                            <h2 class="display-hero mb-3" style="font-size:clamp(2rem,4vw,3.4rem)">{{ $s['occasion']->name }}</h2>
-                            <a href="{{ route('products.index', ['occasion' => $s['occasion']->slug]) }}" class="btn btn-light btn-lg">Find a {{ $s['occasion']->name }} gift</a>
-                        </div>
-                    </div>
+                    <a class="chip" href="{{ route('products.index', ['occasion' => $s['occasion']->slug]) }}">
+                        {{ $s['occasion']->name }}
+                    </a>
                 @endforeach
             </div>
-            <div class="hero-controls justify-content-between mt-2">
-                <div class="d-flex" role="group" aria-label="Choose slide">
-                    @foreach(range(0, $seasonal->count()) as $i)
-                        <button type="button" class="hero-dot" data-slider-dot aria-label="Slide {{ $i + 1 }}"></button>
-                    @endforeach
-                </div>
-                <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-light btn-icon" data-slider-pause aria-pressed="false" aria-label="Pause slideshow"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
-                    <button type="button" class="btn btn-light btn-icon" data-slider-prev aria-label="Previous slide"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-                    <button type="button" class="btn btn-light btn-icon" data-slider-next aria-label="Next slide"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-                </div>
-            </div>
-        </div>
+        @endif
     </section>
 
     {{-- Bento: categories and the occasions people save. --}}
