@@ -434,30 +434,13 @@
 }
 
 /* A clean white storefront canvas; keep the seasonal color in photos and accents. */
-main:has(.occasion-page) { background: #f4f1eb; }
-body:has(.occasion-page) .site-nav:not(.is-over-hero) { background-color: #f4f1eb; }
+body:has(.occasion-page), main:has(.occasion-page) { background: #ffffff; }
+body:has(.occasion-page) .site-nav:not(.is-over-hero) { background-color: #ffffff; }
 .occasion-page-hero:has(.occasion-page-hero__art)::before {
     box-shadow: inset 0 80px 80px -60px rgba(0,0,0,.6);
 }
 .occasion-page { padding-inline: clamp(1rem, 3vw, 2.5rem); }
 .occasion-carousel { position: relative; }
-.occasion-carousel__controls {
-    display: flex;
-    direction: ltr;
-    justify-content: flex-end;
-    gap: .45rem;
-    margin-bottom: .85rem;
-}
-[dir="rtl"] .occasion-carousel__controls { justify-content: flex-start; }
-.occasion-carousel__button {
-    background: #fff;
-    color: var(--wl-green);
-    border: 1px solid #d8e0db;
-    width: 38px;
-    height: 38px;
-    min-height: 38px;
-}
-.occasion-carousel__button:hover { background: var(--wl-green); color: #fff; }
 .occasion-page-track {
     scrollbar-width: none;
     scroll-snap-type: none;
@@ -467,23 +450,21 @@ body:has(.occasion-page) .site-nav:not(.is-over-hero) { background-color: #f4f1e
 .occasion-page-track::-webkit-scrollbar { display: none; }
 .occasion-page-track .home-season-card__media { border-radius: .4rem; }
 .occasion-page-track .home-season-card__name { font-weight: 600; }
-.occasion-budget { background: #faf8f4; border-color: #e1dcd4; }
+.occasion-budget { background: #fff; border-color: #e5e5e5; }
 
-/* Editorial surfaces: warm stone, fine separators, and real photos when supplied. */
+/* Clean white surfaces, fine separators, and real photos when supplied. */
 .occasion-page-hero:not(:has(.occasion-page-hero__art)) { background: #183d32; }
 .occasion-page-hero:not(:has(.occasion-page-hero__art))::before { display: none; }
 .occasion-page { padding-block: 2.25rem 2rem; }
 .occasion-page-section + .occasion-page-section {
     padding-block-start: 2rem;
-    border-top: 1px solid #ded9cf;
+    border-top: 1px solid #e5e5e5;
 }
 .occasion-page-section .section-title { font-size: clamp(1.6rem, 2.7vw, 2.15rem); }
 .occasion-page-section .home-kicker { letter-spacing: normal; }
-.occasion-carousel__controls { margin-bottom: .5rem; }
-.occasion-carousel__button[hidden] { display: none; }
 .occasion-page-track .home-season-card { scroll-snap-align: none; }
 .occasion-page-track .home-season-card__media {
-    background: #e9e4db;
+    background: #fff;
     outline-offset: 2px;
 }
 .occasion-page-track .home-season-card__name { color: #263d32; }
