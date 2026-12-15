@@ -14,20 +14,16 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        // Shopping includes every active occasion, even when its date is not confirmed.
+        // Keep all personal occasions; only show configured public seasons.
+        $seasons = config('occasions.featured');
         $occasions = Occasion::active()->get();
         $publicOccasions = $occasions->where('is_personal', false)
-            ->sortBy(fn (Occasion $occasion) => $occasion->nextDate()?->timestamp ?? PHP_INT_MAX)
+            ->whereIn('slug', $seasons)
+            ->sortBy(fn (Occasion $occasion) => array_search($occasion->slug, $seasons, true))
             ->values();
         $personalOccasions = $occasions->where('is_personal', true)->sortBy('name')->values();
 
-        $seasonal = $publicOccasions
-            ->map(fn (Occasion $o) => ['occasion' => $o, 'date' => $o->nextDate()])
-            ->filter(fn ($s) => $s['date'] !== null)
-            ->sortBy('date')->take(4)->values();
-
         return view('pages.public.home', [
-            'seasonal' => $seasonal,
             'publicOccasions' => $publicOccasions,
             'personalOccasions' => $personalOccasions,
             'categories' => Category::active()->withCount(['products' => fn ($q) => $q->available()])->get(),
