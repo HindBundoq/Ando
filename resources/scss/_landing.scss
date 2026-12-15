@@ -434,8 +434,8 @@
 }
 
 /* A clean white storefront canvas; keep the seasonal color in photos and accents. */
-main:has(.occasion-page) { background: #fff; }
-body:has(.occasion-page) .site-nav:not(.is-over-hero) { background-color: #fff; }
+main:has(.occasion-page) { background: #f4f1eb; }
+body:has(.occasion-page) .site-nav:not(.is-over-hero) { background-color: #f4f1eb; }
 .occasion-page-hero:has(.occasion-page-hero__art)::before {
     box-shadow: inset 0 80px 80px -60px rgba(0,0,0,.6);
 }
@@ -460,10 +460,32 @@ body:has(.occasion-page) .site-nav:not(.is-over-hero) { background-color: #fff; 
 .occasion-carousel__button:hover { background: var(--wl-green); color: #fff; }
 .occasion-page-track {
     scrollbar-width: none;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
     overscroll-behavior-inline: contain;
 }
 .occasion-page-track::-webkit-scrollbar { display: none; }
-.occasion-page-track .home-season-card__media { border-radius: .5rem; }
+.occasion-page-track .home-season-card__media { border-radius: .4rem; }
 .occasion-page-track .home-season-card__name { font-weight: 600; }
-.occasion-budget { background: #f6f8f6; border-color: #e4ebe5; }
+.occasion-budget { background: #faf8f4; border-color: #e1dcd4; }
+
+/* Editorial surfaces: warm stone, fine separators, and real photos when supplied. */
+.occasion-page-hero:not(:has(.occasion-page-hero__art)) { background: #183d32; }
+.occasion-page-hero:not(:has(.occasion-page-hero__art))::before { display: none; }
+.occasion-page { padding-block: 2.25rem 2rem; }
+.occasion-page-section + .occasion-page-section {
+    padding-block-start: 2rem;
+    border-top: 1px solid #ded9cf;
+}
+.occasion-page-section .section-title { font-size: clamp(1.6rem, 2.7vw, 2.15rem); }
+.occasion-page-section .home-kicker { letter-spacing: normal; }
+.occasion-carousel__controls { margin-bottom: .5rem; }
+.occasion-carousel__button[hidden] { display: none; }
+.occasion-page-track .home-season-card { scroll-snap-align: none; }
+.occasion-page-track .home-season-card__media {
+    background: #e9e4db;
+    outline-offset: 2px;
+}
+.occasion-page-track .home-season-card__name { color: #263d32; }
+.occasion-page-track .is-selected .home-season-card__name { color: var(--wl-cherry); }
+.occasion-page-track .occasion-card-count { color: #746c61; }
