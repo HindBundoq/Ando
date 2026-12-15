@@ -11,9 +11,27 @@
     transition: background-color .25s;
 }
 
+// Over the hero, navigation scrolls away naturally with the page.
 .site-nav--overlay {
-    position: fixed;
+    position: absolute;
     inset-inline: 0;
+}
+
+// Once the entire hero leaves the viewport, navigation becomes fixed.
+.site-nav--overlay.is-past-hero {
+    position: fixed;
+    --nav-bg: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .07);
+    animation: nav-slide-in .25s ease-out both;
+}
+
+@keyframes nav-slide-in {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-nav--overlay.is-past-hero { animation: none; }
 }
 
 .site-nav.is-over-hero {
