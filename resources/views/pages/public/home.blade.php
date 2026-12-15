@@ -1,7 +1,7 @@
-<x-layouts.app>
+<x-layouts.app :hero-nav="true" nav-tone="dark">
     {{-- Video hero: the gradient is the fallback when no video is installed. --}}
     <section class="hero container container-wide" aria-labelledby="hero-title">
-        <div class="wishly-hero">
+        <div class="wishly-hero" data-nav-hero>
             @if(is_file(public_path('videos/christmas.mp4')))
                 <video class="wishly-hero__video" data-hero-video muted loop playsinline preload="none" aria-hidden="true"
                        src="{{ asset('videos/christmas.mp4') }}"></video>
