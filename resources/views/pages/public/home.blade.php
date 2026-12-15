@@ -55,14 +55,23 @@
             </div>
 
             @if($publicOccasions->isNotEmpty())
-                <div class="row g-3 mb-4">
+                <div class="home-season-row mb-4" tabindex="0" role="region" aria-label="{{ __('Seasonal occasions') }}">
                     @foreach($publicOccasions as $occasion)
-                        <div class="col-6 col-sm-4 col-lg-2">
-                            <a class="season-card" data-season="{{ $occasion->slug }}" href="{{ route('products.index', ['occasion' => $occasion->slug]) }}">
-                                <i class="bi bi-{{ config('occasions.icons.'.$occasion->slug, 'gift') }}" aria-hidden="true"></i>
-                                <span>{{ __($occasion->name) }}</span>
-                            </a>
-                        </div>
+                        @php
+                            $photo = 'images/occasions/'.$occasion->slug.'.webp';
+                            $artwork = 'images/occasions/'.$occasion->slug.'.svg';
+                            // Prefer an administrator's own image, then a local photo, then our artwork.
+                            $customImage = $occasion->image_path && !str_starts_with($occasion->image_path, 'demo/');
+                            $image = $customImage
+                                ? \App\Support\ImageStore::url($occasion->image_path)
+                                : asset(is_file(public_path($photo)) ? $photo : $artwork);
+                        @endphp
+                        <a class="home-season-card" href="{{ route('products.index', ['occasion' => $occasion->slug]) }}">
+                            <span class="home-season-card__media">
+                                <img src="{{ $image }}" alt="" width="480" height="320" loading="lazy">
+                            </span>
+                            <span class="home-season-card__name">{{ __($occasion->name) }}</span>
+                        </a>
                     @endforeach
                 </div>
             @endif
