@@ -30,7 +30,7 @@ class UserOccasionController extends Controller
             ['remind_followers' => $request->boolean('remind_followers')],
         );
 
-        return back()->with('success', 'Occasion added.');
+        return back()->with('success', __('Occasion added.'));
     }
 
     public function update(Request $request, UserOccasion $userOccasion): RedirectResponse
@@ -39,7 +39,7 @@ class UserOccasionController extends Controller
 
         $userOccasion->update(['remind_followers' => $request->boolean('remind_followers')]);
 
-        return back()->with('success', $userOccasion->remind_followers ? 'Followers will be reminded.' : 'Reminders turned off for this occasion.');
+        return back()->with('success', $userOccasion->remind_followers ? __('Followers will be reminded.') : __('Reminders turned off for this occasion.'));
     }
 
     public function destroy(Request $request, UserOccasion $userOccasion): RedirectResponse
@@ -48,7 +48,7 @@ class UserOccasionController extends Controller
 
         $userOccasion->delete();
 
-        return back()->with('success', 'Occasion removed.');
+        return back()->with('success', __('Occasion removed.'));
     }
 
     private function validated(Request $request): array
