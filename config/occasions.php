@@ -1,6 +1,32 @@
 <?php
 
 return [
-    // Ordered storefront seasons. Change this list as the season changes.
-    'featured' => ['christmas', 'ramadan', 'eid-al-fitr'],
+    // Ordered public occasions shown in the storefront.
+    'featured' => [
+        'christmas',
+        'ramadan',
+        'new-year',
+        'independence-day',
+        'valentines-day',
+        'mothers-day',
+        'eid-al-fitr',
+        'teachers-day',
+        'eid-al-adha',
+        'palm-sunday',
+        'jordanian-flag-day',
+    ],
+
+    'icons' => [
+        'christmas' => 'tree',
+        'ramadan' => 'moon-stars',
+        'new-year' => 'stars',
+        'independence-day' => 'flag',
+        'valentines-day' => 'heart',
+        'mothers-day' => 'flower1',
+        'eid-al-fitr' => 'moon-stars',
+        'teachers-day' => 'book',
+        'eid-al-adha' => 'gift',
+        'palm-sunday' => 'flower2',
+        'jordanian-flag-day' => 'flag',
+    ],
 ];
