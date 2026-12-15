@@ -244,3 +244,59 @@
 @media (max-width: 575.98px) {
     .home-occasion-track { grid-auto-columns: 135px; gap: .75rem; }
 }
+
+/* Three storefront seasons and a compact personal occasion picker. */
+.season-card {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    background: var(--wl-green);
+    color: #fff;
+    border-radius: 1rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.25rem;
+    padding: 1rem;
+    transition: transform .2s;
+}
+.season-card[data-season="christmas"] { background: var(--wl-cherry); }
+.season-card[data-season="eid-al-fitr"] { background: var(--wl-cherry-dark); }
+.season-card i { font-size: 2rem; color: var(--wl-gold); }
+.season-card:hover { transform: translateY(-3px); color: #fff; }
+.occasion-bubble { position: relative; max-width: 680px; }
+.occasion-bubble__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .8rem 1.2rem;
+    border: 1px solid var(--wl-green);
+    border-radius: 999px;
+    color: var(--wl-green);
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+.occasion-bubble__toggle::-webkit-details-marker { display: none; }
+.occasion-bubble[open] .occasion-bubble__toggle { color: #fff; background: var(--wl-green); }
+.occasion-bubble__panel {
+    margin-top: .7rem;
+    padding: 1rem;
+    border: 1px solid var(--wl-border);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: var(--wl-shadow);
+}
+.occasion-bubble__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    max-height: 240px;
+    overflow-y: auto;
+    margin-block: .9rem;
+}
+.occasion-bubble__list [hidden] { display: none !important; }
+.occasion-bubble__manage { display: inline-block; font-weight: 700; }
