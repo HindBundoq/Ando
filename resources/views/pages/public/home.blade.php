@@ -41,95 +41,103 @@
             @endif
         </div>
 
-        @if($seasonal->isNotEmpty())
-            <div class="container container-wide d-flex flex-wrap align-items-center gap-2 mt-3">
-                <span class="text-secondary small">{{ __('Upcoming occasions') }}:</span>
+    </section>
+
+    {{-- Upcoming occasions, sourced from the existing occasion calendar. --}}
+    @if($seasonal->isNotEmpty())
+        <section class="home-section container container-wide" aria-labelledby="occasion-title">
+            <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <p class="home-kicker mb-1">{{ __('Make it memorable') }}</p>
+                    <h2 class="section-title mb-0" id="occasion-title">{{ __('Shop by occasion') }}</h2>
+                </div>
+                <a href="{{ route('occasions.index') }}" class="fw-semibold">{{ __('All occasions') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="row g-3">
                 @foreach($seasonal as $s)
-                    <a class="chip" href="{{ route('products.index', ['occasion' => $s['occasion']->slug]) }}">
-                        {{ $s['occasion']->name }}
-                    </a>
+                    <div class="col-6 col-lg-3">
+                        <a class="home-occasion" href="{{ route('products.index', ['occasion' => $s['occasion']->slug]) }}">
+                            <span class="home-occasion__media">
+                                @if($image = \App\Support\ImageStore::url($s['occasion']->image_path))
+                                    <img src="{{ $image }}" alt="" loading="lazy">
+                                @else
+                                    <i class="bi bi-gift" aria-hidden="true"></i>
+                                @endif
+                            </span>
+                            <span>{{ $s['occasion']->name }}</span>
+                        </a>
+                    </div>
                 @endforeach
             </div>
-        @endif
-    </section>
+        </section>
+    @endif
 
-    {{-- Bento: categories and the occasions people save. --}}
-    <section class="page-section container container-wide" aria-labelledby="browse-title">
-        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4" data-reveal>
+    <section class="home-section home-products container container-wide" aria-labelledby="new-title">
+        <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
             <div>
-                <h2 class="section-title mb-1" id="browse-title">Find the right gift, faster</h2>
-                <p class="lead-muted mb-0">Shop by what they love or by the moment you're celebrating.</p>
+                <p class="home-kicker mb-1">{{ __('Thoughtfully chosen') }}</p>
+                <h2 class="section-title mb-0" id="new-title">{{ __('Gifts worth giving') }}</h2>
             </div>
-            <a href="{{ route('products.index') }}" class="btn btn-light">See all gifts <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </div>
-        @php($tones = ['#fbe3e8', '#f6ead9', '#ece6f6', '#e3f0ec'])
-        @php($icons = ['electronics' => 'headphones', 'fashion-accessories' => 'handbag', 'beauty-self-care' => 'flower1', 'home-decor' => 'lamp'])
-        <div class="bento" data-reveal>
-            @foreach($categories as $i => $category)
-                <a href="{{ route('products.index', ['category' => $category->slug]) }}" class="bento-tile {{ $i === 0 ? 'span-2 row-2' : '' }}" style="background:{{ $tones[$i % 4] }}">
-                    @php($img = \App\Support\ImageStore::url($category->image_path))
-                    @if($i === 0 && $img)<img src="{{ $img }}" alt="" class="position-absolute top-0 end-0 h-100 opacity-75" style="width:55%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 40%)" loading="lazy">@endif
-                    <i class="bi bi-{{ $icons[$category->slug] ?? 'gift' }} text-cherry mb-auto position-relative" aria-hidden="true"></i>
-                    <span class="position-relative">
-                        <span class="d-block fw-bold {{ $i === 0 ? 'fs-3' : 'fs-5' }}" style="font-family:var(--wl-font-display)">{{ $category->name }}</span>
-                        <span class="text-secondary">{{ $category->products_count }} {{ Str::plural('gift', $category->products_count) }}</span>
-                    </span>
-                </a>
-            @endforeach
-            <a href="{{ route('occasions.index') }}" class="bento-tile span-2 bg-gradient-brand">
-                <i class="bi bi-calendar-heart mb-auto" aria-hidden="true"></i>
-                <span class="fw-bold fs-4" style="font-family:var(--wl-font-display)">Never miss a birthday again</span>
-                <span class="opacity-75">Save {{ $personalOccasions->pluck('name')->take(3)->implode(', ') }} and more. Friends get a reminder 3 days before.</span>
-            </a>
-        </div>
-    </section>
-
-    {{-- How group gifting works, drawn as one ribbon tying the steps. --}}
-    <section class="page-section bg-white border-top border-bottom" aria-labelledby="together-title">
-        <div class="container container-wide">
-            <div class="text-center mx-auto mb-5" style="max-width:640px" data-reveal>
-                <h2 class="section-title" id="together-title">Big wish? Wrap it together.</h2>
-                <p class="lead-muted mb-0">Gift Together lets friends split one gift. Each person pays their share; nobody chases anyone for money. {{ $groupGiftCount }} {{ Str::plural('gift', $groupGiftCount) }} fully funded so far.</p>
-            </div>
-            <ol class="ribbon-steps list-unstyled mb-0" data-reveal>
-                @foreach([
-                    ['heart', 'Find the wish', 'Open a friend\'s wishlist and pick the gift they saved.'],
-                    ['people', 'Start Gift Together', 'Share the link. Friends join with any amount from 1 JOD.'],
-                    ['graph-up-arrow', 'Watch it fill', 'Progress updates live. If the deadline passes, everyone is refunded.'],
-                    ['truck', 'We deliver', 'When it is fully funded, the store prepares it and we deliver it.'],
-                ] as [$icon, $head, $text])
-                    <li class="ribbon-step">
-                        <span class="ribbon-step__knot"><i class="bi bi-{{ $icon }}" aria-hidden="true"></i></span>
-                        <div>
-                            <h3 class="h5 mb-1">{{ $head }}</h3>
-                            <p class="text-secondary mb-0">{{ $text }}</p>
-                        </div>
-                    </li>
-                @endforeach
-            </ol>
-        </div>
-    </section>
-
-    <section class="page-section container container-wide" aria-labelledby="new-title">
-        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4" data-reveal>
-            <h2 class="section-title mb-0" id="new-title">Fresh from our stores</h2>
-            <a href="{{ route('products.index') }}" class="btn btn-light">Discover more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="{{ route('products.index') }}" class="fw-semibold">{{ __('View all gifts') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
         @if($featured->isEmpty())
-            <x-empty title="Gifts are on their way" text="Stores are adding their first gifts. Check back soon." />
+            <x-empty :title="__('Gifts are on their way')" :text="__('Check back soon.')" />
         @else
-            <div class="row g-3 g-lg-4" data-reveal>
-                @foreach($featured as $product)
-                    <div class="col-6 col-md-4 col-lg-3"><x-gift-card :product="$product" :tag="$product->category->name" /></div>
+            <div class="row g-3 g-lg-4">
+                @foreach($featured->take(4) as $product)
+                    <div class="col-6 col-lg-3"><x-gift-card :product="$product" :tag="$product->category->name" /></div>
                 @endforeach
             </div>
         @endif
+
+        <div class="row g-2 mt-4">
+            @foreach($categories as $category)
+                <div class="col-6 col-lg-3">
+                    <a class="home-category" href="{{ route('products.index', ['category' => $category->slug]) }}">
+                        <span>{{ $category->name }}</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            @endforeach
+        </div>
+    </section>
+
+    <section class="home-section home-together" aria-labelledby="together-title">
+        <div class="container container-wide">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-5">
+                    <p class="home-kicker mb-2">{{ __('Better together') }}</p>
+                    <h2 class="section-title" id="together-title">{{ __('One gift. Many hearts.') }}</h2>
+                    <p class="mb-0">{{ __('Bring friends together to fund a gift someone truly wishes for.') }}</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        @foreach([
+                            ['heart', 'Choose a wish', 'Pick a gift from a wishlist.'],
+                            ['people', 'Invite friends', 'Share the link and contribute.'],
+                            ['gift', 'Make their day', 'We prepare and deliver the funded gift.'],
+                        ] as [$icon, $label, $description])
+                            <div class="col-sm-4 home-step">
+                                <i class="bi bi-{{ $icon }}" aria-hidden="true"></i>
+                                <h3 class="h6 text-white mt-3">{{ __($label) }}</h3>
+                                <p class="small mb-0">{{ __($description) }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     @if($stores->isNotEmpty())
-        <section class="page-section pt-0 container container-wide" aria-labelledby="stores-title">
-            <h2 class="section-title mb-4" id="stores-title" data-reveal>Local stores, carefully chosen</h2>
-            <div class="row g-3" data-reveal>
+        <section class="home-section container container-wide" aria-labelledby="stores-title">
+            <div class="d-flex align-items-end justify-content-between gap-3 mb-4">
+                <div>
+                    <p class="home-kicker mb-1">{{ __('Made close to home') }}</p>
+                    <h2 class="section-title mb-0" id="stores-title">{{ __('Discover local stores') }}</h2>
+                </div>
+                <a href="{{ route('stores.index') }}" class="fw-semibold">{{ __('All stores') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="row g-3">
                 @foreach($stores as $store)
                     <div class="col-sm-6 col-lg-3">@include('pages.public.stores._card', ['store' => $store])</div>
                 @endforeach
@@ -137,14 +145,15 @@
         </section>
     @endif
 
-    <section class="container container-wide" aria-label="Get started">
-        <div class="aurora p-4 p-md-5 text-center" style="border-radius:var(--wl-radius-xl)" data-reveal>
-            <h2 class="section-title">Your next gift starts with a wish</h2>
-            <p class="lead-muted mx-auto" style="max-width:520px">Create your wishlist in a minute, follow your friends and let Wishly remind you before every special day.</p>
-            <div class="d-flex justify-content-center flex-wrap gap-2">
-                @guest<a href="{{ route('register') }}" class="btn btn-primary btn-lg">Create my wishlist</a>@endguest
-                <a href="{{ route('vendor.apply') }}" class="btn btn-glass btn-lg">Sell your gifts on Wishly</a>
+    @guest
+        <section class="container container-wide">
+            <div class="home-vendor d-flex flex-wrap justify-content-between align-items-center gap-4">
+                <div>
+                    <h2 class="section-title">{{ __('Own a store in Jordan?') }}</h2>
+                    <p class="mb-0">{{ __('Bring your gifts to the people who are looking for them.') }}</p>
+                </div>
+                <a href="{{ route('vendor.apply') }}" class="btn btn-light">{{ __('Sell on Wishly') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
-        </div>
-    </section>
+        </section>
+    @endguest
 </x-layouts.app>
