@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'bare' => false])
+@props(['title' => null, 'description' => null, 'bare' => false, 'heroNav' => false, 'navTone' => 'dark'])
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +8,8 @@
     <a href="#main" class="skip-link">Skip to content</a>
     @php($user = auth()->user())
 
-    <header class="site-nav">
+    <header class="site-nav {{ $heroNav ? 'site-nav--overlay is-over-hero' : '' }}"
+        @if($heroNav) data-hero-navbar data-nav-tone="{{ $navTone === 'light' ? 'light' : 'dark' }}" @endif>
         <nav class="navbar navbar-expand-lg nav-shell glass" aria-label="Main">
             <a href="{{ $user?->isPersonal() ? route('feed') : route('home') }}" class="navbar-brand p-0 me-3" aria-label="Wishly home"><x-logo /></a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
@@ -56,7 +57,7 @@
                             </ul>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" class="btn btn-link text-decoration-none fw-semibold text-body">Log in</a>
+                        <a href="{{ route('login') }}" class="btn btn-link text-decoration-none fw-semibold nav-login">Log in</a>
                         <a href="{{ route('register') }}" class="btn btn-primary">Start your wishlist</a>
                     @endauth
                 </div>
@@ -64,7 +65,7 @@
         </nav>
     </header>
 
-    <main id="main" class="flex-grow-1 {{ $bare ? '' : 'page-enter' }}" tabindex="-1">
+    <main id="main" class="flex-grow-1 {{ $bare || $heroNav ? '' : 'page-enter' }} {{ $heroNav ? 'has-hero-nav' : '' }}" tabindex="-1">
         {{ $slot }}
     </main>
 
