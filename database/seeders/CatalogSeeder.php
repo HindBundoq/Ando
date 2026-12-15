@@ -38,5 +38,7 @@ class CatalogSeeder extends Seeder
                 'image_path' => "demo/occasions/{$slug}.svg", 'is_active' => true,
             ]);
         }
+
+        $this->call(JordanOccasionSeeder::class);
     }
 }
