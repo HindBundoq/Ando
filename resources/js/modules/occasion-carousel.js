@@ -4,7 +4,6 @@ export function initOccasionCarousel() {
     if (!carousel) return;
 
     const track = carousel.querySelector('[data-occasion-track]');
-    const pause = carousel.querySelector('[data-occasion-pause]');
     const originals = Array.from(track.children);
     if (originals.length < 2) return;
 
@@ -14,6 +13,7 @@ export function initOccasionCarousel() {
     const speed = 28; // pixels per second
 
     let paused = motion.matches;
+    // Keyboard users can pause/resume with Space when the strip itself has focus.
     let hovering = false;
     let interacting = false;
     let focused = false;
@@ -36,17 +36,10 @@ export function initOccasionCarousel() {
     track.prepend(...before);
     track.append(...after);
 
-    function updatePause() {
-        pause.setAttribute('aria-label', paused ? pause.dataset.playLabel : pause.dataset.pauseLabel);
-        pause.setAttribute('aria-pressed', String(paused));
-        pause.querySelector('i').className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
-    }
-
     function measure() {
         cycle = Math.abs(originals[0].getBoundingClientRect().left - after[0].getBoundingClientRect().left);
         position = cycle;
         track.scrollLeft = sign * position;
-        pause.hidden = cycle <= track.clientWidth;
     }
 
     function move(time) {
@@ -70,11 +63,12 @@ export function initOccasionCarousel() {
         requestAnimationFrame(move);
     }
 
-    pause.addEventListener('click', () => {
-        paused = !paused;
-        updatePause();
+    track.addEventListener('keydown', event => {
+        if (event.target === track && event.code === 'Space') {
+            event.preventDefault();
+            paused = !paused;
+        }
     });
-
     track.addEventListener('mouseenter', () => { hovering = true; });
     track.addEventListener('mouseleave', () => { hovering = false; });
     track.addEventListener('pointerdown', () => { interacting = true; });
@@ -87,11 +81,9 @@ export function initOccasionCarousel() {
 
     motion.addEventListener('change', event => {
         paused = event.matches;
-        updatePause();
     });
     window.addEventListener('resize', measure);
 
-    updatePause();
     measure();
     requestAnimationFrame(move);
 }
