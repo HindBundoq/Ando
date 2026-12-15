@@ -7,6 +7,8 @@ use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\User;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/locale', [\App\Http\Controllers\LocaleController::class, 'update'])->name('locale.update');
+
 // Public pages
 Route::get('/search', [Public\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search.index');
 Route::get('/', [Public\HomeController::class, 'index'])->name('home');
