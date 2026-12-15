@@ -79,10 +79,11 @@ function initAdaptiveNavbar() {
     if (!navbar || !hero) return;
 
     function updateNavbar() {
-        const nav = navbar.getBoundingClientRect();
-        const background = hero.getBoundingClientRect();
-        const overlapsHero = background.top <= nav.top && background.bottom > nav.bottom;
-        navbar.classList.toggle('is-over-hero', overlapsHero);
+        // Wait until the entire hero has scrolled out of the viewport.
+        const pastHero = hero.getBoundingClientRect().bottom <= 0;
+
+        navbar.classList.toggle('is-over-hero', !pastHero);
+        navbar.classList.toggle('is-past-hero', pastHero);
     }
 
     window.addEventListener('scroll', updateNavbar, { passive: true });
