@@ -43,32 +43,57 @@
 
     </section>
 
-    {{-- Upcoming occasions, sourced from the existing occasion calendar. --}}
-    @if($seasonal->isNotEmpty())
+    {{-- All active occasions, with compact scrollable rows. --}}
+    @if($publicOccasions->isNotEmpty() || $personalOccasions->isNotEmpty())
         <section class="home-section container container-wide" aria-labelledby="occasion-title">
-            <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                 <div>
                     <p class="home-kicker mb-1">{{ __('Make it memorable') }}</p>
                     <h2 class="section-title mb-0" id="occasion-title">{{ __('Shop by occasion') }}</h2>
                 </div>
                 <a href="{{ route('occasions.index') }}" class="fw-semibold">{{ __('All occasions') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <div class="row g-3">
-                @foreach($seasonal as $s)
-                    <div class="col-6 col-lg-3">
-                        <a class="home-occasion" href="{{ route('products.index', ['occasion' => $s['occasion']->slug]) }}">
-                            <span class="home-occasion__media">
-                                @if($image = \App\Support\ImageStore::url($s['occasion']->image_path))
-                                    <img src="{{ $image }}" alt="" loading="lazy">
-                                @else
-                                    <i class="bi bi-gift" aria-hidden="true"></i>
-                                @endif
-                            </span>
-                            <span>{{ $s['occasion']->name }}</span>
-                        </a>
+
+            @foreach([['Public & seasonal occasions', $publicOccasions], ['Personal occasions', $personalOccasions]] as [$label, $items])
+                @if($items->isNotEmpty())
+                    <div class="occasion-group">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                            <h3 class="h6 mb-0">{{ __($label) }}</h3>
+                            <span class="small text-secondary">{{ $items->count() }} {{ __('occasions') }}</span>
+                        </div>
+                        <div class="home-occasion-track" tabindex="0" role="region" aria-label="{{ __($label) }}">
+                            @foreach($items as $occasion)
+                                @php($image = \App\Support\ImageStore::url($occasion->image_path))
+                                @php($icon = match ($occasion->slug) {
+                                    'ramadan', 'eid-al-fitr', 'eid-al-adha', 'islamic-new-year', 'mawlid', 'isra-and-miraj', 'hajj-return', 'umrah-return' => 'moon-stars',
+                                    'christmas', 'christmas-eve', 'orthodox-christmas' => 'tree',
+                                    'easter', 'orthodox-easter', 'palm-sunday' => 'flower1',
+                                    'independence-day', 'jordanian-flag-day' => 'flag',
+                                    'graduation', 'tawjihi-success', 'academic-achievement', 'teachers-day' => 'mortarboard',
+                                    'birthday' => 'cake2',
+                                    'wedding', 'wedding-anniversary', 'engagement', 'henna-night', 'valentines-day' => 'heart',
+                                    'housewarming' => 'house-heart',
+                                    'new-baby', 'baby-shower', 'aqiqah' => 'balloon-heart',
+                                    'new-job', 'promotion', 'retirement', 'labour-day' => 'briefcase',
+                                    'new-business' => 'shop',
+                                    'mothers-day', 'fathers-day', 'womens-day' => 'people',
+                                    default => 'gift',
+                                })
+                                <a class="home-occasion" href="{{ route('products.index', ['occasion' => $occasion->slug]) }}">
+                                    <span class="home-occasion__media">
+                                        @if($image)
+                                            <img src="{{ $image }}" alt="" loading="lazy">
+                                        @else
+                                            <i class="bi bi-{{ $icon }}" aria-hidden="true"></i>
+                                        @endif
+                                    </span>
+                                    <span>{{ __($occasion->name) }}</span>
+                                </a>
+                            @endforeach
+                        </div>
                     </div>
-                @endforeach
-            </div>
+                @endif
+            @endforeach
         </section>
     @endif
 
