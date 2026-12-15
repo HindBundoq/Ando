@@ -1,12 +1,18 @@
 @php($logo = \App\Support\ImageStore::url($store->logo_path))
-<a href="{{ route('stores.show', $store) }}" class="surface d-flex align-items-center gap-3 p-3 text-decoration-none text-body h-100 gift-card" style="flex-direction:row">
-    @if($logo)
-        <img src="{{ $logo }}" alt="" width="56" height="56" class="rounded-4 object-fit-cover flex-shrink-0" loading="lazy">
-    @else
-        <span class="avatar rounded-4" style="width:56px;height:56px;font-size:1.3rem;border-radius:1rem!important">{{ mb_substr($store->name, 0, 1) }}</span>
-    @endif
-    <span class="min-w-0">
-        <span class="d-block fw-bold text-truncate" style="font-family:var(--wl-font-display)">{{ $store->name }}</span>
-        <span class="small text-secondary"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ $store->governorate }} · {{ $store->products_count ?? $store->products()->count() }} gifts</span>
-    </span>
+<a class="storefront-store-card" href="{{ route('stores.show', $store) }}">
+    <div class="storefront-store-card__top">
+        @if($logo)
+            <img src="{{ $logo }}" alt="" width="72" height="72" loading="lazy">
+        @else
+            <span class="store-initial">{{ mb_substr($store->name, 0, 1) }}</span>
+        @endif
+        <span class="storefront-store-card__verified"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> {{ __('Verified') }}</span>
+    </div>
+    <h3>{{ $store->name }}</h3>
+    <span class="storefront-store-card__location"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ __($store->governorate) }}</span>
+    @if($store->description)<p>{{ Str::limit($store->description, 105) }}</p>@endif
+    <div class="storefront-store-card__bottom">
+        <span>{{ __(':count gifts found', ['count' => $store->products_count ?? $store->products()->available()->count()]) }}</span>
+        <span>{{ __('Visit store') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </div>
 </a>
