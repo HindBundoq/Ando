@@ -1,17 +1,13 @@
 @props(['size' => 34, 'word' => true, 'light' => false])
-{{-- Wishly mark: a gift box whose bow forms a heart. --}}
+{{-- Animated gift mark, inspired by the approved visual reference. --}}
 <span {{ $attributes->merge(['class' => 'brand-mark']) }} @if($light) style="color:#fff" @endif>
-    <svg width="{{ $size }}" height="{{ $size }}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <defs>
-            <linearGradient id="wl-g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#c2415c"/><stop offset="1" stop-color="#8a2539"/>
-            </linearGradient>
-        </defs>
-        <rect x="6" y="20" width="36" height="22" rx="6" fill="url(#wl-g)"/>
-        <rect x="4" y="15" width="40" height="9" rx="4.5" fill="#d9667e"/>
-        <rect x="21.5" y="15" width="5" height="27" fill="#fbeff1" opacity=".9"/>
-        <path d="M24 15c-2.4-3.9-9.6-5.6-10.6-1.4-.7 3 3.6 4.4 10.6 1.4Zm0 0c2.4-3.9 9.6-5.6 10.6-1.4.7 3-3.6 4.4-10.6 1.4Z" fill="#a8324a"/>
-        <circle cx="24" cy="15" r="2.6" fill="#fbeff1"/>
+    <svg class="brand-gift" width="{{ $size }}" height="{{ $size }}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect x="7" y="19" width="34" height="25" rx="7" fill="var(--wl-cherry)"/>
+        <g class="brand-gift__lid" fill="var(--wl-cherry-dark)">
+            <rect x="4" y="13" width="40" height="10" rx="5"/>
+            <path d="M24 14C10 14 10 3 17 5c3 1 6 5 7 9Zm0 0C38 14 38 3 31 5c-3 1-6 5-7 9Z"/>
+        </g>
+        <path class="brand-gift__heart" fill="#fff" d="M24 37c-2-2-8-6-8-10a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 4-6 8-8 10Z"/>
     </svg>
-    @if($word)<span class="brand-word">Wishly</span>@endif
+    @if($word)<span class="brand-word">wishly</span>@endif
 </span>
