@@ -8,6 +8,7 @@ use App\Http\Controllers\User;
 use Illuminate\Support\Facades\Route;
 
 // Public pages
+Route::get('/search', [Public\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search.index');
 Route::get('/', [Public\HomeController::class, 'index'])->name('home');
 Route::get('/discover', [Public\ProductController::class, 'index'])->name('products.index');
 Route::get('/gifts/{product}', [Public\ProductController::class, 'show'])->name('products.show');
