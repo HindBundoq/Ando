@@ -245,9 +245,9 @@
     .home-occasion-track { grid-auto-columns: 135px; gap: .75rem; }
 }
 
-/* Three storefront seasons and a compact personal occasion picker. */
+/* Public occasions and a compact personal occasion picker. */
 .season-card {
-    min-height: 150px;
+    min-height: 116px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -258,12 +258,16 @@
     border-radius: 1rem;
     text-decoration: none;
     font-weight: 700;
-    font-size: 1.25rem;
-    padding: 1rem;
+    font-size: 1rem;
+    text-align: center;
+    padding: .85rem .5rem;
     transition: transform .2s;
 }
-.season-card[data-season="christmas"] { background: var(--wl-cherry); }
-.season-card[data-season="eid-al-fitr"] { background: var(--wl-cherry-dark); }
+.season-card[data-season="christmas"],
+.season-card[data-season="valentines-day"],
+.season-card[data-season="mothers-day"],
+.season-card[data-season="teachers-day"],
+.season-card[data-season="palm-sunday"] { background: var(--wl-cherry); }
 .season-card i { font-size: 2rem; color: var(--wl-gold); }
 .season-card:hover { transform: translateY(-3px); color: #fff; }
 .occasion-bubble { position: relative; max-width: 680px; }
