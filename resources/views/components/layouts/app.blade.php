@@ -29,6 +29,9 @@
                     @endif
                 </ul>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button type="button" class="btn btn-icon nav-search" data-bs-toggle="modal" data-bs-target="#wishlySearch" aria-label="{{ __('Search') }}">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                    </button>
                     @auth
                         @php($unread = $user->unreadNotifications()->count())
                         <a href="{{ route('notifications.index') }}" class="btn btn-glass btn-icon position-relative" aria-label="Notifications{{ $unread ? ", $unread unread" : '' }}">
@@ -101,6 +104,7 @@
         </div>
     </footer>
 
+    <x-global-search />
     @include('partials.flash')
     @include('partials.confirm-modal')
     @stack('scripts')
