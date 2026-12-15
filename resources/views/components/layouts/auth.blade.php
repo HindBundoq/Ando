@@ -17,6 +17,9 @@
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     @include('partials.head', ['title' => $title ?? $heading])
+    @if($themed)
+        <link rel="stylesheet" href="{{ asset('css/auth-christmas.css') }}">
+    @endif
 </head>
 <body class="{{ $themed ? 'auth-screen auth-screen--'.$theme : 'aurora' }} min-vh-100 d-flex flex-column">
     <a href="#main" class="skip-link">{{ __('Skip to content') }}</a>
@@ -24,6 +27,7 @@
         @if($photo)
             <img class="auth-screen__photo" src="{{ asset($photo) }}" alt="" fetchpriority="high">
         @endif
+        <x-auth-snow :theme="$theme" />
         <header class="auth-screen__header">
             <a href="{{ route('home') }}" aria-label="{{ __('Wishly home') }}"><x-logo light /></a>
             <div class="auth-screen__links">
@@ -38,8 +42,12 @@
         </header>
         <main id="main" class="auth-screen__main flex-grow-1">
             <div class="auth-panel">
+                <x-auth-festive-trim :theme="$theme" />
                 <h1>{{ $heading }}</h1>
                 @if($sub)<p class="auth-panel__intro">{{ $sub }}</p>@endif
+                @if($theme === 'signup')
+                    <div class="auth-panel__divider" aria-hidden="true"><i class="bi bi-gift"></i></div>
+                @endif
                 {{ $slot }}
             </div>
         </main>
