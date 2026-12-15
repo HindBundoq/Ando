@@ -20,14 +20,17 @@ class ProductController extends Controller
             'occasion' => ['nullable', 'string', 'max:80'],
             'store' => ['nullable', 'string', 'max:120'],
             'min' => ['nullable', 'numeric', 'min:0'],
-            'max' => ['nullable', 'numeric', 'min:0'],
+            'max' => ['nullable', 'numeric', 'min:0', ...($request->filled('min') ? ['gte:min'] : [])],
             'sort' => ['nullable', 'in:newest,price_asc,price_desc'],
         ]);
 
         $products = Product::available()->with(['store', 'category'])
             ->withAvg('approvedReviews as rating', 'rating')
+            ->withCount('approvedReviews')
             ->when($filters['q'] ?? null, fn ($q, $term) => $q->where(fn ($w) => $w
-                ->where('name', 'like', "%{$term}%")->orWhere('description', 'like', "%{$term}%")))
+                ->where('name', 'like', "%{$term}%")
+                ->orWhere('description', 'like', "%{$term}%")
+                ->orWhereHas('store', fn ($store) => $store->where('name', 'like', "%{$term}%"))))
             ->when($filters['category'] ?? null, fn ($q, $slug) => $q->whereHas('category', fn ($c) => $c->where('slug', $slug)))
             ->when($filters['occasion'] ?? null, fn ($q, $slug) => $q->whereHas('occasions', fn ($o) => $o->where('slug', $slug)))
             ->when($filters['store'] ?? null, fn ($q, $slug) => $q->whereHas('store', fn ($s) => $s->where('slug', $slug)))
@@ -38,7 +41,12 @@ class ProductController extends Controller
             ->latest()
             ->paginate(12)->withQueryString();
 
+        $wishedIds = $request->user()?->isPersonal()
+            ? $request->user()->wishlistItems()->active()->whereIn('product_id', $products->pluck('id'))->pluck('product_id')->all()
+            : [];
+
         return view('pages.public.products.index', [
+            'wishedIds' => $wishedIds,
             'products' => $products,
             'filters' => $filters,
             'categories' => Category::active()->orderBy('name')->get(),
