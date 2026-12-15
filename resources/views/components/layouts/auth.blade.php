@@ -1,5 +1,18 @@
 @props(['title' => null, 'heading', 'sub' => null, 'wide' => false, 'theme' => null])
-@php($themed = in_array($theme, ['signin', 'signup'], true))
+@php
+    $themed = in_array($theme, ['signin', 'signup'], true);
+    $photo = null;
+
+    if ($themed) {
+        foreach (['webp', 'jpg', 'png'] as $extension) {
+            $path = 'images/auth/'.$theme.'.'.$extension;
+            if (is_file(public_path($path))) {
+                $photo = $path;
+                break;
+            }
+        }
+    }
+@endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
@@ -8,11 +21,6 @@
 <body class="{{ $themed ? 'auth-screen auth-screen--'.$theme : 'aurora' }} min-vh-100 d-flex flex-column">
     <a href="#main" class="skip-link">{{ __('Skip to content') }}</a>
     @if($themed)
-        @php
-            $photo = collect(['webp', 'jpg', 'png'])
-                ->map(fn ($extension) => 'images/auth/'.$theme.'.'.$extension)
-                ->first(fn ($path) => is_file(public_path($path)));
-        @endphp
         @if($photo)
             <img class="auth-screen__photo" src="{{ asset($photo) }}" alt="" fetchpriority="high">
         @endif
