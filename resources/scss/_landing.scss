@@ -14,6 +14,91 @@
 
 .float-gift { position: absolute; color: var(--wl-cherry-soft); opacity: .5; animation: wl-float 9s ease-in-out infinite alternate; pointer-events: none; }
 
+// Landing page video hero
+.wishly-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: clamp(480px, 70vh, 680px);
+    padding: clamp(2rem, 6vw, 5rem);
+    border-radius: var(--wl-radius-xl);
+    background: radial-gradient(ellipse at 80% 30%, var(--wl-rose), transparent 55%), var(--wl-cherry-dark);
+    color: #fff;
+}
+
+.wishly-hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    z-index: -2;
+}
+
+.wishly-hero__video.is-ready { opacity: 1; }
+
+.wishly-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(35, 12, 22, .88), rgba(35, 12, 22, .42));
+    z-index: -1;
+}
+
+[dir="rtl"] .wishly-hero::before {
+    background: linear-gradient(270deg, rgba(35, 12, 22, .88), rgba(35, 12, 22, .42));
+}
+
+.wishly-hero__content { max-width: 620px; }
+.wishly-hero__eyebrow { color: var(--wl-gold); font-weight: 600; letter-spacing: .08em; }
+.wishly-hero h1 { color: var(--wl-bg); line-height: 1.15; }
+.wishly-hero h1 span { color: var(--wl-gold); }
+.wishly-hero__description { color: var(--wl-bg); font-size: clamp(1rem, 2vw, 1.2rem); max-width: 48ch; }
+
+.wishly-hero__gift {
+    position: absolute;
+    inset-inline-end: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: clamp(7rem, 17vw, 15rem);
+    color: var(--wl-gold);
+    opacity: .23;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.wishly-hero:has(.is-ready) .wishly-hero__gift { display: none; }
+
+.wishly-hero .btn-gold {
+    background: var(--wl-gold);
+    color: var(--wl-ink);
+    border: 1px solid var(--wl-gold);
+}
+
+.wishly-hero .btn-gold:hover { background: var(--wl-bg); border-color: var(--wl-bg); color: var(--wl-ink); }
+
+.wishly-hero .btn-outline-light:hover { color: var(--wl-ink); }
+
+.wishly-hero__video-toggle {
+    position: absolute;
+    inset-inline-end: 1.25rem;
+    bottom: 1.25rem;
+    background: rgba(35, 12, 22, .65);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .65);
+}
+
+.wishly-hero__video-toggle:hover { background: var(--wl-cherry-dark); color: #fff; }
+
+@media (max-width: 575.98px) {
+    .wishly-hero { min-height: 460px; padding: 2rem 1.4rem 4rem; }
+    .wishly-hero__gift { opacity: .12; inset-inline-end: 5%; }
+    .wishly-hero__video-toggle { bottom: .75rem; inset-inline-end: .75rem; }
+}
+
 // Bento grid
 .bento { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(170px, auto); }
 .bento > * { min-width: 0; }
