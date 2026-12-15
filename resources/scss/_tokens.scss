@@ -1,20 +1,22 @@
-// Wishly design tokens. Every colour, font, radius, shadow and motion value used by the UI is defined here,
-// so a full visual redesign starts (and mostly ends) in this file.
+// Wishly design tokens: shared values for Bootstrap and custom styles.
+// The initial palette is Luxury Christmas. Future themes can override CSS variables.
 
 // Brand
-$wl-cherry: #a8324a;
-$wl-cherry-dark: #8a2539;
-$wl-cherry-soft: #e7a2af;
-$wl-blush: #fbeff1;
-$wl-rose: #d9667e;
-$wl-plum: #4a2433;
+$wl-cherry: #780D30;
+$wl-cherry-dark: #590923;
+$wl-cherry-soft: #D8A4B2;
+$wl-blush: #F0DDE1;
+$wl-rose: #B94C68;
+$wl-plum: #4A182B;
+$wl-green: #123D32;
+$wl-gold: #C5A46D;
 
 // Neutrals
-$wl-ink: #211a1d;
+$wl-ink: #292426;
 $wl-ink-muted: #6b6165;
-$wl-bg: #faf7f7;
+$wl-bg: #FBF7EF;
 $wl-surface: #ffffff;
-$wl-border: #ece3e5;
+$wl-border: #E8DED5;
 
 // Status
 $wl-success: #2f7d5b;
@@ -46,6 +48,8 @@ $wl-duration: .35s;
     --wl-blush: #{$wl-blush};
     --wl-rose: #{$wl-rose};
     --wl-plum: #{$wl-plum};
+    --wl-green: #{$wl-green};
+    --wl-gold: #{$wl-gold};
     --wl-ink: #{$wl-ink};
     --wl-ink-muted: #{$wl-ink-muted};
     --wl-bg: #{$wl-bg};
@@ -55,8 +59,8 @@ $wl-duration: .35s;
     --wl-warning: #{$wl-warning};
     --wl-danger: #{$wl-danger};
     --wl-info: #{$wl-info};
-    --wl-gradient: linear-gradient(135deg, #{$wl-cherry} 0%, #{$wl-rose} 100%);
-    --wl-gradient-soft: linear-gradient(135deg, #fff5f7 0%, #f7eef6 50%, #fdf6f0 100%);
+    --wl-gradient: linear-gradient(135deg, var(--wl-cherry-dark) 0%, var(--wl-cherry) 100%);
+    --wl-gradient-soft: linear-gradient(135deg, var(--wl-bg) 0%, var(--wl-blush) 100%);
     --wl-glass-bg: rgba(255, 255, 255, .62);
     --wl-glass-border: rgba(255, 255, 255, .7);
     --wl-glass-blur: 18px;
