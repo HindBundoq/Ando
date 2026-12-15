@@ -175,7 +175,7 @@
     background: var(--wl-green);
     color: #fff;
 }
-.row > :nth-child(even) > .home-occasion .home-occasion__media { background: var(--wl-cherry); }
+.home-occasion-track .home-occasion:nth-child(even) .home-occasion__media { background: var(--wl-cherry); }
 .home-occasion__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
 .home-occasion__media i { font-size: 2.2rem; }
 .home-occasion:hover img { transform: scale(1.05); }
@@ -219,3 +219,28 @@
 }
 .home-vendor h2 { color: #fff; }
 .home-vendor .btn-light { background: var(--wl-bg); color: var(--wl-cherry); }
+
+/* All occasions remain available without filling the entire homepage. */
+.occasion-group + .occasion-group { margin-top: 1.75rem; }
+.occasion-group h3 { color: var(--wl-green); }
+.home-occasion-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(130px, 17%, 200px);
+    gap: 1rem;
+    overflow-x: auto;
+    padding: .25rem .1rem .85rem;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--wl-green) var(--wl-border);
+    scrollbar-width: thin;
+}
+.home-occasion-track .home-occasion {
+    scroll-snap-align: start;
+    align-content: start;
+    text-align: center;
+    font-size: .95rem;
+}
+.home-occasion-track .home-occasion__media { aspect-ratio: 4 / 3; }
+@media (max-width: 575.98px) {
+    .home-occasion-track { grid-auto-columns: 135px; gap: .75rem; }
+}
