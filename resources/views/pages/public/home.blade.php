@@ -19,7 +19,7 @@
                     {{ __('Discover thoughtful gifts, share your wishlist and celebrate together with local stores across Jordan.') }}
                 </p>
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="{{ route('products.index') }}" class="btn btn-gold btn-lg">
+                    <a href="{{ route('products.index') }}" class="btn btn-hero-primary btn-lg">
                         <i class="bi bi-gift" aria-hidden="true"></i> {{ __('Discover gifts') }}
                     </a>
                     @guest
