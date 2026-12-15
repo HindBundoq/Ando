@@ -25,7 +25,7 @@
     min-height: 100svh;
     padding: clamp(2rem, 6vw, 5rem);
     border-radius: 0;
-    background: radial-gradient(ellipse at 80% 30%, var(--wl-rose), transparent 55%), var(--wl-cherry-dark);
+    background: linear-gradient(115deg, var(--wl-cherry) 0%, var(--wl-green) 75%);
     color: #fff;
 }
 
@@ -47,14 +47,14 @@
     inset: 0;
     background:
         linear-gradient(180deg, rgba(18, 16, 17, .58), transparent 32%),
-        linear-gradient(90deg, rgba(35, 12, 22, .72), rgba(35, 12, 22, .12));
+        linear-gradient(90deg, rgba(18, 61, 50, .78), rgba(18, 61, 50, .08));
     z-index: -1;
 }
 
 [dir="rtl"] .wishly-hero::before {
     background:
         linear-gradient(180deg, rgba(18, 16, 17, .58), transparent 32%),
-        linear-gradient(270deg, rgba(35, 12, 22, .72), rgba(35, 12, 22, .12));
+        linear-gradient(270deg, rgba(18, 61, 50, .78), rgba(18, 61, 50, .08));
 }
 
 .has-hero-nav .hero { padding-top: 0; }
@@ -75,7 +75,7 @@
     font-size: clamp(2.1rem, 3.8vw, 3.5rem);
     line-height: 1.15;
 }
-.wishly-hero h1 span { color: var(--wl-gold); }
+.wishly-hero h1 span { color: #fff; }
 .wishly-hero__description { color: var(--wl-bg); font-size: clamp(1rem, 2vw, 1.2rem); max-width: 48ch; }
 
 .wishly-hero__gift {
@@ -93,12 +93,12 @@
 .wishly-hero:has(.is-ready) .wishly-hero__gift { display: none; }
 
 .wishly-hero .btn-gold {
-    background: var(--wl-gold);
-    color: var(--wl-ink);
-    border: 1px solid var(--wl-gold);
+    background: var(--wl-cherry);
+    color: #fff;
+    border: 1px solid var(--wl-cherry);
 }
 
-.wishly-hero .btn-gold:hover { background: var(--wl-bg); border-color: var(--wl-bg); color: var(--wl-ink); }
+.wishly-hero .btn-gold:hover { background: var(--wl-cherry-dark); border-color: var(--wl-cherry-dark); color: #fff; }
 
 .wishly-hero .btn-outline-light:hover { color: var(--wl-ink); }
 
@@ -118,7 +118,7 @@
     .has-hero-nav .wishly-hero { padding-block-start: 6.5rem; padding-block-end: 4rem; }
     .wishly-hero::before,
     [dir="rtl"] .wishly-hero::before {
-        background: linear-gradient(180deg, rgba(18, 16, 17, .65), rgba(35, 12, 22, .63));
+        background: linear-gradient(180deg, rgba(18, 16, 17, .65), rgba(18, 61, 50, .70));
     }
     .wishly-hero__gift { opacity: .12; inset-inline-end: 5%; }
     .wishly-hero__video-toggle { bottom: .75rem; inset-inline-end: .75rem; }
@@ -148,3 +148,74 @@
 .occasion-tile span { position: relative; z-index: 1; }
 .occasion-tile:hover img { transform: scale(1.06); }
 .occasion-tile:hover { color: #fff; }
+
+/* Minimal home sections: seasonal red and evergreen, with space to breathe. */
+.home-section { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
+.home-section .section-title { color: var(--wl-green); }
+.home-kicker {
+    color: var(--wl-cherry);
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+.home-occasion {
+    display: grid;
+    gap: .65rem;
+    text-decoration: none;
+    color: var(--wl-green);
+    font-weight: 700;
+}
+.home-occasion__media {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: .85rem;
+    background: var(--wl-green);
+    color: #fff;
+}
+.home-occasion:nth-child(even) .home-occasion__media { background: var(--wl-cherry); }
+.home-occasion__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.home-occasion__media i { font-size: 2.2rem; }
+.home-occasion:hover img { transform: scale(1.05); }
+.home-occasion:hover { color: var(--wl-cherry); }
+
+.home-category {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: 1rem;
+    border: 1px solid var(--wl-border);
+    border-radius: .8rem;
+    color: var(--wl-green);
+    background: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+.home-category:hover { border-color: var(--wl-cherry); color: var(--wl-cherry); }
+
+.home-together {
+    background: var(--wl-green);
+    color: #fff;
+}
+.home-together .section-title { color: #fff; }
+.home-together .home-kicker { color: var(--wl-gold); }
+.home-together .home-step i {
+    font-size: 1.8rem;
+    color: var(--wl-gold);
+}
+.home-together .home-step p { color: rgba(255, 255, 255, .83); }
+
+.home-products .gift-card { border-radius: .9rem; }
+.home-products .gift-card__ribbon::before { background: var(--wl-cherry); opacity: .7; }
+.home-products .gift-card__price { color: var(--wl-cherry); }
+.home-vendor {
+    background: var(--wl-cherry);
+    color: #fff;
+    border-radius: 1rem;
+    padding: clamp(2rem, 5vw, 4rem);
+}
+.home-vendor h2 { color: #fff; }
+.home-vendor .btn-light { background: var(--wl-bg); color: var(--wl-cherry); }
