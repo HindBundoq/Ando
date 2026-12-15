@@ -21,9 +21,10 @@
     overflow: hidden;
     display: flex;
     align-items: center;
-    min-height: clamp(480px, 86svh, 680px);
+    min-height: 100vh;
+    min-height: 100svh;
     padding: clamp(2rem, 6vw, 5rem);
-    border-radius: var(--wl-radius-xl);
+    border-radius: 0;
     background: radial-gradient(ellipse at 80% 30%, var(--wl-rose), transparent 55%), var(--wl-cherry-dark);
     color: #fff;
 }
@@ -44,21 +45,30 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(35, 12, 22, .88), rgba(35, 12, 22, .42));
+    background:
+        linear-gradient(180deg, rgba(18, 16, 17, .58), transparent 32%),
+        linear-gradient(90deg, rgba(35, 12, 22, .72), rgba(35, 12, 22, .12));
     z-index: -1;
 }
 
 [dir="rtl"] .wishly-hero::before {
-    background: linear-gradient(270deg, rgba(35, 12, 22, .88), rgba(35, 12, 22, .42));
+    background:
+        linear-gradient(180deg, rgba(18, 16, 17, .58), transparent 32%),
+        linear-gradient(270deg, rgba(35, 12, 22, .72), rgba(35, 12, 22, .12));
 }
 
 .has-hero-nav .hero { padding-top: 0; }
 .has-hero-nav .wishly-hero {
-    padding-block-start: 7.5rem;
-    padding-block-end: 3rem;
+    padding-block-start: 8rem;
+    padding-block-end: 4rem;
 }
 
-.wishly-hero__content { max-width: 720px; }
+.wishly-hero__content {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+}
+.wishly-hero__content h1 { max-width: 24ch; }
 .wishly-hero__eyebrow { color: var(--wl-gold); font-weight: 600; letter-spacing: .08em; }
 .wishly-hero h1 {
     color: var(--wl-bg);
@@ -104,8 +114,12 @@
 .wishly-hero__video-toggle:hover { background: var(--wl-cherry-dark); color: #fff; }
 
 @media (max-width: 575.98px) {
-    .wishly-hero { min-height: 460px; padding: 2rem 1.4rem 4rem; }
+    .wishly-hero { min-height: 100svh; padding: 2rem 1.4rem 4rem; }
     .has-hero-nav .wishly-hero { padding-block-start: 6.5rem; padding-block-end: 4rem; }
+    .wishly-hero::before,
+    [dir="rtl"] .wishly-hero::before {
+        background: linear-gradient(180deg, rgba(18, 16, 17, .65), rgba(35, 12, 22, .63));
+    }
     .wishly-hero__gift { opacity: .12; inset-inline-end: 5%; }
     .wishly-hero__video-toggle { bottom: .75rem; inset-inline-end: .75rem; }
 }
