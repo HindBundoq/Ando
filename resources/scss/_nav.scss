@@ -65,13 +65,14 @@
 }
 
 .site-nav.is-over-hero[data-nav-tone="dark"] .btn-primary {
-    background: var(--wl-gold);
-    color: var(--wl-ink);
+    background: var(--wl-cherry);
+    color: #fff;
     box-shadow: none;
 }
 
 .site-nav.is-over-hero[data-nav-tone="dark"] .btn-primary:hover {
-    background: var(--wl-bg);
+    background: var(--wl-cherry-dark);
+    color: #fff;
 }
 
 // Only an expanded mobile menu needs a solid surface for readability.
@@ -99,6 +100,114 @@
 .brand-mark:hover { color: var(--wl-ink); }
 .nav-badge { position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; font-size: .7rem; line-height: 18px; border-radius: 9px; background: var(--wl-cherry); color: #fff; text-align: center; padding: 0 4px; }
 
-.site-footer { background: var(--wl-plum); color: rgba(255, 255, 255, .8); }
+.site-footer { background: var(--wl-green); color: rgba(255, 255, 255, .8); }
 .site-footer a { color: rgba(255, 255, 255, .85); text-decoration: none; }
 .site-footer a:hover { color: #fff; }
+
+/* Brand motion: a small gift opens and its heart pulses on hover. */
+.brand-mark { font-size: 1.6rem; letter-spacing: -.06em; }
+.brand-gift { flex-shrink: 0; overflow: visible; }
+.brand-gift__lid,
+.brand-gift__heart { transform-box: fill-box; transform-origin: center; }
+.brand-gift__lid { animation: gift-lid 1.1s ease-out; }
+.brand-gift__heart { animation: gift-heart 1.1s ease-out; }
+.brand-mark:hover .brand-gift__lid { animation: gift-lid-hover .65s ease-out; }
+.brand-mark:hover .brand-gift__heart { animation: gift-heart-hover .65s ease-out; }
+
+@keyframes gift-lid {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-5px) rotate(-7deg); }
+}
+@keyframes gift-heart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+@keyframes gift-lid-hover {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-5px) rotate(-7deg); }
+}
+@keyframes gift-heart-hover {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+.site-nav .nav-search {
+    color: var(--nav-text);
+    background: transparent;
+    border: 1px solid currentColor;
+    box-shadow: none;
+}
+.site-nav .nav-search:hover { color: var(--nav-active); }
+
+/* Global search panel */
+.wishly-search .modal-content {
+    background: var(--wl-surface);
+    border: 0;
+    border-radius: 1.25rem;
+    box-shadow: var(--wl-shadow-lg);
+}
+.wishly-search .modal-header { padding: 1.5rem 1.5rem 1rem; }
+.wishly-search .modal-body { padding: 1rem 1.5rem 1.5rem; }
+.search-input-wrap { position: relative; }
+.search-input-wrap > i {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--wl-green);
+    font-size: 1.25rem;
+    pointer-events: none;
+}
+.search-input-wrap .form-control {
+    min-height: 58px;
+    padding-inline-start: 3rem;
+    border: 2px solid var(--wl-green);
+    border-radius: .8rem;
+}
+.search-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .25rem;
+    margin-top: 1rem;
+    border-bottom: 2px solid var(--wl-border);
+}
+.search-filters button {
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    padding: .8rem .25rem;
+    color: var(--wl-ink-muted);
+    display: grid;
+    justify-items: center;
+    gap: .4rem;
+    font-weight: 600;
+}
+.search-filters button i { font-size: 1.45rem; }
+.search-filters button[aria-pressed="true"] {
+    border-color: var(--wl-green);
+    color: var(--wl-green);
+}
+.search-results { display: grid; gap: .5rem; }
+.search-result {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .8rem;
+    border: 1px solid var(--wl-border);
+    border-radius: .8rem;
+    text-decoration: none;
+    color: var(--wl-ink);
+}
+.search-result:hover { background: var(--wl-bg); color: var(--wl-cherry); }
+.search-result > i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    height: 42px;
+    border-radius: .7rem;
+    background: var(--wl-green);
+    color: #fff;
+}
+.search-result span { min-width: 0; overflow-wrap: anywhere; }
+.search-result small { display: block; color: var(--wl-ink-muted); }
