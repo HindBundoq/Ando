@@ -57,18 +57,24 @@ class ProductController extends Controller
 
     public function show(Request $request, Product $product): View
     {
-        abort_unless($product->status === 'active' && $product->store->isApproved(), 404);
-
         $product->load(['store', 'category', 'occasions']);
+        abort_unless($product->status === 'active' && $product->store->isApproved(), 404);
 
         $reviews = $product->approvedReviews()->with('user')->latest()->get();
 
+        $related = Product::available()->where('category_id', $product->category_id)
+            ->whereKeyNot($product->id)->with(['store', 'category'])
+            ->withAvg('approvedReviews as rating', 'rating')->withCount('approvedReviews')->take(4)->get();
+        $wishedIds = $request->user()?->isPersonal()
+            ? $request->user()->wishlistItems()->active()->whereIn('product_id', $related->pluck('id'))->pluck('product_id')->all()
+            : [];
+
         return view('pages.public.products.show', [
+            'wishedIds' => $wishedIds,
             'product' => $product,
             'reviews' => $reviews,
             'rating' => $reviews->avg('rating'),
-            'related' => Product::available()->where('category_id', $product->category_id)
-                ->whereKeyNot($product->id)->with('store')->take(4)->get(),
+            'related' => $related,
             'onWishlist' => $request->user()?->wishlistItems()->active()->where('product_id', $product->id)->exists() ?? false,
         ]);
     }
