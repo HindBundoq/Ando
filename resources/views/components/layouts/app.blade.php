@@ -10,13 +10,13 @@
 
     <header class="site-nav {{ $heroNav ? 'site-nav--overlay is-over-hero' : '' }}"
         @if($heroNav) data-hero-navbar data-nav-tone="{{ $navTone === 'light' ? 'light' : 'dark' }}" @endif>
-        <nav class="navbar navbar-expand-lg nav-shell glass" aria-label="Main">
+        <nav class="navbar navbar-expand-lg nav-shell" aria-label="Main">
             <a href="{{ $user?->isPersonal() ? route('feed') : route('home') }}" class="navbar-brand p-0 me-3" aria-label="Wishly home"><x-logo /></a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
                 <i class="bi bi-list fs-3" aria-hidden="true"></i>
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav me-auto gap-lg-1">
+                <ul class="navbar-nav mx-lg-auto gap-lg-1">
                     @if($user?->isPersonal())
                         <li class="nav-item"><a class="nav-link @if(request()->routeIs('feed')) active @endif" href="{{ route('feed') }}" @if(request()->routeIs('feed')) aria-current="page" @endif>Home</a></li>
                     @endif
