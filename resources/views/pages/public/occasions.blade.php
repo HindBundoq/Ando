@@ -46,16 +46,10 @@
 
                 <div class="occasion-carousel" data-occasion-carousel>
                     <div class="occasion-carousel__controls">
-                        <button class="btn btn-icon occasion-carousel__button" type="button" data-occasion-prev aria-label="{{ __('Previous occasions') }}">
-                            <i class="bi bi-chevron-left" aria-hidden="true"></i>
-                        </button>
                         <button class="btn btn-icon occasion-carousel__button" type="button" data-occasion-pause
                                 data-play-label="{{ __('Play occasions') }}" data-pause-label="{{ __('Pause occasions') }}"
-                                aria-label="{{ __('Pause occasions') }}">
+                                aria-label="{{ __('Pause occasions') }}" hidden>
                             <i class="bi bi-pause-fill" aria-hidden="true"></i>
-                        </button>
-                        <button class="btn btn-icon occasion-carousel__button" type="button" data-occasion-next aria-label="{{ __('Next occasions') }}">
-                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
                         </button>
                     </div>
                     <div class="home-season-row occasion-page-track" data-occasion-track tabindex="0" role="region" aria-label="{{ __('All occasions') }}">
