@@ -366,14 +366,14 @@
     display: flex;
     align-items: center;
     padding-block: 7.5rem 3rem;
-    background: var(--wl-green);
+    background: #123d32;
     color: #fff;
 }
 .occasion-page-hero__art {
     position: absolute;
     inset-block: 0;
-    inset-inline-end: 0;
-    width: 60%;
+    inset-inline: 0;
+    width: 100%;
     z-index: -2;
 }
 .occasion-page-hero__art img { width: 100%; height: 100%; object-fit: cover; }
@@ -382,10 +382,10 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(90deg, #123d32 25%, rgba(18,61,50,.92) 42%, rgba(18,61,50,.2) 100%);
+    background: linear-gradient(90deg, rgba(12,29,23,.82), rgba(12,29,23,.16));
 }
 [dir="rtl"] .occasion-page-hero::before {
-    background: linear-gradient(270deg, #123d32 25%, rgba(18,61,50,.92) 42%, rgba(18,61,50,.2) 100%);
+    background: linear-gradient(270deg, rgba(12,29,23,.82), rgba(12,29,23,.16));
 }
 .occasion-page-hero__eyebrow { color: var(--wl-gold); font-weight: 700; margin-bottom: .6rem; }
 .occasion-page-hero h1 { max-width: 20ch; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 800; color: #fff; }
@@ -424,21 +424,46 @@
 }
 .occasion-no-gifts { padding: 1rem; display: flex; align-items: center; gap: .7rem; background: #fff; border-radius: .8rem; border: 1px solid var(--wl-border); }
 .occasion-no-gifts i { color: var(--wl-cherry); font-size: 1.5rem; }
-.occasion-personal-panel {
-    background: #fff;
-    border: 1px solid var(--wl-border);
-    border-inline-start: 4px solid var(--wl-cherry);
-    border-radius: 1rem;
-    padding: clamp(1.2rem, 3vw, 2.2rem);
-    display: grid;
-    gap: 1.2rem;
-}
-.occasion-personal-panel .section-title { color: var(--wl-green); }
 @media (max-width: 767.98px) {
     .occasion-page-hero { padding-block: 6rem 2.5rem; }
     .occasion-page-hero__art { width: 100%; }
     .occasion-page-hero::before, [dir="rtl"] .occasion-page-hero::before {
-        background: linear-gradient(180deg, rgba(18,61,50,.8), rgba(18,61,50,.92));
+        background: rgba(12,29,23,.62);
     }
     .occasion-page-section { margin-bottom: 2rem; }
 }
+
+/* A clean white storefront canvas; keep the seasonal color in photos and accents. */
+main:has(.occasion-page) { background: #fff; }
+body:has(.occasion-page) .site-nav:not(.is-over-hero) { background-color: #fff; }
+.occasion-page-hero:has(.occasion-page-hero__art)::before {
+    box-shadow: inset 0 80px 80px -60px rgba(0,0,0,.6);
+}
+.occasion-page { padding-inline: clamp(1rem, 3vw, 2.5rem); }
+.occasion-carousel { position: relative; }
+.occasion-carousel__controls {
+    display: flex;
+    direction: ltr;
+    justify-content: flex-end;
+    gap: .45rem;
+    margin-bottom: .85rem;
+}
+[dir="rtl"] .occasion-carousel__controls { justify-content: flex-start; }
+.occasion-carousel__button {
+    background: #fff;
+    color: var(--wl-green);
+    border: 1px solid #d8e0db;
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+}
+.occasion-carousel__button:hover { background: var(--wl-green); color: #fff; }
+.occasion-page-track {
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+}
+.occasion-page-track::-webkit-scrollbar { display: none; }
+.occasion-page-track .home-season-card__media { border-radius: .5rem; }
+.occasion-page-track .home-season-card__name { font-weight: 600; }
+.occasion-budget { background: #f6f8f6; border-color: #e4ebe5; }
