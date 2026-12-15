@@ -39,8 +39,8 @@
                     <label class="form-check-label small" for="remind-{{ $uo->id }}">{{ __('Remind followers') }}</label>
                     <noscript><button class="btn btn-sm btn-light ms-2">{{ __('Save') }}</button></noscript>
                 </form>
-                <form method="POST" action="{{ route('user-occasions.destroy', $uo) }}" data-confirm="Remove your {{ $uo->occasion->name }}?">@csrf @method('DELETE')
-                    <button class="btn btn-light btn-icon" aria-label="Remove {{ $uo->occasion->name }}"><i class="bi bi-trash3" aria-hidden="true"></i></button>
+                <form method="POST" action="{{ route('user-occasions.destroy', $uo) }}" data-confirm="{{ __('Remove :occasion?', ['occasion' => __($uo->occasion->name)]) }}">@csrf @method('DELETE')
+                    <button class="btn btn-light btn-icon" aria-label="{{ __('Remove :occasion', ['occasion' => __($uo->occasion->name)]) }}"><i class="bi bi-trash3" aria-hidden="true"></i></button>
                 </form>
             </div>
         @empty
