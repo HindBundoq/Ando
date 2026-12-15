@@ -1,9 +1,15 @@
 <x-layouts.app :title="__('Occasions')" :hero-nav="true" nav-tone="dark">
     {{-- Seasonal highlight with the shared transparent navigation. --}}
     <section class="occasion-page-hero" data-nav-hero aria-labelledby="occasion-page-title">
-        @if($highlight)
+        @php
+            $heroPhoto = 'images/occasions/hero.webp';
+            if (!is_file(public_path($heroPhoto)) && $highlight) {
+                $heroPhoto = 'images/occasions/'.$highlight->slug.'.webp';
+            }
+        @endphp
+        @if(is_file(public_path($heroPhoto)))
             <div class="occasion-page-hero__art">
-                <x-occasion-art :occasion="$highlight" :eager="true" />
+                <img src="{{ asset($heroPhoto) }}" alt="" fetchpriority="high">
             </div>
         @endif
         <div class="container container-wide occasion-page-hero__content">
@@ -38,16 +44,31 @@
                     <p class="text-secondary mb-0">{{ __('Choose an occasion to see matching gifts and stores.') }}</p>
                 </div>
 
-                <div class="home-season-row occasion-page-track" tabindex="0" role="region" aria-label="{{ __('All occasions') }}">
-                    @foreach($public as $occasion)
-                        <a class="home-season-card {{ $selected?->id === $occasion->id ? 'is-selected' : '' }}"
-                           href="{{ route('occasions.index', ['season' => $occasion->slug]) }}#occasion-gifts"
-                           @if($selected?->id === $occasion->id) aria-current="true" @endif>
-                            <span class="home-season-card__media"><x-occasion-art :occasion="$occasion" /></span>
-                            <span class="home-season-card__name">{{ __($occasion->name) }}</span>
-                            <span class="occasion-card-count">{{ $occasion->products_count }} {{ __('gifts') }}</span>
-                        </a>
-                    @endforeach
+                <div class="occasion-carousel" data-occasion-carousel>
+                    <div class="occasion-carousel__controls">
+                        <button class="btn btn-icon occasion-carousel__button" type="button" data-occasion-prev aria-label="{{ __('Previous occasions') }}">
+                            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <button class="btn btn-icon occasion-carousel__button" type="button" data-occasion-pause
+                                data-play-label="{{ __('Play occasions') }}" data-pause-label="{{ __('Pause occasions') }}"
+                                aria-label="{{ __('Pause occasions') }}">
+                            <i class="bi bi-pause-fill" aria-hidden="true"></i>
+                        </button>
+                        <button class="btn btn-icon occasion-carousel__button" type="button" data-occasion-next aria-label="{{ __('Next occasions') }}">
+                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="home-season-row occasion-page-track" data-occasion-track tabindex="0" role="region" aria-label="{{ __('All occasions') }}">
+                        @foreach($public as $occasion)
+                            <a class="home-season-card {{ $selected?->id === $occasion->id ? 'is-selected' : '' }}"
+                               href="{{ route('occasions.index', ['season' => $occasion->slug]) }}#occasion-gifts"
+                               @if($selected?->id === $occasion->id) aria-current="true" @endif>
+                                <span class="home-season-card__media"><x-occasion-art :occasion="$occasion" /></span>
+                                <span class="home-season-card__name">{{ __($occasion->name) }}</span>
+                                <span class="occasion-card-count">{{ $occasion->products_count }} {{ __('gifts') }}</span>
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
             </section>
         @endif
@@ -117,15 +138,5 @@
             </section>
         @endif
 
-        @if($personal->isNotEmpty())
-            <section class="occasion-personal-panel" aria-labelledby="occasion-personal-title">
-                <div>
-                    <p class="home-kicker mb-1">{{ __('Personal moments') }}</p>
-                    <h2 class="section-title mb-2" id="occasion-personal-title">{{ __('Every personal moment matters') }}</h2>
-                    <p class="mb-0">{{ __('Birthdays, graduations, weddings and more. Find gifts for any special day or manage your own occasions.') }}</p>
-                </div>
-                <x-occasion-bubble :occasions="$personal" />
-            </section>
-        @endif
     </div>
 </x-layouts.app>
