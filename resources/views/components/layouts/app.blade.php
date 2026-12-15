@@ -79,37 +79,7 @@
         {{ $slot }}
     </main>
 
-    <footer class="site-footer mt-5">
-        <div class="container container-wide py-5">
-            <div class="row g-4">
-                <div class="col-lg-4">
-                    <x-logo light />
-                    <p class="mt-3 mb-0" style="max-width:32ch">{{ __('Gifts they actually wished for. Share a wishlist, remember the dates that matter and give together.') }}</p>
-                </div>
-                <div class="col-6 col-lg-2">
-                    <h2 class="h6 text-white">{{ __('Explore') }}</h2>
-                    <ul class="list-unstyled d-grid gap-2 mb-0">
-                        <li><a href="{{ route('products.index') }}">{{ __('Discover gifts') }}</a></li>
-                        <li><a href="{{ route('occasions.index') }}">{{ __('Occasions') }}</a></li>
-                        <li><a href="{{ route('stores.index') }}">{{ __('Stores') }}</a></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-lg-2">
-                    <h2 class="h6 text-white">Wishly</h2>
-                    <ul class="list-unstyled d-grid gap-2 mb-0">
-                        <li><a href="{{ route('register') }}">{{ __('Create a wishlist') }}</a></li>
-                        <li><a href="{{ route('vendor.apply') }}">{{ __('Sell on Wishly') }}</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4">
-                    <h2 class="h6 text-white">{{ __('Delivering across Jordan') }}</h2>
-                    <p class="mb-0">{{ __('All 12 governorates. Recipients\' addresses stay private; senders never see them.') }}</p>
-                </div>
-            </div>
-            <hr class="border-light opacity-25 my-4">
-            <p class="small mb-0">&copy; {{ now()->year }} Wishly. {{ __('Prices in Jordanian dinar (JOD).') }}</p>
-        </div>
-    </footer>
+    <x-storefront-footer />
 
     <x-global-search />
     @include('partials.flash')
