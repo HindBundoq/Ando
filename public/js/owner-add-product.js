@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = document.getElementById('product-ai-status');
     const remove = document.getElementById('product-remove-image');
     const drop = document.getElementById('product-drop');
+    const currentImage = form.dataset.currentImage || null;
     let imageUrl = null;
     let dirty = false;
 
@@ -36,13 +37,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (invalid) image.value = '';
         if (imageUrl) URL.revokeObjectURL(imageUrl);
         imageUrl = image.files[0] ? URL.createObjectURL(image.files[0]) : null;
+        const visibleImage = imageUrl || currentImage;
         form.querySelectorAll('[data-add-product-image]').forEach(img => {
-            if (imageUrl) img.src = imageUrl;
+            if (visibleImage) img.src = visibleImage;
             else img.removeAttribute('src');
-            img.hidden = !imageUrl;
+            img.hidden = !visibleImage;
         });
-        form.querySelectorAll('[data-add-product-placeholder]').forEach(el => el.hidden = !!imageUrl);
-        analyze.disabled = !imageUrl;
+        form.querySelectorAll('[data-add-product-placeholder]').forEach(el => el.hidden = !!visibleImage);
+        analyze.disabled = !visibleImage;
         remove.hidden = !imageUrl;
         status.textContent = '';
     }

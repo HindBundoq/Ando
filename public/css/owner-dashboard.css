@@ -150,3 +150,5 @@ html[dir="rtl"] .owner-dashboard.is-open .dash-sidebar { transform:none; }
 @media(max-width:1300px){.add-product-editor{grid-template-columns:minmax(0,1fr)}.add-product-upload .add-product-image{max-width:260px;margin-inline:auto}}
 @media(max-width:820px){.add-product-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.add-product-ai-heading img{animation:none}}
+
+.edit-product-status{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem 0 1rem;margin-bottom:1rem;border-bottom:1px solid #e8dad5}

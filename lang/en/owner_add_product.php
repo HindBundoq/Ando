@@ -36,4 +36,9 @@ return [
     'price_hint' => 'Enter prices in increments of 0.010 JOD.',
     'unsaved' => 'You have unsaved changes.',
     'back' => 'Back to products',
+    'edit_title' => 'Edit product',
+    'edit_intro' => 'Update product details and review them before saving.',
+    'undo_image' => 'Undo image change',
+    'save_changes' => 'Save changes',
+    'updated' => 'Product updated successfully.',
 ];

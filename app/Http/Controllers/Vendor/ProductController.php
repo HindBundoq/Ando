@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Occasion;
 use App\Models\Product;
-use App\Support\ImageStore;
 use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -108,7 +107,7 @@ class ProductController extends Controller
     {
         $this->authorizeOwner($request, $product);
 
-        return view('pages.vendor.products.form', $this->formData($product->load('occasions')));
+        return view('pages.vendor.products.form', array_merge($this->formData($product->load('occasions')), ['store' => $request->user()->store]));
     }
 
     public function update(Request $request, Product $product): RedirectResponse
@@ -116,12 +115,33 @@ class ProductController extends Controller
         $this->authorizeOwner($request, $product);
         $data = $this->validated($request, false);
 
-        $product->fill(collect($data)->except(['image', 'occasions'])->all());
-        $product->image_path = ImageStore::replace($request->file('image'), $product->image_path, 'products');
-        $product->save();
-        $product->occasions()->sync($data['occasions'] ?? []);
+        $newPath = null;
+        $oldPath = null;
+        try {
+            if ($request->hasFile('image')) {
+                $newPath = $request->file('image')->store('products', 'public');
+                if (!$newPath) throw new \RuntimeException('Product image upload failed.');
+            }
+            DB::transaction(function () use ($product, $data, $newPath, &$oldPath) {
+                $locked = Product::whereKey($product->id)->lockForUpdate()->firstOrFail();
+                $locked->fill(collect($data)->except(['image', 'occasions'])->all());
+                if ($newPath) {
+                    $oldPath = $locked->image_path;
+                    $locked->image_path = $newPath;
+                }
+                $locked->save();
+                $locked->occasions()->sync($data['occasions'] ?? []);
+            });
+        } catch (\Throwable $error) {
+            if ($newPath) Storage::disk('public')->delete($newPath);
+            report($error);
+            return back()->withInput()->with('error', __('owner_add_product.failed'));
+        }
+        if ($oldPath && !str_starts_with($oldPath, 'demo/')) {
+            Storage::disk('public')->delete($oldPath);
+        }
 
-        return redirect()->route('vendor.products.index')->with('success', 'Gift updated.');
+        return redirect()->route('vendor.products.index')->with('success', __('owner_add_product.updated'));
     }
 
     // Vendors switch between active and inactive; a block by an admin cannot be undone here.
