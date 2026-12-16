@@ -27,7 +27,7 @@
         @endphp
         @foreach($links as [$label, $routeName, $icon])
             @if($routeName && ($store->isApproved() || !in_array($label, ['products', 'orders'])))
-                <a class="dash-link @if(request()->routeIs($routeName)) active @endif" href="{{ route($routeName) }}" title="{{ __('owner.'.$label) }}"><i class="bi bi-{{ $icon }}"></i><span class="dash-label">{{ __('owner.'.$label) }}</span></a>
+                <a class="dash-link @if(request()->routeIs($routeName === 'vendor.products.index' ? 'vendor.products.*' : $routeName)) active @endif" href="{{ route($routeName) }}" title="{{ __('owner.'.$label) }}"><i class="bi bi-{{ $icon }}"></i><span class="dash-label">{{ __('owner.'.$label) }}</span></a>
             @else
                 <span class="dash-link owner-disabled" aria-disabled="true"><i class="bi bi-{{ $icon }}"></i><span class="dash-label">{{ __('owner.'.$label) }} <small>{{ __('owner.soon') }}</small></span></span>
             @endif

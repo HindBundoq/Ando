@@ -10,6 +10,8 @@ use App\Support\ImageStore;
 use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -72,9 +74,9 @@ class ProductController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('pages.vendor.products.form', $this->formData(new Product));
+        return view('pages.vendor.products.create', array_merge($this->formData(new Product), ['store' => $request->user()->store]));
     }
 
     public function store(Request $request): RedirectResponse
@@ -84,11 +86,22 @@ class ProductController extends Controller
         $product = new Product(collect($data)->except(['image', 'occasions'])->all());
         $product->store_id = $request->user()->store->id;
         $product->slug = $this->uniqueSlug($data['name']);
-        $product->image_path = $request->file('image')->store('products', 'public');
-        $product->save();
-        $product->occasions()->sync($data['occasions'] ?? []);
+        $path = null;
+        try {
+            $path = $request->file('image')->store('products', 'public');
+            if (!$path) throw new \RuntimeException('Product image upload failed.');
+            DB::transaction(function () use ($product, $path, $data) {
+                $product->image_path = $path;
+                $product->save();
+                $product->occasions()->sync($data['occasions'] ?? []);
+            });
+        } catch (\Throwable $error) {
+            if ($path) Storage::disk('public')->delete($path);
+            report($error);
+            return back()->withInput()->with('error', __('owner_add_product.failed'));
+        }
 
-        return redirect()->route('vendor.products.index')->with('success', 'Gift published.');
+        return redirect()->route('vendor.products.index')->with('success', __('owner_add_product.published'));
     }
 
     public function edit(Request $request, Product $product): View
