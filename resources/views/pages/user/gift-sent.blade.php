@@ -7,7 +7,7 @@
             <p class="small text-secondary">{{ __('Order :number', ['number' => $order->number()]) }}</p>
             <div class="d-flex justify-content-center gap-2 flex-wrap mt-4">
                 <a href="{{ route('orders.show', $order) }}" class="btn btn-primary">{{ __('Track this gift') }}</a>
-                <a href="{{ route('feed') }}" class="btn btn-light">{{ __('Back home') }}</a>
+                <a href="{{ route('home') }}" class="btn btn-light">{{ __('Back home') }}</a>
             </div>
         @elseif($payment->status === 'refunded' || ($order && in_array($order->status, ['cancelled', 'refunded'])))
             <i class="bi bi-arrow-counterclockwise display-3 text-secondary" aria-hidden="true"></i>

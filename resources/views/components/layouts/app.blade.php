@@ -11,15 +11,13 @@
     <header class="site-nav {{ $heroNav ? 'site-nav--overlay is-over-hero' : '' }}"
         @if($heroNav) data-hero-navbar data-nav-tone="{{ $navTone === 'light' ? 'light' : 'dark' }}" @endif>
         <nav class="navbar navbar-expand-lg nav-shell" aria-label="{{ __('Main') }}">
-            <a href="{{ $user?->isPersonal() ? route('feed') : route('home') }}" class="navbar-brand p-0" aria-label="{{ __('toGift home') }}"><x-logo /></a>
+            <a href="{{ route('home') }}" class="navbar-brand p-0" aria-label="{{ __('toGift home') }}"><x-logo /></a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="{{ __('Open menu') }}">
                 <i class="bi bi-list fs-3" aria-hidden="true"></i>
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav mx-lg-auto gap-lg-1">
-                    @if($user?->isPersonal())
-                        <li class="nav-item"><a class="nav-link @if(request()->routeIs('feed')) active @endif" href="{{ route('feed') }}" @if(request()->routeIs('feed')) aria-current="page" @endif>{{ __('Home') }}</a></li>
-                    @endif
+                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('home', 'feed')) active @endif" href="{{ route('home') }}" @if(request()->routeIs('home', 'feed')) aria-current="page" @endif>{{ __('Home') }}</a></li>
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('products.*')) active @endif" href="{{ route('products.index') }}">{{ __('Discover') }}</a></li>
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('occasions.*')) active @endif" href="{{ route('occasions.index') }}">{{ __('Occasions') }}</a></li>
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('stores.*')) active @endif" href="{{ route('stores.index') }}">{{ __('Stores') }}</a></li>
@@ -51,6 +49,7 @@
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end shadow border-0 p-2" style="border-radius:1rem;min-width:220px">
                                 @if($user->isPersonal())
+                                    <li><a class="dropdown-item rounded-3" href="{{ route('home') }}#my-activity"><i class="bi bi-grid me-2"></i>{{ __('My activity') }}</a></li>
                                     <li><a class="dropdown-item rounded-3" href="{{ route('profiles.show', $user) }}"><i class="bi bi-person me-2"></i>{{ __('My profile') }}</a></li>
                                     <li><a class="dropdown-item rounded-3" href="{{ route('user-occasions.index') }}"><i class="bi bi-calendar-heart me-2"></i>{{ __('My occasions') }}</a></li>
                                     <li><a class="dropdown-item rounded-3" href="{{ route('orders.index') }}"><i class="bi bi-box2-heart me-2"></i>{{ __('Gifts & orders') }}</a></li>

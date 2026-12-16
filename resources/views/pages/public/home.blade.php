@@ -146,6 +146,10 @@
         </section>
     @endif
 
+    @if($activity !== null)
+        @include('pages.user._home-activity', $activity)
+    @endif
+
     @guest
         <section class="container container-wide">
             <div class="home-vendor d-flex flex-wrap justify-content-between align-items-center gap-4">

@@ -544,5 +544,7 @@
     "Only a group gift that is still collecting can be cancelled.": "يمكن فقط إلغاء الهدية الجماعية التي ما زالت تستقبل المساهمات.",
     "Someone has already contributed, so only an admin can cancel this now.": "ساهم أحد الأصدقاء بالفعل، لذلك يستطيع المسؤول فقط إلغاء الهدية الآن.",
     "You have already reviewed this gift.": "لقد قيّمت هذه الهدية سابقاً.",
-    "Only a rejected review can be edited.": "يمكن تعديل التقييم المرفوض فقط."
+    "Only a rejected review can be edited.": "يمكن تعديل التقييم المرفوض فقط.",
+    "My activity": "نشاطي",
+    "Hi :name!": "أهلاً، :name!"
 }

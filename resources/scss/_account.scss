@@ -2,6 +2,7 @@
 body:has(.account-page), main:has(.account-page) { background: #fff; }
 body:has(.account-page) .site-nav { background-color: #fff; }
 .account-page { padding-block: clamp(1.5rem, 3vw, 3rem); }
+.home-personal-activity { scroll-margin-top: 7rem; }
 .account-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
@@ -122,14 +123,14 @@ body:has(.account-page) .site-nav { background-color: #fff; }
 .account-text-link { color: var(--wl-green); text-decoration: none; font-weight: 700; display: inline-flex; gap: .45rem; align-items: center; }
 .account-text-link:hover { color: var(--wl-cherry); }
 .account-suggestions { margin-top: 2rem; }
-.account-page .gift-card { border-radius: .9rem; border-color: #e1e6e0; box-shadow: none; }
-.account-page .gift-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(18,61,50,.1); }
-.account-page .gift-card__body { padding: .9rem; }
-.account-page .gift-card__media { aspect-ratio: 4 / 3; }
-.account-page .gift-card__title { color: var(--wl-green); overflow-wrap: anywhere; }
-.account-page .gift-card__price { color: var(--wl-cherry); }
-.account-page .gift-card__tag { left: auto; inset-inline-start: .6rem; }
-.account-page .gift-card__wish { right: auto; inset-inline-end: .6rem; }
+:is(.account-page, .home-personal-activity) .gift-card { border-radius: .9rem; border-color: #e1e6e0; box-shadow: none; }
+:is(.account-page, .home-personal-activity) .gift-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(18,61,50,.1); }
+:is(.account-page, .home-personal-activity) .gift-card__body { padding: .9rem; }
+:is(.account-page, .home-personal-activity) .gift-card__media { aspect-ratio: 4 / 3; }
+:is(.account-page, .home-personal-activity) .gift-card__title { color: var(--wl-green); overflow-wrap: anywhere; }
+:is(.account-page, .home-personal-activity) .gift-card__price { color: var(--wl-cherry); }
+:is(.account-page, .home-personal-activity) .gift-card__tag { left: auto; inset-inline-start: .6rem; }
+:is(.account-page, .home-personal-activity) .gift-card__wish { right: auto; inset-inline-end: .6rem; }
 .account-assistant-link {
     display: flex; align-items: center; gap: .9rem; margin-top: 1rem; padding: .8rem 1rem;
     border: 1px solid #e1e6e0; border-radius: .8rem; color: var(--wl-green); text-decoration: none;
@@ -161,21 +162,21 @@ body:has(.account-page) .site-nav { background-color: #fff; }
     .account-empty .account-actions > .btn { width: 100%; }
     .account-privacy { width: 100%; }
     .account-privacy select { flex: 1; min-width: 0; }
-    .account-page .gift-card__body { padding: .65rem; }
+    :is(.account-page, .home-personal-activity) .gift-card__body { padding: .65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .account-page .gift-card:hover { transform: none; }
+    :is(.account-page, .home-personal-activity) .gift-card:hover { transform: none; }
 }
 
 /* Directional icons use logical direction, except the catalog pagination whose markup is explicit. */
 html[dir="rtl"] .bi-arrow-left { display: inline-block; transform: scaleX(-1); }
 html[dir="rtl"] .discover-pagination__arrow .bi-arrow-left,
 html[dir="rtl"] .discover-pagination__arrow .bi-arrow-right { transform: none; }
-html[dir="rtl"] .account-page .gift-card__title { letter-spacing: normal; }
+html[dir="rtl"] :is(.account-page, .home-personal-activity) .gift-card__title { letter-spacing: normal; }
 html[dir="rtl"] .account-page .form-select { text-align: right; }
 html[dir="rtl"] .account-page .form-select option { direction: rtl; }
 
-.account-page .gift-card .btn-light { background: #f5f8f4; color: var(--wl-green); border: 1px solid #dce6de; box-shadow: none; }
-.account-page .gift-card .btn-light:hover { background: #e7efe8; }
-.account-page .gift-card .btn-primary { background: var(--wl-cherry); color: #fff; box-shadow: none; }
-.account-page .gift-card .btn-primary:hover { background: var(--wl-cherry-dark); }
+:is(.account-page, .home-personal-activity) .gift-card .btn-light { background: #f5f8f4; color: var(--wl-green); border: 1px solid #dce6de; box-shadow: none; }
+:is(.account-page, .home-personal-activity) .gift-card .btn-light:hover { background: #e7efe8; }
+:is(.account-page, .home-personal-activity) .gift-card .btn-primary { background: var(--wl-cherry); color: #fff; box-shadow: none; }
+:is(.account-page, .home-personal-activity) .gift-card .btn-primary:hover { background: var(--wl-cherry-dark); }

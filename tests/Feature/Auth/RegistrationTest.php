@@ -37,8 +37,8 @@ class RegistrationTest extends TestCase
         $this->assertNull($user->email_verified_at);
         Notification::assertNotSentTo($user, VerifyEmail::class);
 
-        $this->get('/dashboard')->assertRedirect(route('feed'));
-        $this->get(route('feed'))->assertOk();
+        $this->get('/dashboard')->assertRedirect(route('home'));
+        $this->get(route('home'))->assertOk();
         $this->get(route('verification.notice'))->assertRedirect(route('dashboard'));
         $this->post(route('verification.send'))->assertRedirect(route('dashboard'));
         Notification::assertNotSentTo($user, VerifyEmail::class);

@@ -37,7 +37,7 @@ class AccessTest extends TestCase
 
     public function test_dashboard_redirects_by_role(): void
     {
-        $this->actingAs(User::factory()->create())->get('/dashboard')->assertRedirect(route('feed'));
+        $this->actingAs(User::factory()->create())->get('/dashboard')->assertRedirect(route('home'));
         $this->actingAs(User::factory()->admin()->create())->get('/dashboard')->assertRedirect(route('admin.dashboard'));
     }
 

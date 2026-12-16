@@ -16,11 +16,13 @@ class AccountLocalizationTest extends TestCase
         $user = User::factory()->create(['first_name' => 'Omar']);
 
         $this->actingAs($user)->withSession(['locale' => 'ar']);
-        $this->get(route('feed'))->assertOk()
+        $this->get(route('home'))->assertOk()
             ->assertSee('<html lang="ar" dir="rtl">', false)
             ->assertSee('المناسبات خلال 60 يوماً')
             ->assertSee('تابع أصدقاءك لتكتشف أمنياتهم')
-            ->assertSee('account-hero', false)
+            ->assertSee('data-nav-hero', false)
+            ->assertSee('home-personal-activity', false)
+            ->assertSee('نشاطي')
             ->assertDontSee('Follow friends to see their wishes');
         $this->get(route('wishlist.index'))->assertOk()
             ->assertSee('قائمة أمنياتك فارغة')
@@ -28,7 +30,7 @@ class AccountLocalizationTest extends TestCase
             ->assertDontSee('Your wishlist is empty');
 
         $this->post(route('locale.update'), ['locale' => 'en'])->assertRedirect();
-        $this->get(route('feed'))->assertOk()
+        $this->get(route('home'))->assertOk()
             ->assertSee('<html lang="en" dir="ltr">', false)
             ->assertSee('Next 60 days')
             ->assertSee('Follow friends to see their wishes');
