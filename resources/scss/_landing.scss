@@ -958,3 +958,15 @@ body:has(.storefront-page), main:has(.storefront-page) { background: #fff; }
     .occasion-grid-card { transition: none; }
     .occasion-grid-card:hover img { transform: none; }
 }
+
+
+.home-all-occasions {
+    display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+    min-height: 44px; border: 1px solid var(--wl-green); border-radius: .75rem;
+    color: var(--wl-green); background: transparent; padding: .6rem 1.05rem;
+    line-height: 1.4; font-weight: 700; text-decoration: none;
+    transition: color .2s, background-color .2s, border-color .2s;
+}
+.home-all-occasions:hover, .home-all-occasions:focus-visible {
+    color: #fff; background-color: var(--wl-green); border-color: var(--wl-green);
+}

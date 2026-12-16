@@ -1,5 +1,5 @@
 import * as bootstrap from 'bootstrap';
-import { initOccasionSearch } from './modules/occasions';
+import { initOccasionSearch, initMyOccasionPicker } from './modules/occasions';
 import { initOccasionCarousel } from './modules/occasion-carousel';
 import { initGlobalSearch } from './modules/search';
 import { initReveal } from './modules/reveal';
@@ -17,6 +17,7 @@ if (!reduceMotion) document.documentElement.classList.add('js-motion');
 document.addEventListener('DOMContentLoaded', () => {
     initGlobalSearch();
     initOccasionSearch();
+    initMyOccasionPicker();
     initOccasionCarousel();
     initPasswordVisibility();
     initAdaptiveNavbar();
@@ -34,11 +35,12 @@ function initHeroVideo() {
     const video = document.querySelector('[data-hero-video]');
     const button = document.querySelector('[data-hero-video-toggle]');
 
-    if (!video || !button) return;
+    if (!video) return;
 
-    const icon = button.querySelector('i');
+    const icon = button?.querySelector('i');
 
     function updateButton() {
+        if (!button || !icon) return;
         const playing = !video.paused && !video.ended;
         button.setAttribute('aria-label', playing ? button.dataset.pauseLabel : button.dataset.playLabel);
         icon.className = playing ? 'bi bi-pause-fill' : 'bi bi-play-fill';
@@ -55,10 +57,10 @@ function initHeroVideo() {
     video.addEventListener('pause', updateButton);
     video.addEventListener('error', () => {
         video.classList.remove('is-ready');
-        button.classList.add('d-none');
+        button?.classList.add('d-none');
     });
 
-    button.addEventListener('click', () => {
+    button?.addEventListener('click', () => {
         if (video.paused) playVideo();
         else video.pause();
     });
@@ -66,10 +68,11 @@ function initHeroVideo() {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     motionPreference.addEventListener('change', event => {
         if (event.matches) video.pause();
+        else playVideo();
     });
 
     updateButton();
-    button.classList.remove('d-none');
+    button?.classList.remove('d-none');
     if (!motionPreference.matches) playVideo();
 }
 
