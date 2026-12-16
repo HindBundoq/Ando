@@ -34,7 +34,8 @@ export function initOccasionCarousel() {
     const before = copyCards();
     const after = copyCards();
     track.prepend(...before);
-    track.append(...after);
+    // Extra trailing copies keep even a short list moving on wide screens.
+    track.append(...after, ...copyCards(), ...copyCards());
 
     function measure() {
         cycle = Math.abs(originals[0].getBoundingClientRect().left - after[0].getBoundingClientRect().left);
@@ -46,7 +47,7 @@ export function initOccasionCarousel() {
         const elapsed = previousTime ? Math.min(time - previousTime, 50) / 1000 : 0;
         previousTime = time;
 
-        if (cycle > track.clientWidth) {
+        if (cycle > 0) {
             if (!paused && !hovering && !interacting && !focused && !document.hidden) {
                 // Negative logical movement: right-to-left in Arabic,
                 // left-to-right in English.

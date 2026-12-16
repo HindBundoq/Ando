@@ -35,7 +35,7 @@
     </section>
 
     <div class="container container-wide occasion-page">
-        {{-- Every approved public occasion stays accessible in one scrollable row. --}}
+        {{-- Browse all active public occasions in a searchable card grid. --}}
         @if($public->isNotEmpty())
             <section class="occasion-page-section" aria-labelledby="occasion-browse-title">
                 <div class="mb-3">
@@ -44,18 +44,28 @@
                     <p class="text-secondary mb-0">{{ __('Choose an occasion to see matching gifts and stores.') }}</p>
                 </div>
 
-                <div class="occasion-carousel" data-occasion-carousel>
-                    <div class="home-season-row occasion-page-track" data-occasion-track tabindex="0" role="region" aria-label="{{ __('All occasions') }}">
+                <div data-occasion-picker>
+                    <div class="occasion-search mb-4">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="search" class="form-control" dir="auto" data-occasion-search
+                               placeholder="{{ __('Search occasions in Arabic or English') }}"
+                               aria-label="{{ __('Search occasions in Arabic or English') }}" autocomplete="off">
+                    </div>
+                    <div class="occasion-grid">
                         @foreach($public as $occasion)
-                            <a class="home-season-card {{ $selected?->id === $occasion->id ? 'is-selected' : '' }}"
+                            <a class="occasion-grid-card {{ $selected?->id === $occasion->id ? 'is-selected' : '' }}"
+                               data-occasion-option data-search-text="{{ $occasion->name }} {{ __($occasion->name, [], 'ar') }} {{ __($occasion->name, [], 'en') }} {{ $occasion->slug }}"
                                href="{{ route('occasions.index', ['season' => $occasion->slug]) }}#occasion-gifts"
                                @if($selected?->id === $occasion->id) aria-current="true" @endif>
                                 <span class="home-season-card__media"><x-occasion-art :occasion="$occasion" /></span>
-                                <span class="home-season-card__name">{{ __($occasion->name) }}</span>
-                                <span class="occasion-card-count">{{ $occasion->products_count }} {{ __('gifts') }}</span>
+                                <span class="occasion-grid-card__body">
+                                    <span class="occasion-grid-card__name">{{ __($occasion->name) }}</span>
+                                    <span class="occasion-card-count">{{ $occasion->products_count }} {{ __('gifts') }}</span>
+                                </span>
                             </a>
                         @endforeach
                     </div>
+                    <p class="text-secondary py-4 text-center mb-0" data-occasion-empty role="status" hidden>{{ __('No matching occasions.') }}</p>
                 </div>
             </section>
         @endif

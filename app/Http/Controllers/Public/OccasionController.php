@@ -16,8 +16,12 @@ class OccasionController extends Controller
         $seasons = config('occasions.featured');
         $occasions = Occasion::active()->withCount(['products' => fn ($q) => $q->available()])->get();
         $public = $occasions->where('is_personal', false)
-            ->whereIn('slug', $seasons)
-            ->sortBy(fn (Occasion $occasion) => array_search($occasion->slug, $seasons, true))
+            ->sortBy('name')
+            ->sortBy(function (Occasion $occasion) use ($seasons) {
+                $priority = array_search($occasion->slug, $seasons, true);
+
+                return $priority === false ? count($seasons) : $priority;
+            })
             ->values();
 
         // Highlight the closest upcoming dated occasion. Keep undated ones browsable.

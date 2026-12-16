@@ -18,11 +18,10 @@ return [
 
     // A single row on the landing page; the full catalog stays on /occasions.
     'home_featured' => [
-        'christmas',
-        'new-year',
-        'valentines-day',
         'ramadan',
+        'christmas',
         'eid-al-fitr',
+        'eid-al-adha',
         'mothers-day',
     ],
 

@@ -861,3 +861,72 @@ body:has(.storefront-page), main:has(.storefront-page) { background: #fff; }
     .auth-screen__header { padding-block: 1rem; }
     .auth-panel { border-radius: .8rem; }
 }
+
+/* Home-only moving strip; four full cards fit on desktop. */
+.home-season-row--carousel {
+    scrollbar-width: none;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    overscroll-behavior-inline: contain;
+}
+.home-season-row--carousel::-webkit-scrollbar { display: none; }
+.home-season-row--carousel .home-season-card { scroll-snap-align: none; }
+@media (min-width: 992px) {
+    .home-season-row--carousel { grid-auto-columns: calc((100% - 3rem) / 4); }
+}
+
+/* Searchable occasion directory, separate from the animated home strip. */
+.occasion-search { position: relative; max-width: 32rem; }
+.occasion-search > i {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--wl-green);
+    pointer-events: none;
+}
+.occasion-search .form-control {
+    min-height: 48px;
+    padding-inline: 2.75rem;
+    border-radius: .8rem;
+    border-color: var(--wl-border);
+}
+.occasion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.75rem, 2vw, 1.5rem);
+}
+.occasion-grid-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--wl-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--wl-green);
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+.occasion-grid-card[hidden] { display: none !important; }
+.occasion-grid-card .home-season-card__media { aspect-ratio: 4 / 3; border-radius: 0; }
+.occasion-grid-card:hover, .occasion-grid-card:focus-visible {
+    color: var(--wl-green);
+    border-color: var(--wl-green);
+    box-shadow: 0 8px 24px rgba(17, 61, 43, .12);
+}
+.occasion-grid-card:hover img { transform: scale(1.035); }
+.occasion-grid-card.is-selected { border-color: var(--wl-green); box-shadow: 0 0 0 1px var(--wl-green); }
+.occasion-grid-card__body { display: flex; flex: 1; flex-direction: column; gap: .2rem; padding: .9rem 1rem 1rem; }
+.occasion-grid-card__name { font-weight: 700; line-height: 1.45; }
+.home-season-card__media .occasion-art--fallback { object-fit: contain; padding: 24%; background: #f5f3ec; }
+@media (max-width: 991.98px) {
+    .occasion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+    .occasion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .occasion-grid-card { transition: none; }
+    .occasion-grid-card:hover img { transform: none; }
+}

@@ -57,10 +57,40 @@
     border-color: #fff;
 }
 .auth-screen--signup .auth-panel__submit {
-    background: #850d2c;
-    border-color: #d56577;
+    background: #206445;
+    border-color: #80b397;
+    box-shadow: 0 0 18px rgba(65, 153, 105, .28);
 }
-.auth-screen--signup .auth-panel__submit:hover { background: #680b22; }
+.auth-screen--signup .auth-panel__submit:hover,
+.auth-screen--signup .auth-panel__submit:focus-visible,
+.auth-screen--signup .auth-panel__submit:active {
+    background: #164a35;
+    border-color: #a8d1b7;
+    color: #fff;
+}
+.password-field { position: relative; }
+.auth-panel .password-field .form-control { padding-inline-end: 3rem; }
+.auth-panel .password-field .form-control.is-invalid { background-image: none; }
+.password-field__toggle {
+    position: absolute;
+    inset-inline-end: .15rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: .65rem;
+    background: transparent;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.password-field__toggle[hidden] { display: none; }
+.password-field__toggle:hover { background: rgba(255,255,255,.12); }
+.password-field__toggle:focus-visible { outline-offset: -4px; }
+.password-field input::-ms-reveal { display: none; }
 .auth-panel__divider {
     display: flex;
     align-items: center;

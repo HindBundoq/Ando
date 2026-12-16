@@ -2,7 +2,7 @@
     <form method="POST" action="{{ route('login') }}">
         @csrf
         <x-field name="email" type="email" :label="__('Email')" required autocomplete="username" dir="ltr" placeholder="name@example.com" />
-        <x-field name="password" type="password" :label="__('Password')" required autocomplete="current-password" :placeholder="__('Enter your password')" />
+        <x-field name="password" type="password" :reveal="true" :label="__('Password')" required autocomplete="current-password" :placeholder="__('Enter your password')" />
 
         <div class="auth-panel__options">
             <div class="form-check">

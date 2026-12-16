@@ -6,6 +6,8 @@ function normalize(value) {
         .replace(/ى/g, 'ي')
         .replace(/ة/g, 'ه')
         .replace(/ـ/g, '')
+        .replace(/[-_]/g, ' ')
+        .replace(/\s+/g, ' ')
         .trim();
 }
 
@@ -22,7 +24,7 @@ export function initOccasionSearch() {
             const query = normalize(input.value);
             let count = 0;
             options.forEach(option => {
-                const matches = normalize(option.dataset.searchText).includes(query);
+                const matches = normalize(option.dataset.searchText || option.textContent || '').includes(query);
                 // Keep the selected option available when filtering an existing form.
                 option.hidden = !matches && !(select && option.selected);
                 if (matches) count++;
@@ -31,6 +33,7 @@ export function initOccasionSearch() {
         }
 
         input.addEventListener('input', filter);
+        filter();
         if (picker.tagName === 'DETAILS') {
             picker.addEventListener('toggle', () => {
                 if (picker.open) input.focus();

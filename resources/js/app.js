@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initGlobalSearch();
     initOccasionSearch();
     initOccasionCarousel();
+    initPasswordVisibility();
     initAdaptiveNavbar();
     initHeroVideo();
     initReveal();
@@ -91,4 +92,26 @@ function initAdaptiveNavbar() {
     navbar.addEventListener('shown.bs.collapse', updateNavbar);
     navbar.addEventListener('hidden.bs.collapse', updateNavbar);
     updateNavbar();
+}
+
+function initPasswordVisibility() {
+    document.querySelectorAll('[data-password-toggle]').forEach(button => {
+        const input = document.getElementById(button.getAttribute('aria-controls'));
+        const icon = button.querySelector('i');
+        if (!input || !icon) return;
+
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            const showing = input.type === 'password';
+            input.type = showing ? 'text' : 'password';
+            icon.className = showing ? 'bi bi-eye-slash' : 'bi bi-eye';
+            button.setAttribute('aria-label', showing ? button.dataset.hideLabel : button.dataset.showLabel);
+        });
+
+        input.form?.addEventListener('submit', () => {
+            input.type = 'password';
+            icon.className = 'bi bi-eye';
+            button.setAttribute('aria-label', button.dataset.showLabel);
+        });
+    });
 }
