@@ -33,6 +33,6 @@ class ProfileController extends Controller
 
         $user->save();
 
-        return redirect()->route('profile.edit')->with('success', 'Settings saved.');
+        return redirect()->route('profile.edit')->with('success', __('Settings saved.'));
     }
 }

@@ -43,7 +43,7 @@ class ReviewController extends Controller
     private function message(Review $review): string
     {
         return $review->moderation_status === 'approved'
-            ? 'Thanks! Your review is published.'
-            : 'Thanks! Your review will appear after a quick check by our team.';
+            ? __('Thanks! Your review is published.')
+            : __('Thanks! Your review will appear after a quick check by our team.');
     }
 }

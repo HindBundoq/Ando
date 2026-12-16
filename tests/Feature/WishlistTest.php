@@ -40,6 +40,8 @@ class WishlistTest extends TestCase
         $follower = $this->person();
         $follower->following()->attach($owner->id);
 
+        $this->withoutVite();
+        $this->withSession(['locale' => 'en']);
         $this->actingAs($this->person())->get(route('profiles.show', $owner))->assertSee('Only followers can see this wishlist');
         $this->actingAs($follower)->get(route('profiles.show', $owner))->assertDontSee('Only followers can see this wishlist');
     }

@@ -13,7 +13,7 @@ class WishlistService
     public function add(User $user, Product $product): WishlistItem
     {
         if (! $product->isAvailable()) {
-            throw ValidationException::withMessages(['product' => 'This gift is not available right now.']);
+            throw ValidationException::withMessages(['product' => __('This gift is not available right now.')]);
         }
 
         return DB::transaction(function () use ($user, $product) {
@@ -23,12 +23,12 @@ class WishlistService
             $active = $user->wishlistItems()->active();
 
             if ((clone $active)->where('product_id', $product->id)->exists()) {
-                throw ValidationException::withMessages(['product' => 'This gift is already on your wishlist.']);
+                throw ValidationException::withMessages(['product' => __('This gift is already on your wishlist.')]);
             }
 
             if ($active->count() >= config('wishly.wishlist_limit')) {
                 throw ValidationException::withMessages([
-                    'product' => 'Your wishlist is full ('.config('wishly.wishlist_limit').' gifts). Remove one first.',
+                    'product' => __('Your wishlist is full (:limit gifts). Remove one first.', ['limit' => config('wishly.wishlist_limit')]),
                 ]);
             }
 
@@ -39,7 +39,7 @@ class WishlistService
     public function remove(WishlistItem $item): void
     {
         if ($item->activeGroupGift()->exists()) {
-            throw ValidationException::withMessages(['item' => 'A group gift is collecting for this item, so it cannot be removed.']);
+            throw ValidationException::withMessages(['item' => __('A group gift is collecting for this item, so it cannot be removed.')]);
         }
 
         $item->delete();

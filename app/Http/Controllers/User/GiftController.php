@@ -51,7 +51,7 @@ class GiftController extends Controller
         } catch (Throwable $e) {
             report($e);
 
-            return back()->withInput()->with('error', 'Payment could not start. Check the Stripe test keys and try again.');
+            return back()->withInput()->with('error', __('Payment could not start. Check the Stripe test keys and try again.'));
         }
 
         return redirect()->away($payment->checkout_url);

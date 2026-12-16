@@ -30,7 +30,7 @@ class WishlistController extends Controller
     {
         $this->wishlists->add($request->user(), $product);
 
-        return back()->with('success', "{$product->name} is on your wishlist.");
+        return back()->with('success', __(':product is on your wishlist.', ['product' => __($product->name)]));
     }
 
     public function destroy(Request $request, WishlistItem $item): RedirectResponse
@@ -39,7 +39,7 @@ class WishlistController extends Controller
 
         $this->wishlists->remove($item);
 
-        return back()->with('success', 'Removed from your wishlist.');
+        return back()->with('success', __('Removed from your wishlist.'));
     }
 
     public function visibility(Request $request): RedirectResponse
@@ -48,7 +48,7 @@ class WishlistController extends Controller
         $request->user()->update($data);
 
         return back()->with('success', $data['wishlist_visibility'] === 'public'
-            ? 'Anyone with the link can see your wishlist.'
-            : 'Only your followers can see your wishlist now.');
+            ? __('Anyone with the link can see your wishlist.')
+            : __('Only your followers can see your wishlist now.'));
     }
 }

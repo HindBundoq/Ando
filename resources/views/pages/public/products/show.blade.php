@@ -1,4 +1,4 @@
-<x-layouts.app :title="$product->name" :description="Str::limit($product->description, 150)" :hero-nav="true" nav-tone="dark">
+<x-layouts.app :title="__($product->name)" :description="Str::limit($product->description, 150)" :hero-nav="true" nav-tone="dark">
     @php($user = auth()->user())
     @php($available = $product->isAvailable())
     <x-catalog-hero :title="__('A gift for someone special')" media="images/products/hero">
@@ -9,7 +9,7 @@
             <ol class="breadcrumb small">
                 <li class="breadcrumb-item"><a href="{{ route('products.index') }}">{{ __('Discover') }}</a></li>
                 <li class="breadcrumb-item"><a href="{{ route('products.index', ['category' => $product->category->slug]) }}">{{ __($product->category->name) }}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{ $product->name }}</li>
+                <li class="breadcrumb-item active" aria-current="page">{{ __($product->name) }}</li>
             </ol>
         </nav>
         <div class="row g-4 g-lg-5">
@@ -18,7 +18,7 @@
             </div>
             <div class="col-lg-6">
                 <a class="product-detail__seller" href="{{ route('stores.show', $product->store) }}"><i class="bi bi-shop" aria-hidden="true"></i> {{ $product->store->name }}</a>
-                <h2 class="product-detail__name">{{ $product->name }}</h2>
+                <h2 class="product-detail__name">{{ __($product->name) }}</h2>
                 @if($rating !== null)
                     <p class="product-detail__rating"><i class="bi bi-star-fill" aria-hidden="true"></i> {{ number_format($rating, 1) }} / 5 · {{ __(':count reviews', ['count' => $reviews->count()]) }}</p>
                 @else

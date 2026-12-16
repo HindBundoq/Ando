@@ -1,31 +1,51 @@
-<x-layouts.app title="Home">
+<x-layouts.app :title="__('Home')">
     @php($user = auth()->user())
-    <div class="container container-wide py-4 py-lg-5">
-        <section class="aurora p-4 p-lg-5 mb-4" style="border-radius:var(--wl-radius-xl)">
-            <h1 class="display-font fw-bold mb-1" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Hi {{ $user->first_name }}, who are we celebrating?</h1>
-            <p class="lead-muted mb-3">You follow {{ $friendCount }} {{ Str::plural('friend', $friendCount) }}. Here is what's coming up.</p>
-            @unless($user->canReceiveGifts())
-                <div class="glass p-3 d-flex flex-wrap align-items-center gap-3">
-                    <i class="bi bi-truck fs-3 text-cherry" aria-hidden="true"></i>
-                    <span class="flex-grow-1">Add your delivery details so friends can send you gifts. Your address stays private.</span>
-                    <a href="{{ route('profile.edit') }}" class="btn btn-primary btn-sm">Add delivery details</a>
+    <div class="container container-wide account-page account-feed">
+        <section class="account-hero" aria-labelledby="account-home-title">
+            <div class="account-hero__content">
+                <h1 id="account-home-title">{{ __('Hi :name, who are we celebrating?', ['name' => $user->first_name]) }}</h1>
+                <p>{{ __('Find thoughtful gifts and celebrate the people who matter to you.') }}</p>
+                <div class="account-actions">
+                    <a href="{{ route('products.index') }}" class="btn account-btn account-btn--red"><i class="bi bi-gift" aria-hidden="true"></i>{{ __('Discover gifts') }}</a>
+                    <a href="{{ route('wishlist.index') }}" class="btn account-btn account-btn--light"><i class="bi bi-heart" aria-hidden="true"></i>{{ __('My wishlist') }}</a>
                 </div>
-            @endunless
+            </div>
+            <div class="account-hero__metric">
+                <span class="account-hero__metric-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+                <div>
+                    <strong>{{ $friendCount }}</strong>
+                    <span>{{ __('Friends you follow') }}</span>
+                </div>
+                <button type="button" class="account-hero__link" data-bs-toggle="modal" data-bs-target="#wishlySearch">
+                    {{ __('Find friends') }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
         </section>
 
-        <div class="row g-4">
-            <div class="col-lg-8">
+        @unless($user->canReceiveGifts())
+            <section class="account-delivery" aria-labelledby="delivery-title">
+                <span class="account-icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
+                <div class="account-delivery__text">
+                    <h2 id="delivery-title">{{ __('Add delivery details') }}</h2>
+                    <p>{{ __('Add your delivery details so friends can send you gifts. Your address stays private.') }}</p>
+                </div>
+                <a href="{{ route('profile.edit') }}" class="btn account-btn account-btn--green">{{ __('Add details') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </section>
+        @endunless
+
+        <div class="account-feed__columns">
+            <div class="account-feed__main">
                 @if($groupGifts->isNotEmpty())
-                    <section class="mb-5" aria-labelledby="gt-title">
-                        <h2 class="h4 mb-3" id="gt-title"><i class="bi bi-people-fill text-cherry" aria-hidden="true"></i> Gifts your friends are wrapping together</h2>
+                    <section class="account-panel mb-4" aria-labelledby="gt-title">
+                        <h2 class="account-heading" id="gt-title"><i class="bi bi-people-fill" aria-hidden="true"></i> {{ __('Gifts your friends are wrapping together') }}</h2>
                         <div class="row g-3">
                             @foreach($groupGifts as $g)
                                 <div class="col-md-6">
-                                    <a href="{{ route('group-gifts.show', $g) }}" class="surface d-flex gap-3 p-3 text-decoration-none text-body h-100">
-                                        <span class="flex-shrink-0 rounded-4 overflow-hidden" style="width:72px;height:72px"><x-product-image :product="$g->wishlistItem->product" alt="" class="w-100 h-100 object-fit-cover" /></span>
-                                        <span class="flex-grow-1" style="min-width:0">
-                                            <span class="d-block fw-semibold text-truncate">{{ $g->wishlistItem->product->name }}</span>
-                                            <span class="small text-secondary d-block mb-2">for {{ $g->wishlistItem->user->first_name }} · ends {{ $g->deadline_at->diffForHumans() }}</span>
+                                    <a href="{{ route('group-gifts.show', $g) }}" class="account-minicard">
+                                        <span class="account-minicard__image"><x-product-image :product="$g->wishlistItem->product" alt="" class="w-100 h-100 object-fit-cover" /></span>
+                                        <span class="account-minicard__body">
+                                            <span class="fw-semibold d-block">{{ __($g->wishlistItem->product->name) }}</span>
+                                            <span class="small text-secondary d-block mb-2">{{ __('For :name', ['name' => $g->wishlistItem->user->first_name]) }} · {{ __('Ends :time', ['time' => $g->deadline_at->locale(app()->getLocale())->diffForHumans()]) }}</span>
                                             <span class="progress-gift d-block"><span style="width:{{ $g->progressPercent() }}%"></span></span>
                                         </span>
                                     </a>
@@ -35,17 +55,22 @@
                     </section>
                 @endif
 
-                <section aria-labelledby="wishes-title">
-                    <h2 class="h4 mb-3" id="wishes-title">New on your friends' wishlists</h2>
+                <section class="account-panel" aria-labelledby="wishes-title">
+                    <h2 class="account-heading" id="wishes-title"><i class="bi bi-heart" aria-hidden="true"></i>{{ __("New on your friends' wishlists") }}</h2>
                     @if($wishes->isEmpty())
-                        <x-empty icon="people" title="Follow friends to see their wishes" text="Search for friends by their profile link, or share yours so they can find you.">
-                            <a href="{{ route('profiles.show', $user) }}" class="btn btn-primary">View my profile link</a>
+                        <x-empty class="account-empty" icon="people"
+                                 :title="$friendCount ? __('No new wishes yet') : __('Follow friends to see their wishes')"
+                                 :text="$friendCount ? __('Your friends’ new wishes will appear here.') : __('Find your friends or share your profile so they can find you.')">
+                            <div class="account-actions justify-content-center">
+                                <button type="button" class="btn account-btn account-btn--green" data-bs-toggle="modal" data-bs-target="#wishlySearch"><i class="bi bi-search" aria-hidden="true"></i>{{ __('Find friends') }}</button>
+                                <a href="{{ route('profiles.show', $user) }}" class="btn account-btn account-btn--outline">{{ __('View my profile link') }}</a>
+                            </div>
                         </x-empty>
                     @else
                         <div class="row g-3">
                             @foreach($wishes as $item)
                                 <div class="col-sm-6 col-xl-4">
-                                    <p class="small mb-1"><a href="{{ route('profiles.show', $item->user) }}" class="fw-semibold text-body text-decoration-none"><x-avatar :user="$item->user" :size="22" /> {{ $item->user->first_name }}</a> <span class="text-secondary">wished for</span></p>
+                                    <p class="small mb-2"><a href="{{ route('profiles.show', $item->user) }}" class="fw-semibold text-body text-decoration-none"><x-avatar :user="$item->user" :size="22" /> <bdi>{{ $item->user->first_name }}</bdi></a> <span class="text-secondary">{{ __('wished for') }}</span></p>
                                     @include('pages.user._wish-card', ['item' => $item, 'owner' => false])
                                 </div>
                             @endforeach
@@ -54,31 +79,49 @@
                 </section>
             </div>
 
-            <aside class="col-lg-4">
-                <div class="surface p-3 p-lg-4 mb-4">
-                    <h2 class="h5 mb-3"><i class="bi bi-calendar-heart text-cherry" aria-hidden="true"></i> Next 60 days</h2>
-                    @forelse($upcoming as $o)
-                        <a href="{{ route('profiles.show', $o['uo']->user) }}" class="d-flex align-items-center gap-3 py-2 text-decoration-none text-body @if(!$loop->last) border-bottom @endif">
-                            <x-avatar :user="$o['uo']->user" :size="44" />
-                            <span class="flex-grow-1">
-                                <span class="d-block fw-semibold">{{ $o['uo']->user->first_name }}'s {{ $o['uo']->occasion->name }}</span>
-                                <span class="small text-secondary">{{ $o['next']->format('D j M') }} · {{ $o['next']->isToday() ? 'today' : 'in '.(int) now()->startOfDay()->diffInDays($o['next']).' days' }}</span>
-                            </span>
-                        </a>
-                    @empty
-                        <p class="text-secondary mb-0">No friends' occasions in the next 60 days.</p>
-                    @endforelse
-                </div>
-                <div class="surface p-3 p-lg-4">
-                    <h2 class="h5 mb-3">Gift ideas for you</h2>
-                    <div class="row g-2">
-                        @foreach($suggestions as $p)
-                            <div class="col-6"><x-gift-card :product="$p" :show-wish="false" /></div>
-                        @endforeach
+            <aside class="account-panel account-upcoming" aria-labelledby="upcoming-title">
+                <h2 class="account-heading" id="upcoming-title"><i class="bi bi-calendar-heart" aria-hidden="true"></i>{{ __('Next 60 days') }}</h2>
+                @forelse($upcoming as $o)
+                    <a href="{{ route('profiles.show', $o['uo']->user) }}" class="account-upcoming__row">
+                        <span class="account-date">
+                            <small>{{ $o['next']->locale(app()->getLocale())->translatedFormat('M') }}</small>
+                            <strong>{{ $o['next']->format('j') }}</strong>
+                        </span>
+                        <span class="flex-grow-1">
+                            <span class="d-block fw-semibold">{{ __($o['uo']->occasion->name) }}</span>
+                            <span class="small text-secondary"><bdi>{{ $o['uo']->user->first_name }}</bdi> · {{ $o['next']->isToday() ? __('Today!') : __('In :days days', ['days' => (int) now()->startOfDay()->diffInDays($o['next'])]) }}</span>
+                        </span>
+                        <x-avatar :user="$o['uo']->user" :size="36" />
+                    </a>
+                @empty
+                    <div class="account-upcoming__empty">
+                        <span class="account-icon"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span>
+                        <p>{{ __("No friends' occasions in the next 60 days.") }}</p>
                     </div>
-                    <a href="{{ route('chat.index') }}" class="btn btn-light w-100 mt-3"><i class="bi bi-stars" aria-hidden="true"></i>Ask for a personal suggestion</a>
-                </div>
+                @endforelse
+                <a href="{{ route('user-occasions.index') }}" class="btn account-btn account-btn--outline w-100 mt-3"><i class="bi bi-calendar-plus" aria-hidden="true"></i>{{ __('Manage my occasions') }}</a>
             </aside>
         </div>
+
+        <section class="account-suggestions" aria-labelledby="suggestions-title">
+            <div class="account-section-head">
+                <h2 class="account-heading mb-0" id="suggestions-title">{{ __('Gift ideas for you') }}</h2>
+                <a href="{{ route('products.index') }}" class="account-text-link">{{ __('View all gifts') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            @if($suggestions->isNotEmpty())
+                <div class="row g-3 g-lg-4">
+                    @foreach($suggestions as $p)
+                        <div class="col-6 col-lg-3"><x-gift-card :product="$p" :show-wish="false" /></div>
+                    @endforeach
+                </div>
+            @else
+                <x-empty class="account-empty" :title="__('Gifts are on their way')" :text="__('Check back soon.')" />
+            @endif
+            <a href="{{ route('chat.index') }}" class="account-assistant-link">
+                <span class="account-icon"><i class="bi bi-stars" aria-hidden="true"></i></span>
+                <span class="fw-semibold">{{ __('Ask for a personal suggestion') }}</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </section>
     </div>
 </x-layouts.app>

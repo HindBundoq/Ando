@@ -15,7 +15,7 @@ use Throwable;
 class ReviewService
 {
     private const MODERATION_PROMPT = <<<'TXT'
-    You moderate product reviews for toGift, a gifting marketplace.
+    You moderate product reviews for Wishly, a gifting marketplace.
     Decide only whether the comment is inappropriate to publish.
     Flag: offensive or hateful language, personal abuse or harassment of a person, threats, sexual content, spam, or private personal data such as phone numbers.
     Never flag a review just because it is negative, critical, angry about the product or service, or has a low rating. Honest criticism must be published.
@@ -38,11 +38,11 @@ class ReviewService
     public function submit(User $user, Order $order, int $rating, ?string $comment): Review
     {
         if (! $this->canReview($user, $order)) {
-            throw ValidationException::withMessages(['review' => 'You can review this gift once it has been delivered.']);
+            throw ValidationException::withMessages(['review' => __('You can review this gift once it has been delivered.')]);
         }
 
         if (Review::where('order_id', $order->id)->where('user_id', $user->id)->exists()) {
-            throw ValidationException::withMessages(['review' => 'You have already reviewed this gift.']);
+            throw ValidationException::withMessages(['review' => __('You have already reviewed this gift.')]);
         }
 
         $review = new Review(['rating' => $rating, 'comment' => $comment]);
@@ -57,7 +57,7 @@ class ReviewService
     public function resubmit(Review $review, int $rating, ?string $comment): void
     {
         if ($review->moderation_status !== 'rejected') {
-            throw ValidationException::withMessages(['review' => 'Only a rejected review can be edited.']);
+            throw ValidationException::withMessages(['review' => __('Only a rejected review can be edited.')]);
         }
 
         $review->forceFill([

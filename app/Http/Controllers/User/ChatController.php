@@ -33,6 +33,6 @@ class ChatController extends Controller
     {
         $this->chat->clear($request->user());
 
-        return redirect()->route('chat.index')->with('success', 'Conversation cleared.');
+        return redirect()->route('chat.index')->with('success', __('Conversation cleared.'));
     }
 }

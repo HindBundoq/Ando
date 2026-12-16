@@ -4,8 +4,8 @@
             <div class="toast glass border-0" role="{{ $key === 'error' ? 'alert' : 'status' }}" data-autoshow>
                 <div class="toast-body d-flex align-items-start gap-2">
                     <i class="bi bi-{{ $icon }} {{ $color }} fs-5" aria-hidden="true"></i>
-                    <span class="flex-grow-1 fw-medium">{{ session($key) }}</span>
-                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                    <span class="flex-grow-1 fw-medium">{{ __(session($key)) }}</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="{{ __('Close') }}"></button>
                 </div>
             </div>
         @endif
@@ -14,7 +14,7 @@
         <div class="toast glass border-0" role="alert" data-autoshow>
             <div class="toast-body d-flex align-items-start gap-2">
                 <i class="bi bi-exclamation-circle-fill text-danger fs-5" aria-hidden="true"></i>
-                <span class="flex-grow-1 fw-medium">{{ $errors->first() }}</span>
+                <span class="flex-grow-1 fw-medium">{{ __($errors->first()) }}</span>
                 <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
         </div>

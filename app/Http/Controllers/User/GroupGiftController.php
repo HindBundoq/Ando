@@ -25,7 +25,7 @@ class GroupGiftController extends Controller
         $groupGift->load(['wishlistItem.product.store', 'wishlistItem.user', 'creator']);
         $recipient = $groupGift->wishlistItem->user;
 
-        abort_unless($wishlists->canView($recipient, $request->user()), 403, 'This wishlist is visible to followers only.');
+        abort_unless($wishlists->canView($recipient, $request->user()), 403, __('This wishlist is visible to followers only.'));
 
         $contributors = $groupGift->contributions()->where('status', 'paid')->with('user')->latest('paid_at')->get();
 
@@ -48,7 +48,7 @@ class GroupGiftController extends Controller
 
         $groupGift = $this->groupGifts->start($request->user(), $item);
 
-        return redirect()->route('group-gifts.show', $groupGift)->with('success', 'Gift Together is open. Share the link with friends.');
+        return redirect()->route('group-gifts.show', $groupGift)->with('success', __('Gift Together is open. Share the link with friends.'));
     }
 
     public function contribute(Request $request, GroupGift $groupGift): RedirectResponse
@@ -62,7 +62,7 @@ class GroupGiftController extends Controller
         } catch (Throwable $e) {
             report($e);
 
-            return back()->withInput()->with('error', 'Payment could not start. Check the Stripe test keys and try again.');
+            return back()->withInput()->with('error', __('Payment could not start. Check the Stripe test keys and try again.'));
         }
 
         return redirect()->away($payment->checkout_url);
@@ -74,7 +74,7 @@ class GroupGiftController extends Controller
 
         $this->groupGifts->cancel($groupGift, 'creator', $payments);
 
-        return redirect()->route('profiles.show', $groupGift->wishlistItem->user)->with('success', 'Group gift cancelled.');
+        return redirect()->route('profiles.show', $groupGift->wishlistItem->user)->with('success', __('Group gift cancelled.'));
     }
 
     public function success(Request $request, Payment $payment, PaymentService $payments): View|RedirectResponse

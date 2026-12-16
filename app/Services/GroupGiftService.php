@@ -23,10 +23,10 @@ class GroupGiftService
         $recipient = $item->user;
 
         $error = match (true) {
-            $creator->id === $recipient->id => 'Friends start group gifts for you.',
-            $item->isGifted() => 'This wish has already been gifted.',
-            ! $recipient->canReceiveGifts() => "{$recipient->first_name} hasn't set up gift delivery yet.",
-            ! $item->product->isAvailable() => 'This gift is not available right now.',
+            $creator->id === $recipient->id => __('Friends start group gifts for you.'),
+            $item->isGifted() => __('This wish has already been gifted.'),
+            ! $recipient->canReceiveGifts() => __(":name hasn't set up gift delivery yet.", ['name' => $recipient->first_name]),
+            ! $item->product->isAvailable() => __('This gift is not available right now.'),
             default => null,
         };
         if ($error) {
@@ -85,14 +85,14 @@ class GroupGiftService
         $recipientId = $groupGift->wishlistItem->user_id;
 
         $error = match (true) {
-            $user->id === $recipientId => 'You cannot contribute to your own gift.',
-            ! $groupGift->isFunding() || $groupGift->deadline_at->isPast() => 'This group gift is no longer collecting.',
-            ! $groupGift->wishlistItem->product->isAvailable() => 'This gift is unavailable for now, so contributions are paused.',
-            $remaining === 0 => 'The full amount is already collected or being paid right now.',
-            $fils <= 0 || ! Money::isValidStep(Money::fromFils($fils)) => 'Enter an amount in steps of 0.010 JOD.',
-            $fils > $remaining => 'That is more than the remaining '.Money::format(Money::fromFils($remaining)).'.',
-            $fils < $remaining && $fils < $min => 'The minimum contribution is '.Money::format(config('wishly.group_gift.min_contribution')).'.',
-            $fils < $remaining && $remaining - $fils < $min => 'Pay the full remaining amount, or leave at least '.Money::format(config('wishly.group_gift.min_contribution')).' for others.',
+            $user->id === $recipientId => __('You cannot contribute to your own gift.'),
+            ! $groupGift->isFunding() || $groupGift->deadline_at->isPast() => __('This group gift is no longer collecting.'),
+            ! $groupGift->wishlistItem->product->isAvailable() => __('This gift is unavailable for now, so contributions are paused.'),
+            $remaining === 0 => __('The full amount is already collected or being paid right now.'),
+            $fils <= 0 || ! Money::isValidStep(Money::fromFils($fils)) => __('Enter an amount in steps of 0.010 JOD.'),
+            $fils > $remaining => __('That is more than the remaining :amount.', ['amount' => Money::format(Money::fromFils($remaining))]),
+            $fils < $remaining && $fils < $min => __('The minimum contribution is :amount.', ['amount' => Money::format(config('wishly.group_gift.min_contribution'))]),
+            $fils < $remaining && $remaining - $fils < $min => __('Pay the full remaining amount, or leave at least :amount for others.', ['amount' => Money::format(config('wishly.group_gift.min_contribution'))]),
             default => null,
         };
 
@@ -158,11 +158,11 @@ class GroupGiftService
     public function cancel(GroupGift $groupGift, string $reason, PaymentService $payments): void
     {
         if (! $groupGift->isFunding()) {
-            throw ValidationException::withMessages(['group_gift' => 'Only a group gift that is still collecting can be cancelled.']);
+            throw ValidationException::withMessages(['group_gift' => __('Only a group gift that is still collecting can be cancelled.')]);
         }
 
         if ($reason === 'creator' && $groupGift->contributions()->whereIn('status', ['paid', 'pending'])->exists()) {
-            throw ValidationException::withMessages(['group_gift' => 'Someone has already contributed, so only an admin can cancel this now.']);
+            throw ValidationException::withMessages(['group_gift' => __('Someone has already contributed, so only an admin can cancel this now.')]);
         }
 
         DB::transaction(fn () => $this->markCancelled(GroupGift::whereKey($groupGift->id)->lockForUpdate()->first(), $reason));

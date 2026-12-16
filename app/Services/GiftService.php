@@ -95,7 +95,7 @@ class GiftService
     public function cancel(Order $order, PaymentService $payments): void
     {
         if (! $order->isCancellable()) {
-            throw ValidationException::withMessages(['order' => 'This order is already out for delivery and cannot be cancelled.']);
+            throw ValidationException::withMessages(['order' => __('This order is already out for delivery and cannot be cancelled.')]);
         }
 
         DB::transaction(function () use ($order) {
@@ -132,12 +132,12 @@ class GiftService
     private function assertCanGift(User $sender, User $recipient, Product $product, ?WishlistItem $item): void
     {
         $errors = match (true) {
-            $sender->id === $recipient->id => 'You cannot send a gift to yourself.',
-            ! $recipient->canReceiveGifts() => "{$recipient->first_name} hasn't set up gift delivery yet.",
-            ! $product->isAvailable() => 'This gift is not available right now.',
-            $item && $item->user_id !== $recipient->id => 'This wishlist item belongs to someone else.',
-            $item && $item->isGifted() => 'This wish has already been gifted.',
-            $item && $item->activeGroupGift()->exists() => 'Friends are already gifting this together. Join the group gift instead.',
+            $sender->id === $recipient->id => __('You cannot send a gift to yourself.'),
+            ! $recipient->canReceiveGifts() => __(":name hasn't set up gift delivery yet.", ['name' => $recipient->first_name]),
+            ! $product->isAvailable() => __('This gift is not available right now.'),
+            $item && $item->user_id !== $recipient->id => __('This wishlist item belongs to someone else.'),
+            $item && $item->isGifted() => __('This wish has already been gifted.'),
+            $item && $item->activeGroupGift()->exists() => __('Friends are already gifting this together. Join the group gift instead.'),
             default => null,
         };
 

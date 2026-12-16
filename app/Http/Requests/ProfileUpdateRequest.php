@@ -28,6 +28,6 @@ class ProfileUpdateRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['username.regex' => 'Use lowercase letters, numbers, dots and underscores only.'];
+        return ['username.regex' => __('Use lowercase letters, numbers, dots and underscores only.')];
     }
 }

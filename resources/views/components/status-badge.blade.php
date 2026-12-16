@@ -22,4 +22,4 @@
         default => [ucfirst(str_replace('_', ' ', $status)), '#f4eef0', '#6b6165', 'circle'],
     };
 @endphp
-<span {{ $attributes->merge(['class' => 'status-badge']) }} style="background:{{ $bg }};color:{{ $fg }}"><i class="bi bi-{{ $icon }}" aria-hidden="true"></i>{{ $label }}</span>
+<span {{ $attributes->merge(['class' => 'status-badge']) }} style="background:{{ $bg }};color:{{ $fg }}"><i class="bi bi-{{ $icon }}" aria-hidden="true"></i>{{ __($label) }}</span>

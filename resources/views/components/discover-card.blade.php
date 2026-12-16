@@ -2,7 +2,7 @@
 
 <article class="discover-card">
     <div class="discover-card__media">
-        <a href="{{ route('products.show', $product) }}" class="discover-card__image" aria-label="{{ $product->name }}">
+        <a href="{{ route('products.show', $product) }}" class="discover-card__image" aria-label="{{ __($product->name) }}">
             <x-product-image :product="$product" />
         </a>
 
@@ -14,7 +14,7 @@
             @else
                 <form method="POST" action="{{ route('wishlist.store', $product) }}" class="discover-card__wish-form">
                     @csrf
-                    <button type="submit" class="discover-card__wish" aria-label="{{ __('Add :product to my wishlist', ['product' => $product->name]) }}" title="{{ __('Add to wishlist') }}">
+                    <button type="submit" class="discover-card__wish" aria-label="{{ __('Add :product to my wishlist', ['product' => __($product->name)]) }}" title="{{ __('Add to wishlist') }}">
                         <i class="bi bi-heart" aria-hidden="true"></i>
                     </button>
                 </form>
@@ -29,7 +29,7 @@
     <div class="discover-card__body">
         <a class="discover-card__store" href="{{ route('stores.show', $product->store) }}">{{ $product->store->name }}</a>
         <h3 class="discover-card__title">
-            <a href="{{ route('products.show', $product) }}">{{ $product->name }}</a>
+            <a href="{{ route('products.show', $product) }}">{{ __($product->name) }}</a>
         </h3>
         <p class="discover-card__category">{{ __($product->category->name) }}</p>
         <div class="discover-card__meta">
