@@ -53,6 +53,7 @@
                                     <li><a class="dropdown-item rounded-3" href="{{ route('profiles.show', $user) }}"><i class="bi bi-person me-2"></i>{{ __('My profile') }}</a></li>
                                     <li><a class="dropdown-item rounded-3" href="{{ route('user-occasions.index') }}"><i class="bi bi-calendar-heart me-2"></i>{{ __('My occasions') }}</a></li>
                                     <li><a class="dropdown-item rounded-3" href="{{ route('orders.index') }}"><i class="bi bi-box2-heart me-2"></i>{{ __('Gifts & orders') }}</a></li>
+                                    <li><a class="dropdown-item rounded-3" href="{{ $user->store?->isApproved() ? route('vendor.dashboard') : route('vendor.apply') }}"><i class="bi bi-shop me-2" aria-hidden="true"></i>{{ $user->store?->isApproved() ? __('merchant.dashboard') : __('merchant.join') }}</a></li>
                                 @else
                                     <li><a class="dropdown-item rounded-3" href="{{ route('dashboard') }}"><i class="bi bi-speedometer2 me-2"></i>{{ __('Dashboard') }}</a></li>
                                 @endif

@@ -20,12 +20,13 @@
                     @guest
                         <li><a href="{{ route('login') }}">{{ __('Log in') }}</a></li>
                         <li><a href="{{ route('register') }}">{{ __('Create a wishlist') }}</a></li>
-                        <li><a href="{{ route('vendor.apply') }}">{{ __('Sell on toGift') }}</a></li>
+                        <li><a href="{{ route('vendor.apply') }}">{{ __('merchant.join') }}</a></li>
                     @else
                         @if(auth()->user()->isPersonal())
                             <li><a href="{{ route('wishlist.index') }}">{{ __('My wishlist') }}</a></li>
                             <li><a href="{{ route('orders.index') }}">{{ __('Gifts & orders') }}</a></li>
                             <li><a href="{{ route('user-occasions.index') }}">{{ __('My occasions') }}</a></li>
+                            <li><a href="{{ auth()->user()->store?->isApproved() ? route('vendor.dashboard') : route('vendor.apply') }}">{{ auth()->user()->store?->isApproved() ? __('merchant.dashboard') : __('merchant.join') }}</a></li>
                         @else
                             <li><a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a></li>
                         @endif

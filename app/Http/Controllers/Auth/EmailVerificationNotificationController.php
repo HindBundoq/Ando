@@ -13,7 +13,7 @@ class EmailVerificationNotificationController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        if ($request->user()->isPersonal()) {
+        if ($request->user()->isPersonal() && ! $request->user()->store()->exists()) {
             return redirect()->route('dashboard');
         }
 

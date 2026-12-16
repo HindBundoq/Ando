@@ -3,12 +3,14 @@
 use App\Http\Controllers\Vendor;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('guest')->group(function () {
-    Route::get('/sell', [Vendor\ApplicationController::class, 'create'])->name('vendor.apply');
-    Route::post('/sell', [Vendor\ApplicationController::class, 'store'])->name('vendor.apply.store');
+Route::get('/sell', [Vendor\ApplicationController::class, 'landing'])->name('vendor.apply');
+
+Route::middleware(['auth', 'role:user'])->group(function () {
+    Route::get('/sell/apply', [Vendor\ApplicationController::class, 'create'])->name('vendor.application');
+    Route::post('/sell/apply', [Vendor\ApplicationController::class, 'store'])->name('vendor.apply.store');
 });
 
-Route::middleware(['auth', 'role:vendor', 'verified'])->prefix('vendor')->name('vendor.')->group(function () {
+Route::middleware(['auth', \App\Http\Middleware\EnsureStoreOwner::class, 'verified'])->prefix('vendor')->name('vendor.')->group(function () {
     Route::get('/', [Vendor\DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/store', [Vendor\StoreController::class, 'edit'])->name('store.edit');

@@ -5,31 +5,58 @@ namespace App\Http\Controllers\Vendor;
 use App\Http\Controllers\Controller;
 use App\Models\Store;
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
+use Throwable;
 
-// "Sell on toGift": creates a business-only vendor account and a pending store.
 class ApplicationController extends Controller
 {
-    public function create(): View
+    public function landing(Request $request): View
     {
-        return view('pages.vendor.apply', ['governorates' => config('wishly.governorates')]);
+        $locale = $this->locale($request);
+        $user = $request->user();
+        $store = $user?->store;
+        $dashboard = $store && ($user->isVendor() || ($user->isPersonal() && $store->isApproved()));
+
+        return view('pages.vendor.join', [
+            'locale' => $locale,
+            'ctaUrl' => $dashboard ? route('vendor.dashboard') : route('vendor.application', ['lang' => $locale]),
+            'ctaLabel' => __('merchant.'.($dashboard ? 'dashboard' : ($store ? 'status' : 'join'))),
+        ]);
+    }
+
+    public function create(Request $request): View
+    {
+        $locale = $this->locale($request);
+        $store = $request->user()->store;
+        $editing = $store?->status === 'rejected' && $request->boolean('edit');
+
+        if ($store && ! $editing) {
+            return view('pages.vendor.application-status', compact('store', 'locale'));
+        }
+
+        return view('pages.vendor.apply', [
+            'store' => $store,
+            'locale' => $locale,
+            'governorates' => config('wishly.governorates'),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        $locale = $this->locale($request);
+        $existing = $request->user()->store;
+
+        if ($existing && $existing->status !== 'rejected') {
+            return redirect()->route('vendor.application', ['lang' => $locale]);
+        }
+
         $data = $request->validate([
-            'first_name' => ['required', 'string', 'max:50'],
-            'last_name' => ['required', 'string', 'max:50'],
-            'email' => ['required', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'confirmed', Password::defaults()],
             'store_name' => ['required', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:2000'],
             'phone' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9 ]{7,20}$/'],
@@ -37,60 +64,85 @@ class ApplicationController extends Controller
             'address' => ['required', 'string', 'max:255'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'document' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-        ]);
+        ], [
+            'required' => __('merchant.required'),
+            'string' => __('merchant.invalid'),
+            'in' => __('merchant.invalid'),
+            'max' => __('merchant.max'),
+            'image' => __('merchant.image'),
+            'file' => __('merchant.invalid'),
+            'mimes' => __('merchant.mimes'),
+            'phone.regex' => __('merchant.phone_error'),
+        ], collect(['store_name', 'description', 'phone', 'governorate', 'address', 'logo', 'document'])
+            ->mapWithKeys(fn ($field) => [$field => __('merchant.'.$field)])->all());
 
-        $user = DB::transaction(function () use ($request, $data) {
-            $user = new User([
-                'first_name' => $data['first_name'],
-                'last_name' => $data['last_name'],
-                'username' => $this->uniqueUsername($data['store_name']),
-                'email' => $data['email'],
-                'password' => $data['password'],
-            ]);
-            $user->role = 'vendor';
-            $user->save();
+        $newFiles = [];
+        $oldFiles = [];
 
-            $store = new Store([
-                'name' => $data['store_name'],
-                'slug' => $this->uniqueSlug($data['store_name']),
-                'description' => $data['description'] ?? null,
-                'phone' => $data['phone'],
-                'governorate' => $data['governorate'],
-                'address' => $data['address'],
-                'logo_path' => $request->file('logo')?->store('stores', 'public'),
-                'document_path' => $request->file('document')?->store('store-documents', 'local'),
-            ]);
-            $store->owner_id = $user->id;
-            $store->save();
+        try {
+            DB::transaction(function () use ($request, $data, &$newFiles, &$oldFiles) {
+                // The owner row serializes submissions; the database also has a unique owner_id.
+                $owner = User::whereKey($request->user()->id)->lockForUpdate()->firstOrFail();
+                $store = $owner->store()->lockForUpdate()->first();
 
-            return $user;
-        });
+                if ($store && $store->status !== 'rejected') {
+                    return;
+                }
 
-        event(new Registered($user));
-        Auth::login($user);
+                if (! $store) {
+                    $store = new Store(['slug' => Str::limit(Str::slug($data['store_name']) ?: 'store', 90, '').'-'.Str::lower(Str::random(16))]);
+                    $store->owner_id = $owner->id;
+                }
 
-        return redirect()->route('vendor.dashboard')->with('success', 'Application received. We will review your store soon.');
-    }
+                $store->fill([
+                    'name' => $data['store_name'],
+                    'description' => $data['description'] ?? null,
+                    'phone' => $data['phone'],
+                    'governorate' => $data['governorate'],
+                    'address' => $data['address'],
+                ]);
 
-    private function uniqueSlug(string $name): string
-    {
-        $base = Str::slug($name) ?: 'store';
-        $slug = $base;
-        for ($i = 2; Store::where('slug', $slug)->exists(); $i++) {
-            $slug = "{$base}-{$i}";
+                foreach (['logo' => ['logo_path', 'stores', 'public'], 'document' => ['document_path', 'store-documents', 'local']] as $field => [$column, $directory, $disk]) {
+                    if ($request->hasFile($field)) {
+                        $path = $request->file($field)->store($directory, $disk);
+                        if (! $path) {
+                            throw new \RuntimeException('Unable to store application file.');
+                        }
+                        $newFiles[] = [$disk, $path];
+                        if ($store->{$column}) {
+                            $oldFiles[] = [$disk, $store->{$column}];
+                        }
+                        $store->{$column} = $path;
+                    }
+                }
+
+                $store->status = 'pending';
+                $store->rejection_reason = null;
+                $store->save();
+                // Do not change users.role: this account retains personal features.
+            });
+        } catch (Throwable $e) {
+            foreach ($newFiles as [$disk, $path]) {
+                Storage::disk($disk)->delete($path);
+            }
+            throw $e;
         }
 
-        return $slug;
-    }
-
-    private function uniqueUsername(string $name): string
-    {
-        $base = Str::limit(Str::slug($name, '_') ?: 'store', 24, '');
-        $username = $base;
-        for ($i = 2; User::where('username', $username)->exists(); $i++) {
-            $username = "{$base}_{$i}";
+        foreach ($oldFiles as [$disk, $path]) {
+            Storage::disk($disk)->delete($path);
         }
 
-        return $username;
+        return redirect()->route('vendor.application', ['lang' => $locale])->with('success', __('merchant.received'));
+    }
+
+    private function locale(Request $request): string
+    {
+        // Share the storefront's language preference; keep existing language links working.
+        $locale = $request->query('lang', app()->getLocale());
+        $locale = in_array($locale, ['ar', 'en'], true) ? $locale : 'ar';
+        $request->session()->put('locale', $locale);
+        app()->setLocale($locale);
+
+        return $locale;
     }
 }

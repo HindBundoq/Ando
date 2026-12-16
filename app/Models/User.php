@@ -46,10 +46,10 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     // Personal accounts can start using toGift without email verification.
-    // Keep the standard notification for privileged vendor and admin accounts.
+    // Keep verification available to store applicants and privileged accounts.
     public function sendEmailVerificationNotification(): void
     {
-        if (! $this->isPersonal()) {
+        if (! $this->isPersonal() || $this->store()->exists()) {
             parent::sendEmailVerificationNotification();
         }
     }
