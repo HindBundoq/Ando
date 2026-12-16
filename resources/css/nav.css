@@ -1,4 +1,4 @@
-// Shared navigation: completely transparent over a page hero.
+/* Shared navigation: completely transparent over a page hero. */
 .site-nav {
     --nav-text: var(--wl-ink);
     --nav-active: var(--wl-cherry);
@@ -11,13 +11,13 @@
     transition: background-color .25s;
 }
 
-// Over the hero, navigation scrolls away naturally with the page.
+/* Over the hero, navigation scrolls away naturally with the page. */
 .site-nav--overlay {
     position: absolute;
     inset-inline: 0;
 }
 
-// Once the entire hero leaves the viewport, navigation becomes fixed.
+/* Once the entire hero leaves the viewport, navigation becomes fixed. */
 .site-nav--overlay.is-past-hero {
     position: fixed;
     --nav-bg: #fff;
@@ -93,7 +93,7 @@
     color: #fff;
 }
 
-// Only an expanded mobile menu needs a solid surface for readability.
+/* Only an expanded mobile menu needs a solid surface for readability. */
 @media (max-width: 991.98px) {
     .site-nav .nav-shell { padding-block: .75rem; }
 

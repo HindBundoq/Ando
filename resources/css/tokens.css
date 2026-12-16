@@ -1,0 +1,36 @@
+/* Shared colors, fonts, spacing and motion. */
+:root {
+    --wl-cherry: #780D30;
+    --wl-cherry-dark: #590923;
+    --wl-cherry-soft: #D8A4B2;
+    --wl-blush: #F0DDE1;
+    --wl-rose: #B94C68;
+    --wl-plum: #4A182B;
+    --wl-green: #123D32;
+    --wl-gold: #C5A46D;
+    --wl-ink: #292426;
+    --wl-ink-muted: #6b6165;
+    --wl-bg: #FBF7EF;
+    --wl-surface: #ffffff;
+    --wl-border: #E8DED5;
+    --wl-success: #2f7d5b;
+    --wl-warning: #b8650d;
+    --wl-danger: #c0392b;
+    --wl-info: #3b6ea8;
+    --wl-gradient: linear-gradient(135deg, var(--wl-cherry-dark) 0%, var(--wl-cherry) 100%);
+    --wl-gradient-soft: linear-gradient(135deg, var(--wl-bg) 0%, var(--wl-blush) 100%);
+    --wl-glass-bg: rgba(255, 255, 255, .62);
+    --wl-glass-border: rgba(255, 255, 255, .7);
+    --wl-glass-blur: 18px;
+    --wl-radius-sm: .6rem;
+    --wl-radius: 1rem;
+    --wl-radius-lg: 1.5rem;
+    --wl-radius-xl: 2rem;
+    --wl-shadow-sm: 0 1px 2px rgba(33, 26, 29, .06), 0 2px 8px rgba(33, 26, 29, .04);
+    --wl-shadow: 0 8px 24px rgba(74, 36, 51, .08);
+    --wl-shadow-lg: 0 24px 60px rgba(74, 36, 51, .14);
+    --wl-ease: cubic-bezier(.22, 1, .36, 1);
+    --wl-duration: .35s;
+    --wl-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wl-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

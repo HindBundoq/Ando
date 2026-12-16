@@ -5,7 +5,7 @@ Gifts they actually wished for. toGift lets people share wishlists, remember the
 ## Stack
 
 - Laravel 12, PHP 8.2, MySQL/MariaDB
-- Blade + Bootstrap 5.3 (SCSS), Bootstrap Icons, Chart.js, Vite
+- Blade + Bootstrap 5.3 (plain CSS), Bootstrap Icons, Chart.js, Vite
 - Stripe Checkout (payments, webhooks, refunds)
 - Anthropic Claude API (gift ideas assistant, review moderation)
 
@@ -57,12 +57,12 @@ app/Services                                      business rules (gifts, group g
 app/Support                                       Money (fils maths), OccasionDate, ImageStore
 app/Notifications                                 in-app notifications
 app/Console/Commands                              scheduled jobs
-resources/scss/_tokens.scss                       every colour, font, radius, shadow and motion value
+resources/css/_tokens.scss                       every colour, font, radius, shadow and motion value
 resources/views/components                        reusable Blade components (layouts, gift card, KPI, chart, field…)
 resources/js/modules                              reveal, slider, counters, celebration, sidebar, confirmations
 ```
 
-To restyle the app, start in `resources/scss/_tokens.scss` and `_bootstrap-theme.scss`.
+To restyle the app, start in `resources/css/_tokens.scss` and `_bootstrap-theme.scss`.
 
 ## Key rules
 

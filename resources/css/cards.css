@@ -1,4 +1,4 @@
-// Gift card: a product presented as a wrapped present, not a shelf item.
+/* Gift card: a product presented as a wrapped present, not a shelf item. */
 .gift-card { position: relative; height: 100%; display: flex; flex-direction: column; background: var(--wl-surface); border-radius: var(--wl-radius-lg); border: 1px solid var(--wl-border); overflow: hidden; transition: transform var(--wl-duration) var(--wl-ease), box-shadow var(--wl-duration) var(--wl-ease); }
 .gift-card:hover { transform: translateY(-4px); box-shadow: var(--wl-shadow-lg); }
 .gift-card__media { position: relative; aspect-ratio: 4 / 3.4; background: var(--wl-blush); overflow: hidden; }

@@ -1,0 +1,161 @@
+/* Override Bootstrap with regular CSS variables and selectors. */
+:root {
+    --bs-primary: var(--wl-cherry);
+    --bs-primary-rgb: 120, 13, 48;
+    --bs-secondary: var(--wl-plum);
+    --bs-secondary-rgb: 74, 24, 43;
+    --bs-success: var(--wl-success);
+    --bs-success-rgb: 47, 125, 91;
+    --bs-warning: var(--wl-warning);
+    --bs-warning-rgb: 184, 101, 13;
+    --bs-danger: var(--wl-danger);
+    --bs-danger-rgb: 192, 57, 43;
+    --bs-info: var(--wl-info);
+    --bs-info-rgb: 59, 110, 168;
+    --bs-light: var(--wl-blush);
+    --bs-light-rgb: 240, 221, 225;
+    --bs-dark: var(--wl-ink);
+    --bs-dark-rgb: 41, 36, 38;
+    --bs-body-bg: var(--wl-bg);
+    --bs-body-bg-rgb: 251, 247, 239;
+    --bs-body-color: var(--wl-ink);
+    --bs-body-color-rgb: 41, 36, 38;
+    --bs-body-font-family: var(--wl-font-body);
+    --bs-body-line-height: 1.6;
+    --bs-secondary-color: var(--wl-ink-muted);
+    --bs-link-color: var(--wl-cherry);
+    --bs-link-color-rgb: 120, 13, 48;
+    --bs-link-hover-color: var(--wl-cherry-dark);
+    --bs-link-hover-color-rgb: 89, 9, 35;
+    --bs-border-color: var(--wl-border);
+    --bs-border-radius: var(--wl-radius-sm);
+    --bs-border-radius-sm: .45rem;
+    --bs-border-radius-lg: var(--wl-radius);
+    --bs-border-radius-xl: var(--wl-radius-lg);
+    --bs-focus-ring-color: rgba(120, 13, 48, .35);
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--wl-font-display);
+    font-weight: 700;
+    color: var(--wl-ink);
+}
+
+.btn {
+    --bs-btn-padding-y: .65rem;
+    --bs-btn-padding-x: 1.3rem;
+    --bs-btn-font-weight: 600;
+    --bs-btn-border-radius: 50rem;
+}
+
+.btn-sm {
+    --bs-btn-padding-y: .25rem;
+    --bs-btn-padding-x: .5rem;
+}
+
+.btn-lg {
+    --bs-btn-padding-y: .8rem;
+    --bs-btn-padding-x: 1.5rem;
+}
+
+.btn-primary {
+    --bs-btn-bg: #780d30;
+    --bs-btn-border-color: #780d30;
+    --bs-btn-hover-bg: #590923;
+    --bs-btn-hover-border-color: #590923;
+    --bs-btn-active-bg: #590923;
+    --bs-btn-active-border-color: #590923;
+    --bs-btn-disabled-bg: #780d30;
+    --bs-btn-disabled-border-color: #780d30;
+    --bs-btn-focus-shadow-rgb: 120, 13, 48;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #780d30;
+    --bs-btn-border-color: #780d30;
+    --bs-btn-hover-bg: #780d30;
+    --bs-btn-hover-border-color: #780d30;
+    --bs-btn-active-bg: #590923;
+    --bs-btn-active-border-color: #590923;
+    --bs-btn-disabled-color: #780d30;
+    --bs-btn-disabled-border-color: #780d30;
+    --bs-btn-focus-shadow-rgb: 120, 13, 48;
+}
+
+.btn-secondary {
+    --bs-btn-bg: #4a182b;
+    --bs-btn-border-color: #4a182b;
+    --bs-btn-hover-bg: #35101f;
+    --bs-btn-hover-border-color: #35101f;
+    --bs-btn-active-bg: #35101f;
+    --bs-btn-active-border-color: #35101f;
+    --bs-btn-disabled-bg: #4a182b;
+    --bs-btn-disabled-border-color: #4a182b;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: #4a182b;
+    --bs-btn-border-color: #4a182b;
+    --bs-btn-hover-bg: #4a182b;
+    --bs-btn-hover-border-color: #4a182b;
+    --bs-btn-active-bg: #4a182b;
+    --bs-btn-active-border-color: #4a182b;
+}
+
+.btn-light {
+    --bs-btn-bg: #f0dde1;
+    --bs-btn-border-color: #f0dde1;
+    --bs-btn-hover-bg: #e7cbd1;
+    --bs-btn-hover-border-color: #e7cbd1;
+    --bs-btn-active-bg: #e7cbd1;
+    --bs-btn-active-border-color: #e7cbd1;
+}
+
+.form-control, .form-select {
+    padding: .7rem 1rem;
+    border-color: var(--wl-border);
+    border-radius: var(--wl-radius-sm);
+}
+
+.form-select {
+    padding-inline-end: 2.25rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--wl-cherry-soft);
+    box-shadow: 0 0 0 .25rem rgba(120, 13, 48, .15);
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-check-input:checked {
+    background-color: var(--wl-cherry);
+    border-color: var(--wl-cherry);
+}
+
+.form-check-input:focus {
+    border-color: var(--wl-cherry-soft);
+    box-shadow: 0 0 0 .25rem rgba(120, 13, 48, .15);
+}
+
+.card {
+    --bs-card-border-color: var(--wl-border);
+    --bs-card-border-radius: var(--wl-radius);
+    --bs-card-cap-bg: transparent;
+}
+
+.pagination {
+    --bs-pagination-active-bg: var(--wl-cherry);
+    --bs-pagination-active-border-color: var(--wl-cherry);
+}
+
+.dropdown-menu {
+    --bs-dropdown-link-active-bg: var(--wl-cherry);
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--wl-cherry);
+}
