@@ -102,3 +102,247 @@ html[dir="rtl"] .merchant-form .form-select { background-position:left .75rem ce
 @media(max-width:680px){.merchant-container{width:calc(100% - 2rem)}.merchant-header{position:static}.merchant-nav-actions{gap:.35rem}.merchant-nav-actions .merchant-button{padding:.5rem .7rem;font-size:.9rem}.merchant-navlinks{justify-content:flex-start}.merchant-hero-grid,.merchant-website,.merchant-step-grid,.merchant-subscription{grid-template-columns:1fr}.merchant-hero-grid{padding-block:2.5rem}.merchant-hero-art{padding-inline:.6rem}.merchant-feature-grid{gap:.65rem}.merchant-card{padding:1rem}.merchant-hero h1{font-size:2.3rem}.merchant-gift--large{inset-inline-end:.25rem}.merchant-actions .merchant-button{flex:1}.merchant-brand{font-size:1.25rem}.merchant-brand svg{width:30px;height:30px}}
 @media(max-width:340px){.merchant-feature-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.merchant-shell *{animation:none!important;transition:none!important}.merchant-button:hover{transform:none}}
+
+/* Owner login: a calm split layout, with the form first on mobile. */
+.merchant-login {
+    min-height: calc(100vh - 155px);
+    align-items: center;
+}
+
+.merchant-login-panel {
+    width: 100%;
+    max-width: 540px;
+    justify-self: center;
+    animation: merchant-enter .45s ease-out both;
+}
+
+.merchant-login-panel h1 {
+    margin-bottom: .6rem;
+    font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+}
+
+.merchant-login-story {
+    min-width: 0;
+    animation: merchant-enter .5s ease-out .1s both;
+}
+
+.merchant-login-story h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.merchant-login-story p {
+    color: var(--merchant-muted);
+    font-size: 1.1rem;
+}
+
+/* Decorative gifts are CSS shapes, not additional image downloads. */
+.merchant-login-gifts {
+    position: relative;
+    height: 185px;
+    margin-top: 2.3rem;
+    isolation: isolate;
+}
+
+.merchant-login-gifts::before {
+    content: "";
+    position: absolute;
+    inset: 10px 0 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, var(--merchant-soft), transparent 70%);
+    z-index: -1;
+}
+
+.merchant-login-gift {
+    position: absolute;
+    bottom: 12px;
+    border-radius: .65rem;
+    background: var(--gift-color);
+    box-shadow: 0 16px 24px rgba(41, 36, 38, .16);
+    animation: merchant-gift-float 1.8s ease-in-out 2;
+}
+
+.merchant-login-gift::before,
+.merchant-login-gift::after {
+    content: "";
+    position: absolute;
+    background: var(--gift-ribbon);
+}
+
+.merchant-login-gift::before {
+    inset-block: 0;
+    inset-inline-start: 43%;
+    width: 14%;
+}
+
+.merchant-login-gift::after {
+    inset-inline: 0;
+    inset-block-start: 21%;
+    height: 12%;
+}
+
+.gift-rose {
+    --gift-color: var(--merchant-primary);
+    --gift-ribbon: #c5a46d;
+    width: 145px;
+    height: 128px;
+    inset-inline-start: 8%;
+}
+
+.gift-green {
+    --gift-color: var(--merchant-green);
+    --gift-ribbon: #f1d6a1;
+    width: 110px;
+    height: 94px;
+    inset-inline-start: 42%;
+    animation-delay: .16s;
+}
+
+.gift-ivory {
+    --gift-color: #f3dfcf;
+    --gift-ribbon: var(--merchant-primary);
+    width: 82px;
+    height: 76px;
+    inset-inline-start: 66%;
+    animation-delay: .32s;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -19px;
+    left: calc(50% - 25px);
+    width: 50px;
+    height: 26px;
+}
+
+.gift-bow::before,
+.gift-bow::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 28px;
+    height: 20px;
+    border: 6px solid var(--gift-ribbon);
+    border-radius: 65% 55% 65% 30%;
+}
+
+.gift-bow::before {
+    left: 0;
+    transform: rotate(25deg);
+}
+
+.gift-bow::after {
+    right: 0;
+    transform: rotate(-25deg);
+}
+
+.merchant-login-sparkle {
+    position: absolute;
+    top: 2px;
+    inset-inline-end: 10%;
+    color: var(--merchant-gold);
+    font-size: 2rem;
+    animation: merchant-sparkle 1.4s ease-out 2;
+}
+
+/* Micro-interactions: confirm an action without distracting from the form. */
+.merchant-button:active {
+    transform: scale(.98);
+}
+
+.merchant-form .form-control,
+.merchant-form .form-select {
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.merchant-form .form-control:focus,
+.merchant-form .form-select:focus {
+    border-color: var(--merchant-primary);
+    box-shadow: 0 0 0 .2rem rgba(120, 13, 48, .12);
+}
+
+.merchant-hero .merchant-hero-copy,
+.merchant-hero .merchant-hero-art {
+    animation: merchant-enter .5s ease-out both;
+}
+
+.merchant-hero .merchant-hero-art {
+    animation-delay: .12s;
+}
+
+.merchant-hero-art .merchant-gift {
+    animation: merchant-gift-float 1.8s ease-in-out 2;
+}
+
+.merchant-feature-grid .merchant-card,
+.merchant-step-grid .merchant-card {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.merchant-faq summary i {
+    transition: transform .2s ease;
+}
+
+.merchant-faq details[open] p {
+    animation: merchant-enter .2s ease-out both;
+}
+
+@media (hover: hover) {
+    .merchant-feature-grid .merchant-card:hover,
+    .merchant-step-grid .merchant-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 38px rgba(74, 36, 51, .12);
+    }
+}
+
+@keyframes merchant-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes merchant-gift-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
+}
+
+@keyframes merchant-sparkle {
+    0%, 100% { opacity: .6; transform: scale(.95); }
+    50% { opacity: 1; transform: scale(1.08); }
+}
+
+@media (max-width: 680px) {
+    .merchant-login {
+        min-height: auto;
+        gap: 2rem;
+    }
+
+    .merchant-login-story {
+        text-align: center;
+    }
+
+    .merchant-login-gifts {
+        height: 150px;
+        max-width: 300px;
+        margin-inline: auto;
+    }
+
+    .gift-rose { width: 110px; height: 100px; }
+    .gift-green { width: 85px; height: 75px; }
+    .gift-ivory { width: 65px; height: 55px; }
+}
+
+/* Honour the device's accessibility setting; never require animation. */
+@media (prefers-reduced-motion: reduce) {
+    .merchant-shell *,
+    .merchant-shell *::before,
+    .merchant-shell *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .merchant-button:hover,
+    .merchant-button:active,
+    .merchant-feature-grid .merchant-card:hover,
+    .merchant-step-grid .merchant-card:hover {
+        transform: none;
+    }
+}

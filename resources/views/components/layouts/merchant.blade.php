@@ -21,9 +21,9 @@
             </div>
             <div class="merchant-nav-actions">
                 <a class="merchant-language" href="{{ request()->fullUrlWithQuery(['lang' => $locale === 'ar' ? 'en' : 'ar']) }}" lang="{{ $locale === 'ar' ? 'en' : 'ar' }}"><i class="bi bi-globe" aria-hidden="true"></i> {{ __('merchant.switch') }}</a>
-                @guest
+                @if(auth()->guest() && !request()->routeIs('vendor.login'))
                     <a class="merchant-button merchant-button--primary" href="{{ route('vendor.login') }}">{{ __('merchant.owner_login') }}</a>
-                @endguest
+                @endif
             </div>
         </nav>
     </header>
