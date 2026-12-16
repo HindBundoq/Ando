@@ -42,3 +42,33 @@ html[dir="rtl"] .owner-dashboard.is-open .dash-sidebar { transform:none; }
 }
 @media(max-width:650px) { .owner-charts,.owner-details,.owner-aside { grid-template-columns:minmax(0,1fr); } .owner-actions { width:100%; } }
 @media(prefers-reduced-motion:reduce) { .owner-dashboard * { animation:none!important; transition:none!important; } }
+
+/* Store profile: editable details and a live brand preview. */
+.store-profile-grid { display:grid; grid-template-columns:minmax(0,2.2fr) minmax(230px,1fr); gap:1rem; align-items:start; }
+.store-profile-fields { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.store-profile-aside { display:grid; gap:1rem; }
+.store-profile-grid .owner-card { padding:1.25rem; }
+.store-profile-grid h2 { color:#780d30; font-size:1.15rem; }
+.store-profile-grid h2 i { margin-inline-end:.4rem; }
+.store-profile-grid .form-label { font-weight:700; }
+.store-profile-grid textarea { min-height:125px; }
+.store-counter { color:#61575a; text-align:end; font-size:.8rem; }
+.store-logo-frame { width: min(100%, 180px); aspect-ratio:1; margin:0 auto 1rem; border-radius:1.2rem; background:#f3e7dc; overflow:hidden; display:grid; place-items:center; }
+.store-logo-frame img { width:100%; height:100%; object-fit:contain; }
+.store-logo-frame span { color:#780d30; font-size:3rem; }
+.store-logo-frame [hidden] { display:none!important; }
+.store-drop { border:1px dashed #c9b9b5; border-radius:.8rem; padding:.8rem; transition:border-color .2s,background .2s; }
+.store-drop.is-dragging { border-color:#780d30; background:#fbeef1; }
+.store-drop small { color:#61575a; }
+.store-preview { background:linear-gradient(145deg,#f4e4d5,#fff8f0); border-radius:.9rem; padding:1rem; text-align:center; overflow-wrap:anywhere; }
+.store-preview h3 { color:#780d30; font-size:1.4rem; font-weight:800; }
+.store-preview p { white-space:pre-wrap; }
+.store-document-state { color:#123d32; font-weight:700; }
+.store-status-panel { background:#fff1da; color:#875000; display:flex; align-items:center; gap:.7rem; padding:.9rem; border-radius:.7rem; margin-bottom:.6rem; }
+.store-status-panel i { font-size:1.6rem; }
+.store-status-good { background:#e7f4ed; color:#123d32; }
+.store-save-actions { display:flex; justify-content:flex-end; gap:.75rem; margin-top:1rem; }
+.store-profile-grid .form-control:focus,.store-profile-grid .form-select:focus { border-color:#780d30; box-shadow:0 0 0 .2rem #780d3015; }
+@media(max-width:1250px){.store-profile-fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.store-profile-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.store-save-actions>*{flex:1}}

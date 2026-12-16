@@ -1,8 +1,8 @@
-@props(['store'])
+@props(['store', 'title' => null])
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
-    @include('partials.head', ['title' => __('owner.title')])
+    @include('partials.head', ['title' => $title ?? __('owner.title')])
     @vite('resources/js/dashboard.js')
     <link rel="stylesheet" href="{{ asset('css/owner-dashboard.css') }}">
 </head>
@@ -43,7 +43,7 @@
         <header class="dash-topbar owner-topbar">
             <button type="button" class="btn btn-light d-lg-none" data-sidebar-open aria-label="{{ __('owner.toggle') }}"><i class="bi bi-list"></i></button>
             <button type="button" class="btn btn-light d-none d-lg-inline-flex" data-sidebar-collapse aria-expanded="true" aria-label="{{ __('owner.toggle') }}"><i class="bi bi-layout-sidebar"></i></button>
-            <strong>{{ __('owner.title') }}</strong>
+            <strong>{{ $title ?? __('owner.title') }}</strong>
             <div class="owner-top-actions">
                 <form method="POST" action="{{ route('locale.update') }}">@csrf<input type="hidden" name="locale" value="{{ app()->getLocale() === 'ar' ? 'en' : 'ar' }}"><button class="btn btn-light" type="submit">{{ __('owner.language') }}</button></form>
                 <a href="{{ route('notifications.index') }}" class="btn btn-light" aria-label="{{ __('owner.notifications') }}"><i class="bi bi-bell"></i></a>
