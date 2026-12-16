@@ -20,7 +20,7 @@
                             <td>{{ $p->stock }}</td>
                             <td><x-status-badge :status="$p->status" /></td>
                             <td class="text-end">
-                                <form method="POST" action="{{ route('admin.products.block', $p) }}" @if($p->status !== 'blocked') data-confirm="Block {{ $p->name }}? It disappears from Wishly and the vendor can't republish it." @endif>@csrf @method('PATCH')
+                                <form method="POST" action="{{ route('admin.products.block', $p) }}" @if($p->status !== 'blocked') data-confirm="Block {{ $p->name }}? It disappears from toGift and the vendor can't republish it." @endif>@csrf @method('PATCH')
                                     <button class="btn btn-sm btn-light {{ $p->status === 'blocked' ? '' : 'text-danger' }}">{{ $p->status === 'blocked' ? 'Unblock' : 'Block' }}</button>
                                 </form>
                             </td>

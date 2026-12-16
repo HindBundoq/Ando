@@ -72,7 +72,7 @@ class DemoSeeder extends Seeder
         Model::unguard();
         $password = Hash::make('password');
 
-        $this->account('Wishly', 'Admin', 'admin', 'admin@wishly.test', 'admin', $password);
+        $this->account('toGift', 'Admin', 'admin', 'admin@wishly.test', 'admin', $password);
 
         $categories = Category::pluck('id', 'name');
         $occasions = Occasion::all()->keyBy('slug');

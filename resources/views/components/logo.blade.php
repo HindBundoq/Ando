@@ -9,5 +9,5 @@
         </g>
         <path class="brand-gift__heart" fill="#fff" d="M24 37c-2-2-8-6-8-10a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 4-6 8-8 10Z"/>
     </svg>
-    @if($word)<span class="brand-word">wishly</span>@endif
+    @if($word)<span class="brand-word">toGift</span>@endif
 </span>

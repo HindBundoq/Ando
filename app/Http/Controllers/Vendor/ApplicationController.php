@@ -15,7 +15,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
-// "Sell on Wishly": creates a business-only vendor account and a pending store.
+// "Sell on toGift": creates a business-only vendor account and a pending store.
 class ApplicationController extends Controller
 {
     public function create(): View

@@ -15,7 +15,7 @@ use Throwable;
 class ReviewService
 {
     private const MODERATION_PROMPT = <<<'TXT'
-    You moderate product reviews for Wishly, a gifting marketplace.
+    You moderate product reviews for toGift, a gifting marketplace.
     Decide only whether the comment is inappropriate to publish.
     Flag: offensive or hateful language, personal abuse or harassment of a person, threats, sexual content, spam, or private personal data such as phone numbers.
     Never flag a review just because it is negative, critical, angry about the product or service, or has a low rating. Honest criticism must be published.

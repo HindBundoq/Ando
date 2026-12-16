@@ -45,7 +45,7 @@
                 @endif
             @endforeach
             <div class="mt-auto pt-3 d-grid gap-1">
-                <a href="{{ route('home') }}" class="dash-link" title="View site"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="dash-label">View Wishly</span></a>
+                <a href="{{ route('home') }}" class="dash-link" title="View site"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="dash-label">View toGift</span></a>
                 <a href="{{ route('profile.edit') }}" class="dash-link" title="Settings"><i class="bi bi-gear" aria-hidden="true"></i><span class="dash-label">Settings</span></a>
                 <form method="POST" action="{{ route('logout') }}">@csrf
                     <button class="dash-link w-100 border-0 bg-transparent" title="Log out"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="dash-label">Log out</span></button>

@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-// Wishly coordinates delivery, so admins move orders out for delivery and mark them delivered.
+// toGift coordinates delivery, so admins move orders out for delivery and mark them delivered.
 class OrderController extends Controller
 {
     public function index(Request $request): View

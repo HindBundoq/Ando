@@ -8,7 +8,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/sell', [Vendor\ApplicationController::class, 'store'])->name('vendor.apply.store');
 });
 
-Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
+Route::middleware(['auth', 'role:vendor', 'verified'])->prefix('vendor')->name('vendor.')->group(function () {
     Route::get('/', [Vendor\DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/store', [Vendor\StoreController::class, 'edit'])->name('store.edit');

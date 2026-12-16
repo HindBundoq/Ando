@@ -20,7 +20,7 @@
                     @guest
                         <li><a href="{{ route('login') }}">{{ __('Log in') }}</a></li>
                         <li><a href="{{ route('register') }}">{{ __('Create a wishlist') }}</a></li>
-                        <li><a href="{{ route('vendor.apply') }}">{{ __('Sell on Wishly') }}</a></li>
+                        <li><a href="{{ route('vendor.apply') }}">{{ __('Sell on toGift') }}</a></li>
                     @else
                         @if(auth()->user()->isPersonal())
                             <li><a href="{{ route('wishlist.index') }}">{{ __('My wishlist') }}</a></li>
@@ -45,7 +45,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>&copy; {{ now()->year }} Wishly. {{ __('All rights reserved.') }}</span>
+            <span>&copy; {{ now()->year }} toGift. {{ __('All rights reserved.') }}</span>
             <span>{{ __('Prices in Jordanian dinar (JOD).') }}</span>
             <a href="#main"><i class="bi bi-arrow-up" aria-hidden="true"></i> {{ __('Back to top') }}</a>
         </div>

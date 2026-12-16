@@ -29,7 +29,7 @@
         @endif
         <x-auth-snow :theme="$theme" />
         <header class="auth-screen__header">
-            <a href="{{ route('home') }}" aria-label="{{ __('Wishly home') }}"><x-logo light /></a>
+            <a href="{{ route('home') }}" aria-label="{{ __('toGift home') }}"><x-logo light /></a>
             <div class="auth-screen__links">
                 <a href="{{ route('home') }}"><i class="bi bi-house" aria-hidden="true"></i> {{ __('Home') }}</a>
                 <form method="POST" action="{{ route('locale.update') }}">
@@ -55,7 +55,7 @@
         {{-- Preserve the existing layout for vendor applications and password recovery. --}}
         <main id="main" class="flex-grow-1 d-flex align-items-center py-5">
             <div class="container" style="max-width:{{ $wide ? '820px' : '480px' }}">
-                <a href="{{ route('home') }}" class="d-inline-block mb-4" aria-label="{{ __('Wishly home') }}"><x-logo /></a>
+                <a href="{{ route('home') }}" class="d-inline-block mb-4" aria-label="{{ __('toGift home') }}"><x-logo /></a>
                 <div class="glass p-4 p-md-5 page-enter">
                     <h1 class="h3 mb-1">{{ $heading }}</h1>
                     @if($sub)<p class="text-secondary mb-4">{{ $sub }}</p>@endif

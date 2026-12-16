@@ -20,7 +20,7 @@
         </form>
         @if($errors->any())<div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>@endif
         <div class="catalog-heading">
-            <h2>{{ __('Stores on Wishly') }}</h2>
+            <h2>{{ __('Stores on toGift') }}</h2>
             <span>{{ __(':count stores found', ['count' => $stores->total()]) }}</span>
         </div>
         @if($stores->isEmpty())

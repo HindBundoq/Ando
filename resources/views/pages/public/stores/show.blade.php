@@ -8,7 +8,7 @@
                 <span class="store-identity__logo store-initial">{{ mb_substr($store->name, 0, 1) }}</span>
             @endif
             <span><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ __($store->governorate) }}<br>
-                <i class="bi bi-patch-check-fill" aria-hidden="true"></i> {{ __('Verified by Wishly') }}
+                <i class="bi bi-patch-check-fill" aria-hidden="true"></i> {{ __('Verified by toGift') }}
             </span>
         </div>
     </x-catalog-hero>

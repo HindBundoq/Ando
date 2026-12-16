@@ -153,7 +153,7 @@
                     <h2 class="section-title">{{ __('Own a store in Jordan?') }}</h2>
                     <p class="mb-0">{{ __('Bring your gifts to the people who are looking for them.') }}</p>
                 </div>
-                <a href="{{ route('vendor.apply') }}" class="btn btn-light">{{ __('Sell on Wishly') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <a href="{{ route('vendor.apply') }}" class="btn btn-light">{{ __('Sell on toGift') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
         </section>
     @endguest

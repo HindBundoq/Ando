@@ -1,6 +1,6 @@
-# Wishly
+# toGift
 
-Gifts they actually wished for. Wishly lets people share wishlists, remember the occasions of the friends they follow, and send gifts on their own or together ("Gift Together"). Local stores sell through the platform; Wishly coordinates delivery across Jordan's 12 governorates.
+Gifts they actually wished for. toGift lets people share wishlists, remember the occasions of the friends they follow, and send gifts on their own or together ("Gift Together"). Local stores sell through the platform; toGift coordinates delivery across Jordan's 12 governorates.
 
 ## Stack
 
@@ -65,6 +65,8 @@ resources/js/modules                              reveal, slider, counters, cele
 To restyle the app, start in `resources/scss/_tokens.scss` and `_bootstrap-theme.scss`.
 
 ## Key rules
+
+- Personal accounts can register and sign in without confirming their email address. Admin and vendor accounts still require verification.
 
 - Money is stored as `DECIMAL(10,3)` JOD and calculated in integer fils.
 - Payments move `pending → paid` with a conditional update, so repeated webhooks are harmless. Stock and wishlist items are locked during confirmation; if the gift is gone, the payment is refunded.

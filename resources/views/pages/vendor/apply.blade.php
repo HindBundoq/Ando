@@ -1,4 +1,4 @@
-<x-layouts.auth title="Sell on Wishly" heading="Sell your gifts on Wishly" sub="Reach people who already know what their friends want. Free for {{ config('wishly.subscription.trial_days') }} days after approval, then {{ config('wishly.subscription.price') }} JOD a month." :wide="true">
+<x-layouts.auth title="Sell on toGift" heading="Sell your gifts on toGift" sub="Reach people who already know what their friends want. Free for {{ config('wishly.subscription.trial_days') }} days after approval, then {{ config('wishly.subscription.price') }} JOD a month." :wide="true">
     <form method="POST" action="{{ route('vendor.apply.store') }}" enctype="multipart/form-data" novalidate>
         @csrf
         <h2 class="h6 text-cherry mt-2">Your account</h2>

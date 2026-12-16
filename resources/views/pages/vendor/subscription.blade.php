@@ -19,7 +19,7 @@
         </div>
         <div class="col-md-6">
             <div class="kpi aurora">
-                <span class="kpi__label">Wishly monthly</span>
+                <span class="kpi__label">toGift monthly</span>
                 <p class="fs-3 fw-bold mb-1"><x-money :amount="$price" /> <small class="fs-6 text-secondary">/ month</small></p>
                 <p class="small text-secondary">Renewing adds one month to your current end date, so you never lose days.</p>
                 <form method="POST" action="{{ route('vendor.subscription.renew') }}">@csrf

@@ -5,7 +5,7 @@ namespace App\Notifications;
 use Illuminate\Notifications\Notification;
 use Ramsey\Uuid\Uuid;
 
-// Every Wishly notification is in-app: a title, a short line and a link.
+// Every toGift notification is in-app: a title, a short line and a link.
 abstract class AppNotification extends Notification
 {
     abstract protected function title(): string;

@@ -4,7 +4,7 @@
             <span class="d-inline-grid rounded-circle bg-gradient-brand flex-shrink-0" style="width:52px;height:52px;place-items:center"><i class="bi bi-stars fs-4" aria-hidden="true"></i></span>
             <div class="me-auto">
                 <h1 class="h3 mb-0">Gift ideas assistant</h1>
-                <p class="text-secondary small mb-0">Describe who you're shopping for and your budget. Suggestions come from gifts on Wishly.</p>
+                <p class="text-secondary small mb-0">Describe who you're shopping for and your budget. Suggestions come from gifts on toGift.</p>
             </div>
             @if($messages->isNotEmpty())
                 <form method="POST" action="{{ route('chat.destroy') }}" data-confirm="Clear this conversation?">@csrf @method('DELETE')<button class="btn btn-light btn-sm">Start over</button></form>

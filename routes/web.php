@@ -35,8 +35,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/settings', [ProfileController::class, 'update'])->name('profile.update');
 });
 
-// Personal accounts: wishers and gifters
-Route::middleware(['auth', 'verified', 'role:user'])->group(function () {
+// Personal accounts: email verification is not required to use the gifting features.
+Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/home', [User\HomeController::class, 'index'])->name('feed');
 
     Route::get('/wishlist', [User\WishlistController::class, 'index'])->name('wishlist.index');

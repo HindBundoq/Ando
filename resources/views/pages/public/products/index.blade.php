@@ -125,17 +125,7 @@
                         @endforeach
                     </div>
 
-                    @if($products->hasPages())
-                        <nav class="discover-pagination" aria-label="{{ __('Pagination') }}">
-                            @if($products->previousPageUrl())
-                                <a href="{{ $products->previousPageUrl() }}" class="btn discover-clear">{{ __('Previous') }}</a>
-                            @endif
-                            <span>{{ __('Page :current of :last', ['current' => $products->currentPage(), 'last' => $products->lastPage()]) }}</span>
-                            @if($products->nextPageUrl())
-                                <a href="{{ $products->nextPageUrl() }}" class="btn discover-clear">{{ __('Next') }}</a>
-                            @endif
-                        </nav>
-                    @endif
+                    <x-catalog-pagination :items="$products" :arrows="true" />
                 @endif
             </section>
         </div>

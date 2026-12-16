@@ -70,7 +70,7 @@ class ProductController extends Controller
         $this->authorizeOwner($request, $product);
 
         if ($product->status === 'blocked') {
-            return back()->with('error', 'This gift was blocked by Wishly. Contact support to review it.');
+            return back()->with('error', 'This gift was blocked by toGift. Contact support to review it.');
         }
 
         $product->status = $product->status === 'active' ? 'inactive' : 'active';

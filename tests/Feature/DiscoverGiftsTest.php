@@ -51,6 +51,34 @@ class DiscoverGiftsTest extends TestCase
             ->assertViewHas('wishedIds', [$product->id]);
     }
 
+    public function test_discover_paginates_nine_gifts_and_preserves_filters(): void
+    {
+        $this->withoutVite();
+
+        for ($i = 0; $i < 10; $i++) {
+            $this->product();
+        }
+
+        $first = $this->get(route('products.index', ['q' => 'Gift', 'sort' => 'newest']))
+            ->assertOk()
+            ->assertViewHas('products', fn ($products) => $products->count() === 9 && $products->total() === 10)
+            ->assertSee('discover-pagination__arrow--next', false);
+
+        $nextUrl = $first->viewData('products')->nextPageUrl();
+        $this->assertStringContainsString('q=Gift', $nextUrl);
+        $this->assertStringContainsString('sort=newest', $nextUrl);
+
+        $second = $this->get($nextUrl)
+            ->assertOk()
+            ->assertViewHas('products', fn ($products) => $products->count() === 1 && $products->currentPage() === 2)
+            ->assertSee('discover-pagination__arrow--previous', false);
+
+        $this->assertEmpty(array_intersect(
+            $first->viewData('products')->pluck('id')->all(),
+            $second->viewData('products')->pluck('id')->all()
+        ));
+    }
+
     public function test_discover_rejects_inverted_price_range(): void
     {
         $this->from(route('products.index'))

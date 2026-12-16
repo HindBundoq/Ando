@@ -55,7 +55,7 @@ class StoreService
             'expires_at' => now()->addMinutes(config('wishly.payment_hold_minutes')),
         ]);
 
-        return $this->gifts->attachSession($payment, 'Wishly monthly subscription · '.$store->name,
+        return $this->gifts->attachSession($payment, 'toGift monthly subscription · '.$store->name,
             route('vendor.subscription.success', $payment), route('vendor.subscription'));
     }
 

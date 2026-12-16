@@ -4,7 +4,7 @@
 @elseif($store->status === 'rejected')
     <div class="alert alert-danger"><strong>Your application needs changes.</strong> {{ $store->rejection_reason }} <a href="{{ route('vendor.store.edit') }}" class="alert-link">Update and resubmit</a></div>
 @elseif($store->status === 'suspended')
-    <div class="alert alert-danger"><strong>Your store is suspended.</strong> Your gifts are hidden. Please contact the Wishly team.</div>
+    <div class="alert alert-danger"><strong>Your store is suspended.</strong> Your gifts are hidden. Please contact the toGift team.</div>
 @elseif(! $store->hasActiveSubscription())
     <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2"><span class="me-auto"><strong>Your subscription has ended.</strong> Your gifts are hidden from shoppers until you renew.</span><a href="{{ route('vendor.subscription') }}" class="btn btn-sm btn-primary">Renew now</a></div>
 @endif

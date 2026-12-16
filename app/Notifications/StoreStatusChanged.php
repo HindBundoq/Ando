@@ -23,7 +23,7 @@ class StoreStatusChanged extends AppNotification
         return match ($this->store->status) {
             'approved' => 'You can now publish gifts. Your free trial has started.',
             'rejected' => 'Reason: '.$this->store->rejection_reason,
-            'suspended' => 'Your products are hidden. Contact Wishly support.',
+            'suspended' => 'Your products are hidden. Contact toGift support.',
             default => '',
         };
     }
