@@ -30,7 +30,9 @@ class StoreStatusChanged extends AppNotification
 
     protected function url(): ?string
     {
-        return route('vendor.dashboard');
+        return $this->store->owner->isPersonal() && ! $this->store->isApproved()
+            ? route('vendor.application')
+            : route('vendor.dashboard');
     }
 
     protected function icon(): string
