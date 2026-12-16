@@ -3,6 +3,9 @@
 use App\Http\Controllers\Vendor;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/vendor/login', [Vendor\LoginController::class, 'create'])->name('vendor.login');
+Route::post('/vendor/login', [Vendor\LoginController::class, 'store'])->middleware('guest')->name('vendor.login.store');
+
 Route::get('/sell', [Vendor\ApplicationController::class, 'landing'])->name('vendor.apply');
 
 Route::middleware(['auth', 'role:user'])->group(function () {

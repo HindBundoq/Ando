@@ -28,6 +28,14 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // A personal-only intended page must not send an admin or legacy vendor to a 403.
+        $intended = $request->session()->get('url.intended', '');
+        $path = parse_url($intended, PHP_URL_PATH);
+
+        if (! $request->user()->isPersonal() && in_array($path, ['/home', '/sell/apply'], true)) {
+            $request->session()->forget('url.intended');
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

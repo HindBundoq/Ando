@@ -1,6 +1,17 @@
 <?php
 
 return [
+    'owner_login' => 'Store Owner Login',
+    'owner_login_desc' => 'Sign in with your existing account to manage your store or track your application.',
+    'email' => 'Email',
+    'password' => 'Password',
+    'remember' => 'Remember me',
+    'forgot' => 'Forgot your password?',
+    'no_account' => 'Don\'t have an account?',
+    'create_account' => 'Create an account',
+    'personal_login' => 'Personal account login',
+    'signin' => 'Sign in',
+    'owner_login_note' => 'You do not need a separate email address for your store.',
     'join' => 'Become a store owner',
     'brand' => 'toGift',
     'home' => 'Home',
