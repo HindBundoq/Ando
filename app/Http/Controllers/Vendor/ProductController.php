@@ -18,10 +18,57 @@ class ProductController extends Controller
 {
     public function index(Request $request): View
     {
+        $store = $request->user()->store;
+        $filters = $request->validate([
+            'q' => ['nullable', 'string', 'max:120'],
+            'category' => ['nullable', 'integer', 'exists:categories,id'],
+            'status' => ['nullable', 'in:active,inactive,blocked'],
+            'stock' => ['nullable', 'in:available,low,out'],
+            'sort' => ['nullable', 'in:newest,price_asc,price_desc,best_selling'],
+            'view' => ['nullable', 'in:grid,table'],
+            'per_page' => ['nullable', 'in:8,12,24'],
+        ]);
+
+        $lowStockLimit = 5;
+        $products = $store->products();
+        $counts = [
+            'total' => (clone $products)->count(),
+            'active' => (clone $products)->where('status', 'active')->count(),
+            'low' => (clone $products)->whereBetween('stock', [1, $lowStockLimit])->count(),
+            'out' => (clone $products)->where('stock', 0)->count(),
+        ];
+
+        $query = $products->with('category')
+            ->withCount(['orders as sold_count' => fn ($q) => $q->whereNotIn('status', ['pending_payment', 'cancelled', 'refunded'])]);
+
+        if (!empty($filters['q'])) {
+            $query->where('name', 'like', '%'.$filters['q'].'%');
+        }
+        if (!empty($filters['category'])) {
+            $query->where('category_id', $filters['category']);
+        }
+        if (!empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+        switch ($filters['stock'] ?? '') {
+            case 'available': $query->where('stock', '>', 0); break;
+            case 'low': $query->whereBetween('stock', [1, $lowStockLimit]); break;
+            case 'out': $query->where('stock', 0); break;
+        }
+        switch ($filters['sort'] ?? 'newest') {
+            case 'price_asc': $query->orderBy('price'); break;
+            case 'price_desc': $query->orderByDesc('price'); break;
+            case 'best_selling': $query->orderByDesc('sold_count'); break;
+            default: $query->latest(); break;
+        }
+
         return view('pages.vendor.products.index', [
-            'products' => $request->user()->store->products()->with('category')
-                ->withCount(['orders as sold_count' => fn ($q) => $q->whereNotIn('status', ['pending_payment', 'cancelled', 'refunded'])])
-                ->latest()->paginate(15),
+            'store' => $store,
+            'products' => $query->orderByDesc('id')->paginate((int) ($filters['per_page'] ?? 8))->withQueryString(),
+            'categories' => Category::whereHas('products', fn ($q) => $q->where('store_id', $store->id))->orderBy('name')->get(),
+            'filters' => $filters,
+            'counts' => $counts,
+            'lowStockLimit' => $lowStockLimit,
         ]);
     }
 
