@@ -38,7 +38,9 @@ class OccasionBrowsingTest extends TestCase
                 'ramadan', 'christmas', 'eid-al-fitr', 'eid-al-adha', 'mothers-day',
             ])
             ->assertSee('data-occasion-carousel', false)
-            ->assertSee('data-occasion-track', false);
+            ->assertSee('data-occasion-track', false)
+            ->assertSee('home-all-occasions', false)
+            ->assertDontSee('data-hero-video-toggle', false);
     }
 
     public function test_occasions_directory_contains_all_active_public_occasions_and_search(): void

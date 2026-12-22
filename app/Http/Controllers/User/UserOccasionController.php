@@ -22,7 +22,7 @@ class UserOccasionController extends Controller
             'month' => $month, 'calendar' => $calendar,
             'mine' => $mine
                 ->sortBy(fn ($uo) => $uo->nextDate()?->timestamp ?? PHP_INT_MAX),
-            'types' => Occasion::active()->personal()->orderBy('name')->get(),
+            'types' => Occasion::active()->orderBy('name')->get(),
         ]);
     }
 
@@ -74,7 +74,7 @@ class UserOccasionController extends Controller
         return $request->validate([
             'visibility' => ['sometimes', Rule::in(['public', 'followers', 'private'])],
             'reminder_days' => ['sometimes', 'integer', Rule::in([1, 3, 7, 14])],
-            'occasion_id' => ['required', Rule::exists('occasions', 'id')->where('is_personal', true)->where('is_active', true)],
+            'occasion_id' => ['required', Rule::exists('occasions', 'id')->where('is_active', true)],
             'date' => ['required', 'date', 'after:1900-01-01', 'before:2100-01-01'],
         ]);
     }

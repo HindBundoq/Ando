@@ -32,13 +32,6 @@
                 </div>
             </div>
 
-            @if(is_file(public_path('videos/christmas.mp4')))
-                <button type="button" class="btn btn-icon wishly-hero__video-toggle d-none"
-                        hidden style="display:none !important" data-hero-video-toggle data-play-label="{{ __('Play background video') }}"
-                        data-pause-label="{{ __('Pause background video') }}" aria-label="{{ __('Play background video') }}">
-                    <i class="bi bi-play-fill" aria-hidden="true"></i>
-                </button>
-            @endif
         </div>
 
     </section>
@@ -51,7 +44,8 @@
                     <p class="home-kicker mb-1">{{ __('Make it memorable') }}</p>
                     <h2 class="section-title mb-0" id="occasion-title">{{ __('Shop by occasion') }}</h2>
                 </div>
-                <a href="{{ route('occasions.index') }}" class="fw-semibold">{{ __('All occasions') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <a href="{{ route('occasions.index') }}" class="home-all-occasions"></a>
+                {{ __('All occasions') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
 
             @if($publicOccasions->isNotEmpty())

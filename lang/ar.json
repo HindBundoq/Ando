@@ -626,5 +626,11 @@
     "Store conversations": "محادثات المتاجر",
     "No store conversations yet.": "لا توجد محادثات مع المتاجر بعد.",
     "No conversations yet": "لا توجد محادثات بعد",
-    "Open a profile or store to start a conversation.": "افتح ملفاً شخصياً أو متجراً لبدء محادثة."
+    "Open a profile or store to start a conversation.": "افتح ملفاً شخصياً أو متجراً لبدء محادثة.",
+    "Public occasions": "المناسبات العامة",
+    "Save your personal days and celebrations in one place.": "احفظ مناسباتك الشخصية والاحتفالات في مكان واحد.",
+    "Please choose an occasion.": "يرجى اختيار المناسبة.",
+    "Remind my followers": "ذكّر متابعيّ",
+    "Send an in-app notification to followers who enabled reminders, :days days before the occasion.": "إرسال إشعار داخل الموقع للمتابعين الذين فعّلوا التذكيرات، قبل المناسبة بـ :days أيام.",
+    "Add an occasion and choose whether to remind your followers.": "أضف مناسبة واختر إذا كنت ترغب بتذكير متابعيك."
 }
