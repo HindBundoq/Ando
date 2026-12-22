@@ -13,6 +13,7 @@ class JordanOccasionSeeder extends Seeder
         // Fixed Gregorian dates. These are gifting occasions, not all official holidays.
         $fixed = [
             ['Independence Day', 'independence-day', '2000-05-25'],
+            ['Arab Renaissance Day', 'arab-renaissance-day', '2000-06-10'],
             ['Jordanian Flag Day', 'jordanian-flag-day', '2000-04-16'],
             ['Father\'s Day', 'fathers-day', '2000-06-21'],
             ['International Women\'s Day', 'womens-day', '2000-03-08'],
@@ -41,6 +42,8 @@ class JordanOccasionSeeder extends Seeder
             'Palm Sunday' => 'palm-sunday',
             'Orthodox Easter' => 'orthodox-easter',
             'Orthodox Christmas' => 'orthodox-christmas',
+            'Eid al-Fitr' => 'eid-al-fitr',
+            'Eid al-Adha' => 'eid-al-adha',
         ];
 
         foreach ($movable as $name => $slug) {
@@ -55,7 +58,7 @@ class JordanOccasionSeeder extends Seeder
 
         // Life events and thoughtful gifts, not tied to a national calendar.
         $personal = [
-            'Wedding', 'Henna Night', 'Tawjihi Success', 'Academic Achievement',
+            'Wedding', 'Henna Night', 'Engagement', 'Graduation', 'New Home', 'New Baby', 'Tawjihi Success', 'Academic Achievement',
             'Baby Shower', 'Aqiqah', 'New Job', 'Promotion', 'Retirement',
             'New Business', 'Get Well Soon', 'Hajj Return', 'Umrah Return',
             'Thank You', 'Just Because', 'Farewell', 'Welcome Back',

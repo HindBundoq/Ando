@@ -39,6 +39,12 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/home', [User\HomeController::class, 'index'])->name('feed');
 
+    Route::post('/wishlist-collections', [User\WishlistController::class, 'createCollection'])->name('wishlist.collections.store');
+    Route::patch('/wishlist-collections/{collection}', [User\WishlistController::class, 'renameCollection'])->name('wishlist.collections.update');
+    Route::delete('/wishlist-collections/{collection}', [User\WishlistController::class, 'deleteCollection'])->name('wishlist.collections.destroy');
+    Route::patch('/wishlist-items/{item}', [User\WishlistController::class, 'updateItem'])->name('wishlist.items.update');
+    Route::post('/wishlist-items/{item}/reserve', [User\ReservationController::class, 'store'])->name('wishlist.reserve');
+    Route::delete('/wishlist-items/{item}/reserve', [User\ReservationController::class, 'destroy'])->name('wishlist.unreserve');
     Route::get('/wishlist', [User\WishlistController::class, 'index'])->name('wishlist.index');
     Route::post('/wishlist/{product}', [User\WishlistController::class, 'store'])->name('wishlist.store');
     Route::delete('/wishlist/{item}', [User\WishlistController::class, 'destroy'])->name('wishlist.destroy');
@@ -65,6 +71,14 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/orders/{order}', [User\OrderController::class, 'show'])->name('orders.show');
     Route::post('/orders/{order}/review', [User\ReviewController::class, 'store'])->name('reviews.store');
     Route::patch('/reviews/{review}', [User\ReviewController::class, 'update'])->name('reviews.update');
+
+    Route::get('/store-messages/{store}', [User\StoreMessageController::class, 'show'])->name('store-messages.show');
+    Route::get('/store-messages/{store}/poll', [User\StoreMessageController::class, 'poll'])->middleware('throttle:60,1')->name('store-messages.poll');
+    Route::post('/store-messages/{store}', [User\StoreMessageController::class, 'send'])->middleware('throttle:20,1')->name('store-messages.send');
+    Route::get('/messages', [User\MessageController::class, 'index'])->name('messages.index');
+    Route::get('/messages/{user}', [User\MessageController::class, 'show'])->name('messages.show');
+    Route::get('/messages/{user}/poll', [User\MessageController::class, 'poll'])->middleware('throttle:60,1')->name('messages.poll');
+    Route::post('/messages/{user}', [User\MessageController::class, 'store'])->middleware('throttle:20,1')->name('messages.store');
 
     Route::get('/assistant', [User\ChatController::class, 'index'])->name('chat.index');
     Route::post('/assistant', [User\ChatController::class, 'store'])->middleware('throttle:20,1')->name('chat.store');

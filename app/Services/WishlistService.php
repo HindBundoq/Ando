@@ -45,6 +45,19 @@ class WishlistService
         $item->delete();
     }
 
+    public function canViewCollection(User $owner, ?User $viewer, ?\App\Models\WishlistCollection $collection): bool
+    {
+        if ($viewer?->id === $owner->id) return true;
+        if (! $owner->is_active || ! $owner->isPersonal()) return false;
+        $visibility = $collection?->visibility ?? $owner->wishlist_visibility;
+        return $visibility === 'public' || ($visibility === 'followers' && $owner->isFollowedBy($viewer));
+    }
+
+    public function canViewItem(WishlistItem $item, ?User $viewer): bool
+    {
+        return $this->canViewCollection($item->user, $viewer, $item->collection);
+    }
+
     // Owner always sees it; public lists are open; followers-only lists need a follower.
     public function canView(User $owner, ?User $viewer): bool
     {

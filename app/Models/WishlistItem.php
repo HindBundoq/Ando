@@ -18,12 +18,17 @@ class WishlistItem extends Model
 
     protected function casts(): array
     {
-        return ['gifted_at' => 'datetime'];
+        return ['gifted_at' => 'datetime', 'reserved_until' => 'datetime'];
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function collection(): BelongsTo
+    {
+        return $this->belongsTo(WishlistCollection::class, 'wishlist_collection_id');
     }
 
     public function product(): BelongsTo
@@ -45,6 +50,16 @@ class WishlistItem extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->whereNull('gifted_at');
+    }
+
+    public function hasReservation(): bool
+    {
+        return $this->reserved_by !== null && $this->reserved_until?->isFuture() && ! $this->isGifted();
+    }
+
+    public function reservedForOther(int $userId): bool
+    {
+        return $this->hasReservation() && (int) $this->reserved_by !== $userId;
     }
 
     public function isGifted(): bool

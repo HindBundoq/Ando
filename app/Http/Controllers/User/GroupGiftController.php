@@ -25,7 +25,7 @@ class GroupGiftController extends Controller
         $groupGift->load(['wishlistItem.product.store', 'wishlistItem.user', 'creator']);
         $recipient = $groupGift->wishlistItem->user;
 
-        abort_unless($wishlists->canView($recipient, $request->user()), 403, __('This wishlist is visible to followers only.'));
+        abort_unless($wishlists->canViewItem($groupGift->wishlistItem, $request->user()), 403, __('This wishlist is visible to followers only.'));
 
         $contributors = $groupGift->contributions()->where('status', 'paid')->with('user')->latest('paid_at')->get();
 
@@ -44,7 +44,7 @@ class GroupGiftController extends Controller
 
     public function store(Request $request, WishlistItem $item, WishlistService $wishlists): RedirectResponse
     {
-        abort_unless($wishlists->canView($item->user, $request->user()), 403);
+        abort_unless($wishlists->canViewItem($item, $request->user()), 403);
 
         $groupGift = $this->groupGifts->start($request->user(), $item);
 
@@ -53,6 +53,7 @@ class GroupGiftController extends Controller
 
     public function contribute(Request $request, GroupGift $groupGift): RedirectResponse
     {
+        abort_unless(app(WishlistService::class)->canViewItem($groupGift->wishlistItem, $request->user()), 403);
         $data = $request->validate(['amount' => ['required', 'numeric', 'min:0.01', 'max:99999']]);
 
         try {

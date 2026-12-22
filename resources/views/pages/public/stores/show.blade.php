@@ -14,6 +14,9 @@
     </x-catalog-hero>
     <div class="container container-wide storefront-page">
         <a href="{{ route('stores.index') }}" class="store-back">{{ __('All stores') }}</a>
+        @if(auth()->user()?->isPersonal() && $store->owner?->is_active)
+            <a class="btn btn-glass mb-3" href="{{ route('store-messages.show', $store) }}"><i class="bi bi-chat-dots" aria-hidden="true"></i> {{ __('Message store') }}</a>
+        @endif
         @if($store->description)
             <section class="store-about">
                 <h2>{{ __('About the store') }}</h2>

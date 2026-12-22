@@ -184,7 +184,7 @@
 }
 .search-filters {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: .25rem;
     margin-top: 1rem;
     border-bottom: 2px solid var(--wl-border);
@@ -249,3 +249,30 @@ html[dir="rtl"] .form-check { padding-left: 0; padding-right: 1.5em; }
 html[dir="rtl"] .form-check .form-check-input { float: right; margin-left: 0; margin-right: -1.5em; }
 html[dir="rtl"] .form-switch { padding-right: 2.5em; }
 html[dir="rtl"] .form-switch .form-check-input { margin-right: -2.5em; }
+
+/* Christmas search: translucent ivory with readable contrast. */
+.wishly-search .modal-content {
+    background: rgba(251, 247, 239, .97);
+    backdrop-filter: blur(18px);
+    border: 1px solid #c9a45c;
+    color: #123d2d;
+}
+.wishly-search .search-input-wrap .form-control { padding-inline-end: 3.5rem; }
+.search-camera {
+    position: absolute;
+    inset-inline-end: .6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #780d30;
+    font-size: 1.3rem;
+    padding: .4rem;
+    opacity: .55;
+}
+.search-group-title { font-size: .95rem; color: #780d30; margin: .75rem 0 .15rem; }
+.wishly-search .search-result { background: #fff; border-color: #d9c9a6; }
+@media (max-width: 575px) {
+    .wishly-search .search-filters button { font-size: .75rem; overflow-wrap: anywhere; }
+    .wishly-search .modal-body { padding-inline: .8rem; }
+}

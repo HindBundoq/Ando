@@ -12,12 +12,13 @@ class UserOccasion extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['occasion_id', 'date', 'remind_followers'];
+    protected $fillable = ['occasion_id', 'date', 'remind_followers', 'visibility', 'reminder_days'];
 
     protected function casts(): array
     {
         return [
             'date' => 'date',
+            'reminder_days' => 'integer',
             'remind_followers' => 'boolean',
         ];
     }

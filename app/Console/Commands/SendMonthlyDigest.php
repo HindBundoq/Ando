@@ -34,6 +34,7 @@ class SendMonthlyDigest extends Command
                     $personal = $user->following
                         ->flatMap(fn (User $friend) => $friend->userOccasions
                             ->where('remind_followers', true)
+                            ->whereIn('visibility', ['public', 'followers'])
                             ->filter(fn ($uo) => $inMonth($uo->nextDate($start)))
                             ->map(fn ($uo) => "{$friend->first_name}'s {$uo->occasion->name} (".$uo->nextDate($start)->format('j M').')'));
 

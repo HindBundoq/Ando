@@ -12,27 +12,29 @@ class SendOccasionReminders extends Command
 
     protected $signature = 'occasions:remind';
 
-    protected $description = 'Remind followers about personal occasions happening in 3 days';
+    protected $description = 'Remind followers about personal occasions at their selected reminder interval';
 
     public function handle(): int
     {
-        $target = now()->startOfDay()->addDays(config('wishly.occasion_reminder_days_before'));
+        $today = now()->startOfDay();
         $sent = 0;
 
         $occasions = UserOccasion::with(['occasion', 'user.followers'])
             ->where('remind_followers', true)
+            ->whereIn('visibility', ['public', 'followers'])
             ->whereHas('user', fn ($q) => $q->where('is_active', true))
             ->get()
-            ->filter(fn (UserOccasion $uo) => $uo->nextDate()?->equalTo($target));
+            ->filter(fn (UserOccasion $uo) => $uo->nextDate($today)?->equalTo($today->copy()->addDays($uo->reminder_days)));
 
         foreach ($occasions as $userOccasion) {
+            $target = $today->copy()->addDays($userOccasion->reminder_days);
             foreach ($userOccasion->user->followers as $follower) {
                 if (! $follower->is_active || ! $follower->occasion_reminders) {
                     continue;
                 }
 
                 $key = "occasion-reminder:{$userOccasion->id}:{$target->toDateString()}:{$follower->id}";
-                $sent += (int) $this->sendOnce($follower, new OccasionReminder($userOccasion), $key);
+                $sent += (int) $this->sendOnce($follower, new OccasionReminder($userOccasion, $userOccasion->reminder_days), $key);
             }
         }
 

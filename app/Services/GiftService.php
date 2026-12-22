@@ -24,6 +24,10 @@ class GiftService
         $this->assertCanGift($sender, $recipient, $product, $item);
 
         $payment = DB::transaction(function () use ($sender, $recipient, $product, $item, $message) {
+            if ($item) {
+                $item = WishlistItem::whereKey($item->id)->lockForUpdate()->firstOrFail();
+                $this->assertCanGift($sender, $recipient, $product, $item);
+            }
             $order = new Order([
                 'recipient_id' => $recipient->id,
                 'product_id' => $product->id,
@@ -59,7 +63,7 @@ class GiftService
         $product = Product::whereKey($order->product_id)->lockForUpdate()->first();
         $item = $order->wishlist_item_id ? WishlistItem::withTrashed()->whereKey($order->wishlist_item_id)->lockForUpdate()->first() : null;
 
-        $itemTaken = $item && ($item->gifted_at !== null || $item->activeGroupGift()->exists());
+        $itemTaken = $item && ($item->gifted_at !== null || $item->trashed() || $item->reservedForOther((int) $order->sender_id) || $item->activeGroupGift()->exists());
 
         if ($product->stock < 1 || $product->status !== 'active' || $itemTaken) {
             $order->forceFill(['status' => 'cancelled', 'cancelled_at' => now()])->save();
@@ -68,7 +72,7 @@ class GiftService
         }
 
         $product->decrement('stock');
-        $item?->forceFill(['gifted_at' => now()])->save();
+        $item?->forceFill(['gifted_at' => now(), 'reserved_by' => null, 'reserved_until' => null])->save();
         $order->forceFill(['status' => 'paid', 'paid_at' => now()])->save();
 
         DB::afterCommit(function () use ($order) {
@@ -136,6 +140,8 @@ class GiftService
             ! $recipient->canReceiveGifts() => __(":name hasn't set up gift delivery yet.", ['name' => $recipient->first_name]),
             ! $product->isAvailable() => __('This gift is not available right now.'),
             $item && $item->user_id !== $recipient->id => __('This wishlist item belongs to someone else.'),
+            $item && ($item->product_id !== $product->id || ! app(WishlistService::class)->canViewItem($item, $sender)) => __('This gift cannot be reserved right now.'),
+            $item && $item->reservedForOther($sender->id) => __('Reserved by a friend'),
             $item && $item->isGifted() => __('This wish has already been gifted.'),
             $item && $item->activeGroupGift()->exists() => __('Friends are already gifting this together. Join the group gift instead.'),
             default => null,

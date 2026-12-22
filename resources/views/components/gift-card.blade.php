@@ -1,8 +1,8 @@
 @props(['product', 'tag' => null, 'showWish' => true])
 <article {{ $attributes->merge(['class' => 'gift-card']) }}>
+    <x-festive-gift-ribbon />
     <div class="gift-card__media">
         <x-product-image :product="$product" alt="" />
-        <span class="gift-card__ribbon"></span>
         @if($tag)<span class="gift-card__tag glass">{{ $tag }}</span>@endif
         @if($showWish && auth()->user()?->isPersonal())
             <form method="POST" action="{{ route('wishlist.store', $product) }}" class="gift-card__wish">

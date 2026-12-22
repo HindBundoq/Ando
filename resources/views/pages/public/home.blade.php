@@ -34,7 +34,7 @@
 
             @if(is_file(public_path('videos/christmas.mp4')))
                 <button type="button" class="btn btn-icon wishly-hero__video-toggle d-none"
-                        data-hero-video-toggle data-play-label="{{ __('Play background video') }}"
+                        hidden style="display:none !important" data-hero-video-toggle data-play-label="{{ __('Play background video') }}"
                         data-pause-label="{{ __('Pause background video') }}" aria-label="{{ __('Play background video') }}">
                     <i class="bi bi-play-fill" aria-hidden="true"></i>
                 </button>
