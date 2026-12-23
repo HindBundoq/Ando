@@ -30,6 +30,12 @@ return [
         'currency' => env('STRIPE_CURRENCY', 'jod'),
     ],
 
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'discover_models' => env('GEMINI_DISCOVER_MODELS', true),
+        'models' => env('GEMINI_MODELS', 'gemini-3.5-flash-lite,gemini-3.5-flash,gemini-2.5-flash-lite'),
+    ],
+
     'anthropic' => [
         'key' => env('ANTHROPIC_API_KEY'),
         'model' => env('ANTHROPIC_MODEL', 'claude-opus-5-5'),

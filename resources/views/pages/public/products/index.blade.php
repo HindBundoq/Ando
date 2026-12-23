@@ -22,6 +22,8 @@
     </section>
 
     <div class="container container-wide discover-page">
+        <a href="{{ route('gift-finder.index') }}" class="btn btn-outline-secondary mb-3"><i class="bi bi-stars" aria-hidden="true"></i> {{ __('Gift Finder') }}</a>
+        <a href="{{ route('gift-comparison.index') }}" class="btn btn-outline-secondary mb-3"><i class="bi bi-columns-gap" aria-hidden="true"></i> {{ __('Compare gifts') }}</a>
         <nav class="discover-categories" aria-label="{{ __('Categories') }}">
             <a class="discover-category {{ empty($filters['category']) ? 'is-active' : '' }}"
                href="{{ route('products.index', collect($filters)->except('category')->all()) }}">{{ __('All gifts') }}</a>

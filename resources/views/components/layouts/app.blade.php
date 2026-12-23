@@ -24,7 +24,6 @@
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('stores.*')) active @endif" href="{{ route('stores.index') }}">{{ __('Stores') }}</a></li>
                     @if($user?->isPersonal())
                         <li class="nav-item"><a class="nav-link @if(request()->routeIs('wishlist.*')) active @endif" href="{{ route('wishlist.index') }}">{{ __('My wishlist') }}</a></li>
-                        <li class="nav-item"><a class="nav-link @if(request()->routeIs('chat.*')) active @endif" href="{{ route('chat.index') }}"><i class="bi bi-stars" aria-hidden="true"></i> {{ __('Gift ideas') }}</a></li>
                     @endif
                 </ul>
                 <div class="d-flex align-items-center gap-2 flex-wrap flex-shrink-0 ms-lg-3">
@@ -102,6 +101,9 @@
     <x-global-search />
     @include('partials.flash')
     @include('partials.confirm-modal')
+    @if($user?->isPersonal() && !request()->routeIs('chat.*'))
+        <x-magical-assistant />
+    @endif
     @stack('scripts')
 </body>
 </html>

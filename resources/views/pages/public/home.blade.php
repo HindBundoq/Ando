@@ -22,6 +22,7 @@
                     <a href="{{ route('products.index') }}" class="btn btn-hero-primary btn-lg">
                         <i class="bi bi-gift" aria-hidden="true"></i> {{ __('Discover gifts') }}
                     </a>
+        <a href="{{ route('gift-finder.index') }}" class="btn btn-outline-light btn-lg"><i class="bi bi-stars" aria-hidden="true"></i> {{ __('Gift Finder') }}</a>
                     @guest
                         <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg">{{ __('Create your wishlist') }}</a>
                     @else
@@ -64,6 +65,20 @@
             @if($personalOccasions->isNotEmpty())
                 <x-occasion-bubble :occasions="$personalOccasions" />
             @endif
+        </section>
+    @endif
+
+    @if($recommendations->isNotEmpty())
+        <section class="home-section container container-wide" aria-labelledby="recommendations-title">
+            <div class="mb-4">
+                <p class="home-kicker mb-1">{{ __('Based on your saved gifts') }}</p>
+                <h2 class="section-title mb-0" id="recommendations-title">{{ __('Picked for you') }}</h2>
+            </div>
+            <div class="row g-3 g-lg-4">
+                @foreach($recommendations as $product)
+                    <div class="col-6 col-lg-3"><x-gift-card :product="$product" :tag="__($product->category->name)" /></div>
+                @endforeach
+            </div>
         </section>
     @endif
 

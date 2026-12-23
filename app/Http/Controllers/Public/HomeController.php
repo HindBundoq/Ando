@@ -9,12 +9,13 @@ use App\Models\Occasion;
 use App\Models\Product;
 use App\Models\Store;
 use App\Services\PersonalHomeFeed;
+use App\Services\SmartRecommendations;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(Request $request, PersonalHomeFeed $feed): View
+    public function index(Request $request, PersonalHomeFeed $feed, SmartRecommendations $recommendations): View
     {
         // Keep all personal occasions; only show configured public seasons.
         $seasons = config('occasions.home_featured');
@@ -28,6 +29,7 @@ class HomeController extends Controller
         $user = $request->user();
 
         return view('pages.public.home', [
+            'recommendations' => $user?->isPersonal() ? $recommendations->for($user) : collect(),
             'activity' => $user?->isPersonal() ? $feed->for($user) : null,
             'publicOccasions' => $publicOccasions,
             'personalOccasions' => $personalOccasions,

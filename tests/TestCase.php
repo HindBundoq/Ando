@@ -20,7 +20,7 @@ abstract class TestCase extends BaseTestCase
 
         $this->stripe = new FakeStripeGateway;
         $this->app->instance(StripeGateway::class, $this->stripe);
-        config(['services.anthropic.key' => null]);
+        config(['services.anthropic.key' => null, 'services.gemini.key' => null]);
     }
 
     protected function person(array $attributes = []): User

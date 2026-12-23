@@ -2,6 +2,7 @@
     <div class="container py-5 my-occasions-page">
         <h1 class="section-title mb-1">{{ __('My occasions') }}</h1>
         <p class="lead-muted mb-4">{{ __('Save your personal days and celebrations in one place.') }}</p>
+        <a class="btn btn-primary mb-3" href="{{ route('gift-planner.index') }}">{{ __('Gift Planner') }}</a>
         <section class="surface p-3 mb-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <a class="btn btn-light" href="{{ route('user-occasions.index', ['month' => $month->copy()->subMonth()->format('Y-m')]) }}" aria-label="{{ __('Previous month') }}">‹</a>
