@@ -16,6 +16,7 @@ class OccasionBrowsingTest extends TestCase
             'name' => $name,
             'slug' => $slug,
             'is_personal' => $personal,
+            'date' => $personal ? null : '2026-12-25',
             'is_recurring' => false,
             'is_active' => $active,
         ]);
@@ -48,12 +49,13 @@ class OccasionBrowsingTest extends TestCase
 
         $this->occasion('Christmas', 'christmas');
         $this->occasion('Labour Day', 'labour-day');
+        $this->occasion('New Year', 'new-year');
         $this->occasion('Birthday', 'birthday', personal: true);
         $this->occasion('Inactive occasion', 'inactive-occasion', active: false);
 
-        $this->get(route('occasions.index', ['season' => 'labour-day']))->assertOk()
-            ->assertViewHas('public', fn ($occasions) => $occasions->pluck('slug')->all() === ['christmas', 'labour-day'])
-            ->assertViewHas('selected', fn ($occasion) => $occasion->slug === 'labour-day')
+        $this->get(route('occasions.index', ['season' => 'new-year']))->assertOk()
+            ->assertViewHas('public', fn ($occasions) => $occasions->pluck('slug')->all() === ['christmas', 'new-year'])
+            ->assertViewHas('selected', fn ($occasion) => $occasion->slug === 'new-year')
             ->assertSee('occasion-grid', false)
             ->assertSee('data-occasion-search', false)
             ->assertDontSee('data-occasion-carousel', false);

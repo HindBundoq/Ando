@@ -1,0 +1,179 @@
+﻿/* Public storefront only. Keep dashboard layouts and the existing auth theme separate. */
+body.christmas-storefront {
+    background-color: var(--wl-bg);
+    background-image:
+        radial-gradient(ellipse at 0 12%, rgba(197, 164, 109, .13), transparent 32rem),
+        radial-gradient(ellipse at 100% 70%, rgba(18, 61, 50, .07), transparent 35rem);
+}
+
+.christmas-storefront #main {
+    background: transparent;
+}
+
+/* Frosted glass over the hero, with a solid fallback for expanded mobile navigation. */
+.christmas-storefront .site-nav {
+    border-bottom: 1px solid rgba(197, 164, 109, .55);
+}
+
+.christmas-storefront .site-nav:not(.is-over-hero) {
+    background-color: rgba(251, 247, 239, .96);
+    backdrop-filter: blur(14px);
+}
+
+.christmas-storefront .site-nav.is-over-hero {
+    background-color: rgba(9, 37, 28, .22);
+    backdrop-filter: blur(8px);
+}
+
+@media (max-width: 991.98px) {
+    .christmas-storefront .site-nav.is-over-hero:has(.navbar-collapse.show),
+    .christmas-storefront .site-nav.is-over-hero:has(.navbar-collapse.collapsing) {
+        background-color: var(--wl-green);
+    }
+}
+
+.christmas-storefront .storefront-footer {
+    border-top: 3px solid var(--wl-gold);
+    background-image: radial-gradient(ellipse at top right, rgba(197, 164, 109, .12), transparent 25rem);
+}
+
+/* Snow has no hit target and stays behind sticky navigation and dialogs. */
+.storefront-snow {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+.storefront-snow[hidden],
+.festive-snow-toggle[hidden] {
+    display: none !important;
+}
+
+.storefront-snow > span {
+    position: absolute;
+    inset-block-start: -12px;
+    left: var(--flake-x);
+    width: var(--flake-size);
+    height: var(--flake-size);
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 2px 1px rgba(71, 104, 91, .16);
+    opacity: .6;
+    animation: storefront-snowfall var(--flake-duration) linear var(--flake-delay) infinite;
+}
+
+@keyframes storefront-snowfall {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(var(--flake-drift), calc(100vh + 24px), 0); }
+}
+
+@media (max-width: 575.98px) {
+    .storefront-snow > span:nth-child(n + 13) { display: none; }
+}
+
+.festive-snow-toggle[aria-pressed="true"] {
+    border-color: var(--wl-gold);
+    color: #f5dda9;
+}
+
+.festive-snow-toggle[aria-pressed="false"] {
+    color: #e7eee9;
+}
+
+.festive-snow-toggle[aria-pressed="true"] .snow-state--off,
+.festive-snow-toggle[aria-pressed="false"] .snow-state--on {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .storefront-snow { display: none !important; }
+}
+
+/* Gift wrapping: one shared cap and bow, with nothing covering the product. */
+.christmas-storefront :is(.gift-card, .discover-card) {
+    --gift-wrap: var(--wl-green);
+    border: 1px solid var(--wl-gold);
+    border-radius: var(--wl-radius);
+    background: #fffdf8;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(18, 61, 50, .07);
+}
+
+.christmas-storefront :is(.gift-card, .discover-card):hover {
+    box-shadow: 0 10px 28px rgba(18, 61, 50, .13);
+}
+
+.christmas-storefront .row > :nth-child(even) > :is(.discover-card, .gift-card) {
+    --gift-wrap: var(--wl-cherry);
+}
+
+.festive-gift-ribbon {
+    height: 1.65rem;
+    flex-shrink: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+    background:
+        linear-gradient(90deg, transparent calc(50% - 5px), #e3bd79 calc(50% - 5px), #c5a46d calc(50% + 5px), transparent calc(50% + 5px)),
+        linear-gradient(180deg, rgba(255, 255, 255, .08), transparent),
+        var(--gift-wrap, var(--wl-green));
+    border-bottom: 1px solid var(--wl-gold);
+    pointer-events: none;
+}
+
+.festive-gift-ribbon__bow {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    z-index: 1;
+    border-radius: 2px;
+    background: #f7dda3;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+}
+
+.festive-gift-ribbon__bow::before,
+.festive-gift-ribbon__bow::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 15px;
+    height: 10px;
+    border: 2px solid #f7dda3;
+    background: rgba(197, 164, 109, .3);
+}
+
+.festive-gift-ribbon__bow::before {
+    right: 5px;
+    border-radius: 70% 60% 20% 70%;
+    transform: rotate(25deg);
+}
+
+.festive-gift-ribbon__bow::after {
+    left: 5px;
+    border-radius: 60% 70% 70% 20%;
+    transform: rotate(-25deg);
+}
+
+.christmas-storefront .discover-card__media {
+    border-radius: 0;
+}
+
+.christmas-storefront .discover-card__body {
+    padding: .85rem .9rem 1rem;
+}
+
+.christmas-storefront :is(.gift-card__title, .discover-card__title a) {
+    color: var(--wl-green);
+}
+
+.christmas-storefront :is(.gift-card__price, .discover-card__price) {
+    color: var(--wl-cherry);
+}
+
+@media (max-width: 575.98px) {
+    .christmas-storefront .discover-card__body { padding-inline: .65rem; }
+    .festive-gift-ribbon { height: 1.35rem; }
+}

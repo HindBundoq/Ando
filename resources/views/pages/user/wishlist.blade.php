@@ -39,6 +39,45 @@
             </form>
         </section>
 
+        <section class="account-panel p-3 mb-4">
+            <h2 class="account-heading">{{ __('My wishlists') }}</h2>
+            <form method="POST" action="{{ route('wishlist.collections.store') }}" class="d-flex gap-2 mb-3">
+                @csrf
+                <input name="name" class="form-control" required maxlength="80" aria-label="{{ __('List name') }}" placeholder="{{ __('List name') }}">
+                <button class="btn account-btn account-btn--green">{{ __('Create list') }}</button>
+            </form>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <a class="btn {{ $selected === 'all' ? 'btn-primary' : 'btn-light' }}" href="{{ route('wishlist.index') }}">{{ __('All wishes') }}</a>
+                <a class="btn {{ $selected === 'default' ? 'btn-primary' : 'btn-light' }}" href="{{ route('wishlist.index', ['collection' => 'default']) }}">{{ __('Default list') }}</a>
+                @foreach($collections as $collection)
+                    <a class="btn {{ $selected === (string) $collection->id ? 'btn-primary' : 'btn-light' }}" href="{{ route('wishlist.index', ['collection' => $collection->id]) }}">{{ $collection->name }}</a>
+                @endforeach
+            </div>
+            @foreach($collections as $collection)
+                @if($selected === (string) $collection->id)
+                    <form method="POST" action="{{ route('wishlist.collections.update', $collection) }}" class="d-flex gap-2 mb-2">
+                        @csrf @method('PATCH')
+                        <input class="form-control" name="name" value="{{ $collection->name }}" required maxlength="80" aria-label="{{ __('List name') }}">
+                        <select name="visibility" class="form-select" aria-label="{{ __('Who can see it') }}">
+                            @foreach(['public' => 'Anyone with the link', 'followers' => 'Followers only', 'private' => 'Only me'] as $value => $label)
+                                <option value="{{ $value }}" @selected(($collection->visibility ?? $user->wishlist_visibility) === $value)>{{ __($label) }}</option>
+                            @endforeach
+                        </select>
+                        <button class="btn btn-primary">{{ __('Save') }}</button>
+                    </form>
+                    <div class="mb-3">
+                        <label class="form-label" for="collection-link">{{ __('Share your wishlist') }}</label>
+                        <input id="collection-link" class="form-control" readonly dir="ltr" value="{{ route('profiles.show', [$user, 'collection' => $collection->id]) }}">
+                        <button type="button" class="btn btn-light mt-2" onclick="const field=document.getElementById('collection-link'); field.select(); if(navigator.clipboard) navigator.clipboard.writeText(field.value).catch(()=>document.execCommand('copy')); else document.execCommand('copy');">{{ __('Copy link') }}</button>
+                    </div>
+                    <form method="POST" action="{{ route('wishlist.collections.destroy', $collection) }}" data-confirm="{{ __('Delete list and move its gifts to the default list?') }}">
+                        @csrf @method('DELETE')
+                        <button class="btn btn-outline-danger">{{ __('Delete list') }}</button>
+                    </form>
+                @endif
+            @endforeach
+        </section>
+
         <section class="account-wishlist__items" aria-labelledby="saved-gifts-title">
             <div class="account-section-head">
                 <h2 class="account-heading mb-0" id="saved-gifts-title">{{ __('Saved gifts') }}</h2>
@@ -51,7 +90,7 @@
             @else
                 <div class="row g-3 g-lg-4">
                     @foreach($items as $item)
-                        <div class="col-6 col-md-4 col-xl-3">@include('pages.user._wish-card', ['item' => $item, 'owner' => true])</div>
+                        <div class="col-6 col-md-4 col-xl-3">@include('pages.user._wish-card', ['item' => $item, 'owner' => true, 'collections' => $collections])</div>
                     @endforeach
                 </div>
             @endif

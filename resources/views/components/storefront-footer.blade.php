@@ -48,6 +48,11 @@
         <div class="footer-bottom">
             <span>&copy; {{ now()->year }} toGift. {{ __('All rights reserved.') }}</span>
             <span>{{ __('Prices in Jordanian dinar (JOD).') }}</span>
+            <button type="button" class="footer-language festive-snow-toggle" data-snow-toggle aria-pressed="false" hidden>
+                <i class="bi bi-snow" aria-hidden="true"></i> {{ __('Falling snow') }}
+                <span class="snow-state--on" aria-hidden="true">· {{ __('On') }}</span>
+                <span class="snow-state--off" aria-hidden="true">· {{ __('Off') }}</span>
+            </button>
             <a href="#main"><i class="bi bi-arrow-up" aria-hidden="true"></i> {{ __('Back to top') }}</a>
         </div>
     </div>

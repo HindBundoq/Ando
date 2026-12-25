@@ -60,6 +60,7 @@
                                 <span class="home-season-card__media"><x-occasion-art :occasion="$occasion" /></span>
                                 <span class="occasion-grid-card__body">
                                     <span class="occasion-grid-card__name">{{ __($occasion->name) }}</span>
+                                    <small class="text-secondary">{{ $occasion->nextDate()?->locale(app()->getLocale())->translatedFormat('j F Y') ?? __('Date to be confirmed') }}</small>
                                     <span class="occasion-card-count">{{ $occasion->products_count }} {{ __('gifts') }}</span>
                                 </span>
                             </a>

@@ -6,11 +6,11 @@ use App\Models\UserOccasion;
 
 class OccasionReminder extends AppNotification
 {
-    public function __construct(public UserOccasion $userOccasion) {}
+    public function __construct(public UserOccasion $userOccasion, public int $days = 3) {}
 
     protected function title(): string
     {
-        return "{$this->userOccasion->user->first_name}'s {$this->userOccasion->occasion->name} is in 3 days";
+        return __(':name — :occasion in :days day(s)', ['name' => $this->userOccasion->user->first_name, 'occasion' => __($this->userOccasion->occasion->name), 'days' => $this->days]);
     }
 
     protected function body(): string

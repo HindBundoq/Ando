@@ -1,6 +1,8 @@
 import * as bootstrap from 'bootstrap';
 import { initOccasionSearch, initMyOccasionPicker } from './modules/occasions';
 import { initOccasionCarousel } from './modules/occasion-carousel';
+import { initStorefrontSnow } from './modules/storefront-snow';
+import { initGiftAssistant } from './modules/gift-assistant';
 import { initGlobalSearch } from './modules/search';
 import { initReveal } from './modules/reveal';
 import { initSliders } from './modules/slider';
@@ -15,7 +17,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 if (!reduceMotion) document.documentElement.classList.add('js-motion');
 
 document.addEventListener('DOMContentLoaded', () => {
+    initStorefrontSnow();
     initGlobalSearch();
+    initGiftAssistant();
     initOccasionSearch();
     initMyOccasionPicker();
     initOccasionCarousel();

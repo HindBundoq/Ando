@@ -33,6 +33,9 @@
                 @endif
 
                 <div class="product-detail__actions">
+                    @if($available)
+                        <a class="btn btn-outline-secondary" href="{{ route('gift-comparison.index', ['products' => [$product->id]]) }}">{{ __('Compare gifts') }}</a>
+                    @endif
                     @if($user?->isPersonal())
                         @if($available)
                             <a class="btn discover-apply" href="{{ route('gifts.create', $product) }}"><i class="bi bi-gift" aria-hidden="true"></i> {{ __('Send as a gift') }}</a>

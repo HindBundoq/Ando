@@ -6,6 +6,19 @@
             <x-avatar :user="$user" :size="72" />
             <div class="flex-grow-1"><x-field name="avatar" type="file" :label="__('Photo')" accept="image/jpeg,image/png,image/webp" :help="__('JPG, PNG or WebP, up to 2 MB.')" /></div>
         </div>
+        @if($personal && $user->avatar_path)
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="remove_avatar" id="remove_avatar" value="1" @checked(old('remove_avatar'))>
+                <label class="form-check-label" for="remove_avatar">{{ __('Remove profile photo') }}</label>
+            </div>
+        @endif
+        @if($personal)
+            @if($user->cover_path)
+                <img src="{{ \App\Support\ImageStore::url($user->cover_path) }}" alt="" class="w-100 rounded-3 mb-2" style="height:140px;object-fit:cover">
+                <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="remove_cover" id="remove_cover" value="1"><label class="form-check-label" for="remove_cover">{{ __('Remove cover photo') }}</label></div>
+            @endif
+            <x-field name="cover" type="file" :label="__('Cover photo')" accept="image/jpeg,image/png,image/webp" :help="__('JPG, PNG or WebP, up to 4 MB.')" />
+        @endif
         <div class="row g-2">
             <div class="col-sm-6"><x-field name="first_name" :label="__('First name')" :value="$user->first_name" required autocomplete="given-name" /></div>
             <div class="col-sm-6"><x-field name="last_name" :label="__('Last name')" :value="$user->last_name" required autocomplete="family-name" /></div>

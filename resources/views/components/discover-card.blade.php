@@ -1,6 +1,7 @@
 @props(['product', 'wished' => false])
 
 <article class="discover-card">
+    <x-festive-gift-ribbon />
     <div class="discover-card__media">
         <a href="{{ route('products.show', $product) }}" class="discover-card__image" aria-label="{{ __($product->name) }}">
             <x-product-image :product="$product" />

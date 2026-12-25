@@ -58,10 +58,12 @@ class MyOccasionsTest extends TestCase
         $owner->followers()->attach([$follower->id, $optedOut->id]);
         $occasion = $this->occasion('Ramadan', 'ramadan', false);
         $owner->userOccasions()->create([
-            'occasion_id' => $occasion->id,
-            'date' => '2027-03-10',
-            'remind_followers' => true,
-        ]);
+    'occasion_id' => $occasion->id,
+    'date' => '2027-03-10',
+    'remind_followers' => true,
+    'reminder_days' => 3,
+    'visibility' => 'followers',
+]);
 
         $this->artisan('occasions:remind')->assertSuccessful();
         $this->assertSame(0, $follower->notifications()->count());
@@ -79,10 +81,14 @@ class MyOccasionsTest extends TestCase
     }
 
     private function occasion(string $name, string $slug, bool $personal, bool $active = true): Occasion
-    {
-        return Occasion::create([
-            'name' => $name, 'slug' => $slug,
-            'is_personal' => $personal, 'is_active' => $active, 'is_recurring' => false,
-        ]);
-    }
+{
+    return Occasion::create([
+        'name' => $name,
+        'slug' => $slug,
+        'is_personal' => $personal,
+        'is_active' => $active,
+        'is_recurring' => false,
+        'date' => $personal ? null : '2027-03-10',
+    ]);
+}
 }

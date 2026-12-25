@@ -7,7 +7,7 @@ export function initGlobalSearch() {
     const status = modal.querySelector('[data-search-status]');
     const results = modal.querySelector('[data-search-results]');
     const filters = modal.querySelectorAll('[data-search-type]');
-    const icons = { products: 'gift', stores: 'shop', people: 'person' };
+    const icons = { products: 'gift', stores: 'shop', people: 'person', occasions: 'calendar-heart' };
 
     let type = 'all';
     let timer;
@@ -15,7 +15,15 @@ export function initGlobalSearch() {
 
     function render(items) {
         results.replaceChildren();
+        let previousType;
         for (const item of items) {
+            if (item.type !== previousType) {
+                const heading = document.createElement('h3');
+                heading.className = 'search-group-title';
+                heading.textContent = modal.getAttribute('data-search-' + item.type) || '';
+                results.append(heading);
+                previousType = item.type;
+            }
             const link = document.createElement('a');
             link.className = 'search-result';
             link.href = item.url;

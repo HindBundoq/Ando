@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\Occasion;
 use App\Models\Product;
 use App\Models\Store;
 use App\Models\User;
@@ -15,7 +16,7 @@ class SearchController extends Controller
     {
         $data = $request->validate([
             'q' => ['required', 'string', 'min:2', 'max:80'],
-            'type' => ['nullable', 'in:all,products,stores,people'],
+            'type' => ['nullable', 'in:all,products,stores,people,occasions'],
         ]);
 
         $term = trim($data['q']);
@@ -27,6 +28,12 @@ class SearchController extends Controller
 
         // Escape LIKE wildcards; all user input is bound as a parameter.
         $pattern = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $term).'%';
+        // Include translated catalog labels without exposing private user occasions.
+        $normalize = static fn (string $value): string => mb_strtolower(str_replace(
+            ['أ', 'إ', 'آ', 'ى'], ['ا', 'ا', 'ا', 'ي'], preg_replace('/[\x{064B}-\x{065F}\x{0670}\x{0640}]/u', '', $value) ?? $value
+        ));
+        $translations = json_decode(file_get_contents(lang_path('ar.json')), true) ?: [];
+        $aliases = array_keys(array_filter($translations, fn ($value) => is_string($value) && str_contains($normalize($value), $normalize($term))));
         $limit = $type === 'all' ? 5 : 15;
         $results = collect();
 
@@ -34,14 +41,15 @@ class SearchController extends Controller
             $products = Product::available()->with('store')
                 ->where(fn ($query) => $query
                     ->whereRaw("name LIKE ? ESCAPE '!'", [$pattern])
-                    ->orWhereRaw("description LIKE ? ESCAPE '!'", [$pattern]))
+                    ->orWhereRaw("description LIKE ? ESCAPE '!'", [$pattern])
+                    ->orWhereIn('name', $aliases))
                 ->orderBy('name')->limit($limit)->get();
 
             foreach ($products as $product) {
                 $results->push([
                     'type' => 'products',
-                    'name' => $product->name,
-                    'detail' => $product->store->name.' · '.$product->price.' JOD',
+                    'name' => __($product->name),
+                    'detail' => $product->store->name.' · '.$product->price.' '.__('JOD'),
                     'url' => route('products.show', $product),
                 ]);
             }
@@ -56,7 +64,7 @@ class SearchController extends Controller
                 $results->push([
                     'type' => 'stores',
                     'name' => $store->name,
-                    'detail' => $store->governorate,
+                    'detail' => __($store->governorate ?? ''),
                     'url' => route('stores.show', $store),
                 ]);
             }
@@ -85,6 +93,25 @@ class SearchController extends Controller
                     'name' => $person->full_name,
                     'detail' => '@'.$person->username,
                     'url' => route('profiles.show', ['user' => $person->username]),
+                ]);
+            }
+        }
+
+        if (in_array($type, ['all', 'occasions'], true)) {
+            $occasions = Occasion::active()->public()
+                ->whereNotIn('slug', ['christmas-eve', 'fathers-day', 'womens-day', 'labour-day'])
+                ->where(fn ($query) => $query
+                    ->whereRaw("name LIKE ? ESCAPE '!'", [$pattern])
+                    ->orWhereRaw("slug LIKE ? ESCAPE '!'", [$pattern])
+                    ->orWhereIn('name', $aliases))
+                ->orderBy('name')->limit($limit)->get();
+
+            foreach ($occasions as $occasion) {
+                $results->push([
+                    'type' => 'occasions',
+                    'name' => __($occasion->name),
+                    'detail' => __('Occasions'),
+                    'url' => route('occasions.index', ['season' => $occasion->slug]).'#occasion-gifts',
                 ]);
             }
         }

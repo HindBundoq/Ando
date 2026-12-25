@@ -16,6 +16,7 @@ class OccasionController extends Controller
         $seasons = config('occasions.featured');
         $occasions = Occasion::active()->withCount(['products' => fn ($q) => $q->available()])->get();
         $public = $occasions->where('is_personal', false)
+            ->whereNotIn('slug', ['christmas-eve', 'fathers-day', 'womens-day', 'labour-day'])
             ->sortBy('name')
             ->sortBy(function (Occasion $occasion) use ($seasons) {
                 $priority = array_search($occasion->slug, $seasons, true);

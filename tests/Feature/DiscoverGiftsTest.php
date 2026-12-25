@@ -16,7 +16,7 @@ class DiscoverGiftsTest extends TestCase
 
         $occasion = Occasion::create([
             'name' => 'Christmas', 'slug' => 'christmas', 'is_personal' => false,
-            'is_recurring' => true, 'is_active' => true,
+            'is_recurring' => true, 'is_active' => true, 'date' => '2026-12-25',
         ]);
         $first = $this->product(['price' => '12.000']);
         $second = $this->product(['price' => '18.000']);

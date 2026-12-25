@@ -34,7 +34,10 @@ class GroupGiftService
         }
 
         return DB::transaction(function () use ($creator, $item) {
-            WishlistItem::whereKey($item->id)->lockForUpdate()->first();
+            $item = WishlistItem::whereKey($item->id)->lockForUpdate()->firstOrFail();
+            if ($item->isGifted() || $item->hasReservation()) {
+                throw ValidationException::withMessages(['group_gift' => __('This gift cannot be reserved right now.')]);
+            }
 
             if ($existing = $item->activeGroupGift()->first()) {
                 return $existing;

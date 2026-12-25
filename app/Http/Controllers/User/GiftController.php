@@ -21,6 +21,7 @@ class GiftController extends Controller
     {
         $user = $request->user();
         $item = $request->filled('item') ? WishlistItem::with('user')->find($request->integer('item')) : null;
+        abort_if($request->filled('item') && (! $item || ! app(\App\Services\WishlistService::class)->canViewItem($item, $user)), 404);
         $recipient = $item?->user ?? ($request->filled('to') ? User::where('username', $request->string('to'))->first() : null);
 
         return view('pages.user.gift-checkout', [
@@ -44,6 +45,7 @@ class GiftController extends Controller
         $recipient = User::where('username', $data['recipient'])->firstOrFail();
         $item = isset($data['item']) ? WishlistItem::find($data['item']) : null;
 
+        abort_if(isset($data['item']) && (! $item || ! app(\App\Services\WishlistService::class)->canViewItem($item, $request->user())), 404);
         try {
             $payment = $gifts->startCheckout($request->user(), $recipient, $product, $item, $data['gift_message'] ?? null);
         } catch (\Illuminate\Validation\ValidationException $e) {
